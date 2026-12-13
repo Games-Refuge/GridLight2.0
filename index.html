@@ -117,6 +117,7 @@
       pointer-events: auto;
     }
     #gl-cam-hud.show { display: inline-flex; }
+    #gl-cam-ms { display: inline-block; min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
     .gl-cam-reset-btn, .gl-cam-zoom-btn {
       background: rgba(242, 182, 74, 0.16); border: 1px solid hsla(39, 78%, 62%, 0.5);
       color: var(--amber); border-radius: 999px; padding: 1px 8px;
@@ -136,11 +137,11 @@
       background: linear-gradient(180deg, rgba(16, 18, 22, 0.56) 0%, rgba(16, 18, 22, 0.18) 62%, rgba(16, 18, 22, 0) 100%);
     }
     .hud-top-row {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 16px; flex-wrap: wrap;
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: start; gap: 10px 14px;
     }
-    .hud-left-meta { display: flex; flex-direction: column; gap: 5px; }
-    .hud-brand-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .hud-left-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .hud-brand-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
     .hud-day-clock, .hud-city-badge, .hud-weather-pill, .hud-power-readout {
       background: rgba(24, 24, 20, 0.54);
       border: 1px solid rgba(235, 220, 190, 0.16);
@@ -165,11 +166,12 @@
     }
     .hud-city-name { font-weight: 600; font-size: 13px; color: var(--amber); letter-spacing: 0.02em; }
     .hud-city-pop { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: rgba(242, 234, 216, 0.92); }
-    .hud-money-block { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; }
+    .hud-money-block { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; min-width: 0; }
     .hud-money {
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
       font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; letter-spacing: -0.025em;
       color: #fffaf0; text-shadow: 0 2px 16px rgba(10, 10, 8, 0.55); line-height: 1.08;
+      white-space: nowrap;
     }
     .hud-income-row {
       display: flex; align-items: center; gap: 12px;
@@ -180,27 +182,29 @@
     .hud-peak-pill {
       display: none; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 4px;
       background: rgba(235, 164, 52, 0.26); border: 1px solid rgba(245, 182, 72, 0.62);
-      color: #ffe09c; font-size: 11.5px; font-weight: 600;
+      color: #ffe09c; font-size: 11.5px; font-weight: 600; white-space: nowrap;
     }
     .hud-peak-pill.active { display: inline-flex; }
-    .hud-right-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+    .hud-right-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; justify-self: end; min-width: 0; max-width: 100%; }
     .hud-watch-btn {
       pointer-events: auto; background: rgba(24, 24, 20, 0.58);
       color: rgba(242, 234, 216, 0.88); border: 1px solid rgba(235, 220, 190, 0.2);
       border-radius: 5px; padding: 4px 10px; font-family: var(--font-sans);
       font-size: 12px; font-weight: 500; cursor: pointer; backdrop-filter: blur(6px);
-      transition: background 0.15s ease, border-color 0.15s ease;
+      transition: background 0.15s ease, border-color 0.15s ease; white-space: nowrap;
     }
     .hud-watch-btn:hover { background: rgba(40, 39, 32, 0.82); border-color: rgba(245, 210, 145, 0.45); color: #fff; }
     .hud-power-readout {
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
       font-size: 12.5px; color: rgba(242, 234, 216, 0.92); padding: 4px 10px;
+      white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
-    .hud-progress-wrap { max-width: 340px; display: flex; flex-direction: column; gap: 4px; }
+    .hud-progress-wrap { width: min(290px, 100%); max-width: 340px; display: flex; flex-direction: column; gap: 4px; }
     .hud-progress-label {
       display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px;
-      color: rgba(242, 234, 216, 0.84); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7);
+      color: rgba(242, 234, 216, 0.84); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); white-space: nowrap;
     }
+    .hud-progress-label > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .hud-progress-track {
       height: 5px; width: 100%; background: rgba(20, 20, 16, 0.52);
       border: 1px solid rgba(255, 240, 210, 0.14); border-radius: 3px; overflow: hidden;
@@ -212,7 +216,7 @@
     }
 
     body.watch-mode #sky-hud { align-items: center; text-align: center; padding-top: 32px; }
-    body.watch-mode .hud-top-row { flex-direction: column; align-items: center; gap: 10px; }
+    body.watch-mode .hud-top-row { display: flex; flex-direction: column; align-items: center; gap: 10px; }
     body.watch-mode .hud-left-meta, body.watch-mode .hud-money-block, body.watch-mode .hud-right-stats { align-items: center; }
     body.watch-mode .hud-brand-line { justify-content: center; }
     body.watch-mode .hud-money { font-size: clamp(42px, 6vw, 68px); }
@@ -332,10 +336,12 @@
 
     .meter-group { display: flex; flex-direction: column; gap: 4px; }
     .meter-label-row {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: wrap;
+      display: flex; justify-content: space-between; align-items: baseline; gap: 6px; flex-wrap: nowrap;
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary);
+      white-space: nowrap; min-width: 0;
     }
-    .meter-label-row .mono { text-transform: none; letter-spacing: 0; font-size: 11.5px; color: var(--text-primary); }
+    .meter-label-row > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .meter-label-row .mono { text-transform: none; letter-spacing: 0; font-size: 11.5px; color: var(--text-primary); flex-shrink: 0; font-variant-numeric: tabular-nums; }
     .meter-track-wrap { position: relative; padding-bottom: 5px; }
     .meter-track {
       position: relative; height: 11px;
@@ -369,13 +375,13 @@
     .telemetry-cell {
       background: var(--bg-well); border: 1px solid rgba(255, 240, 210, 0.08);
       box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5);
-      border-radius: 5px; padding: 5px 8px; display: flex; flex-direction: column; gap: 2px;
+      border-radius: 5px; padding: 5px 8px; display: flex; flex-direction: column; gap: 2px; min-width: 0;
     }
     .telemetry-label {
       font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted);
       display: flex; align-items: center; justify-content: space-between; gap: 4px; white-space: nowrap;
     }
-    .telemetry-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; color: var(--text-primary); }
+    .telemetry-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tariff-row { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .tariff-btns { display: inline-flex; gap: 2px; }
     .tariff-step-btn {
@@ -473,6 +479,7 @@
     .console-body {
       flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 12px 12px 28px;
       scrollbar-width: thin; scrollbar-color: hsla(42, 18%, 55%, 0.3) transparent;
+      scrollbar-gutter: stable; overflow-anchor: none;
     }
     .tab-pane { display: none; flex-direction: column; gap: 15px; }
     .tab-pane.active { display: flex; }
@@ -547,7 +554,7 @@
     }
     .upgrade-card:disabled .upg-cost, .plant-card:disabled .plant-cost-line, .plant-card.unaffordable .plant-cost-line { color: var(--text-muted); }
     .plant-var-tag { font-size: 10.5px; color: var(--sage-bright); font-weight: 500; }
-    .plant-sub { font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .plant-sub { font-size: 11px; color: var(--text-secondary); font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .plant-right { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
     .plant-owned { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--text-secondary); }
 
@@ -915,8 +922,18 @@
     .stock-btn.sell:hover:not(:disabled) { background: var(--sage); color: #0f170b; }
 
     .hud-center-bars {
-      display: flex; align-items: center; justify-content: center; gap: 6px;
-      flex-wrap: wrap; align-self: center; pointer-events: none;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px;
+      justify-self: center; align-self: start; pointer-events: none;
+    }
+    @media (min-width: 901px) and (max-width: 1260px) {
+      body:not(.watch-mode) .hud-top-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas: "meta space" "meta right";
+        gap: 6px 12px;
+      }
+      body:not(.watch-mode) .hud-left-meta { grid-area: meta; }
+      body:not(.watch-mode) .hud-center-bars { grid-area: space; justify-self: end; align-items: flex-end; }
+      body:not(.watch-mode) .hud-right-stats { grid-area: right; justify-self: end; }
     }
     #hud-render-bar {
       display: inline-flex; align-items: center; pointer-events: auto;
@@ -962,13 +979,75 @@
     .hud-space-event-pill.active { display: inline-flex; align-items: center; gap: 5px; }
 
     #planet-gauges-wrap { display: flex; flex-direction: column; gap: 9px; }
-    body.space-mode #planet-gauges-wrap { display: none !important; }
+    body.space-mode #planet-gauges-wrap,
+    body.sister-inspect-mode #planet-gauges-wrap { display: none !important; }
     #space-gauges-wrap { display: none; flex-direction: column; gap: 8px; }
     body.space-mode #space-gauges-wrap { display: flex; }
-    body.space-mode .tab-btn.planet-only { display: none; }
+    #sister-gauges-wrap { display: none; flex-direction: column; gap: 7px; }
+    body.sister-inspect-mode:not(.space-mode) #sister-gauges-wrap { display: flex; }
+    body.space-mode .tab-btn.planet-only,
+    body.sister-inspect-mode .tab-btn.planet-only { display: none; }
     .tab-btn.space-only { display: none; }
-    body.space-mode .tab-btn.space-only { display: inline-flex; }
+    body.space-mode .tab-btn.space-only,
+    body.sister-inspect-mode .tab-btn.space-only { display: inline-flex; }
     .hud-income-row { flex-wrap: wrap; row-gap: 4px; }
+
+    .planet-switcher-bar {
+      display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0;
+    }
+    .planet-switch-pill {
+      background: var(--bg-well); border: 1px solid var(--border-bevel);
+      border-radius: 999px; color: var(--text-secondary);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600;
+      padding: 3px 8px; cursor: pointer; white-space: nowrap; max-width: 100%;
+      overflow: hidden; text-overflow: ellipsis; transition: all 0.12s ease;
+    }
+    .planet-switch-pill:hover { border-color: var(--amber); color: var(--text-primary); }
+    .planet-switch-pill.active {
+      background: linear-gradient(180deg, hsla(38, 72%, 40%, 0.9), hsla(36, 66%, 26%, 0.95));
+      border-color: hsla(41, 90%, 66%, 0.78); color: #fffaf0;
+    }
+    .planet-switch-pill.frontier.active {
+      background: linear-gradient(180deg, hsla(98, 36%, 32%, 0.92), hsla(98, 28%, 21%, 0.96));
+      border-color: hsla(98, 52%, 64%, 0.72); color: #f4ffe8;
+    }
+    .colony-tune-panel {
+      background: var(--bg-well); border: 1px solid rgba(255, 245, 220, 0.08);
+      border-radius: 5px; padding: 6px 8px; display: flex; flex-direction: column; gap: 6px; min-width: 0;
+    }
+    .setting-item-col {
+      display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1;
+    }
+    .setting-item-title {
+      font-size: 12px; font-weight: 600; color: var(--text-primary);
+    }
+    .setting-item-sub {
+      font-size: 10.5px; line-height: 1.3; color: var(--text-secondary);
+    }
+    .submenu-nav-bar {
+      display: flex; flex-wrap: wrap; gap: 4px; padding: 6px 8px;
+      background: var(--bg-panel); border: 1px solid var(--border-bevel); border-radius: 6px;
+    }
+    .submenu-jump-btn {
+      background: var(--bg-well); border: 1px solid rgba(255, 245, 220, 0.1);
+      border-radius: 4px; color: var(--text-secondary); font-family: var(--font-mono);
+      font-size: 10px; font-weight: 600; padding: 3px 7px; cursor: pointer; white-space: nowrap;
+    }
+    .submenu-jump-btn:hover { border-color: var(--amber); color: #fff6e0; }
+    .info-callout-box {
+      background: var(--bg-panel); border: 1px solid var(--border-bevel);
+      border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 5px;
+      font-size: 11px; color: var(--text-secondary); line-height: 1.35;
+    }
+    .beam-legend-row {
+      display: flex; flex-wrap: wrap; gap: 6px 10px; font-family: var(--font-mono);
+      font-size: 9.8px; color: var(--text-secondary); padding-top: 3px;
+      border-top: 1px solid rgba(255, 245, 220, 0.07);
+    }
+    .beam-swatch {
+      display: inline-block; width: 9px; height: 3px; border-radius: 2px;
+      margin-right: 4px; vertical-align: middle;
+    }
 
     .space-card {
       background: linear-gradient(180deg, var(--bg-card-top) 0%, var(--bg-card-bot) 100%);
@@ -1247,7 +1326,8 @@
       body.mob-gauges-collapsed #battery-meter-group,
       body.mob-gauges-collapsed #main-telemetry-strip,
       body.mob-gauges-collapsed #elec-telemetry-strip,
-      body.mob-gauges-collapsed #space-gauges-wrap .telemetry-strip { display: none !important; }
+      body.mob-gauges-collapsed #space-gauges-wrap .telemetry-strip,
+      body.mob-gauges-collapsed #sister-gauges-wrap .colony-tune-panel { display: none !important; }
       .console-tabs { margin: 0 10px; flex-shrink: 0; }
       .tab-btn { min-height: 33px; padding: 5px 2px; font-size: 10.5px; gap: 2px; }
       .console-body {
@@ -1330,7 +1410,8 @@
       #elec-telemetry-strip { display: none !important; }
       body.mob-gauges-collapsed #battery-meter-group,
       body.mob-gauges-collapsed #main-telemetry-strip,
-      body.mob-gauges-collapsed #space-gauges-wrap .telemetry-strip { display: none !important; }
+      body.mob-gauges-collapsed #space-gauges-wrap .telemetry-strip,
+      body.mob-gauges-collapsed #sister-gauges-wrap .colony-tune-panel { display: none !important; }
       #event-toast { top: 82px; bottom: auto; padding: 4px 11px; font-size: 11px; }
       .console-body {
         flex: 1 1 auto; min-height: 0; overflow-y: auto;
@@ -1383,7 +1464,8 @@
             </div>
             <div id="hud-space-bar" role="group" aria-label="Space Empire View Toggle">
               <button id="btn-view-space" type="button" class="hud-mode-btn" data-view-mode="space" title="Zoom out to Sector Map (M)">Sector Map</button>
-              <button id="btn-view-planet" type="button" class="hud-mode-btn active" data-view-mode="planet" title="Zoom in to Active Planet Valley Grid (M)">Zoom to Planet</button>
+              <button id="btn-view-planet" type="button" class="hud-mode-btn active" data-view-mode="planet" title="Zoom in to Selected Planet Valley (M)">Zoom to Planet</button>
+              <button id="btn-view-frontier" type="button" class="hud-mode-btn" style="display: none;" title="Return to Active Frontier Valley">★ Active</button>
             </div>
           </div>
 
@@ -1424,6 +1506,7 @@
           <span id="console-world-tag" class="console-subtitle">Utility Dispatch</span>
         </div>
         <div class="header-right-group">
+          <button id="btn-header-system" type="button" class="cheat-toggle-pill" title="Open System Settings, Display, Automation &amp; Saves">⚙️ Sys</button>
           <button id="btn-cheat-toggle" type="button" class="cheat-toggle-pill" aria-expanded="false" aria-controls="cheat-panel" title="Toggle Playtest / Cheat Panel (Shift+D)">🛠️ Test</button>
           <span id="autosave-indicator" class="console-subtitle mono">Saved</span>
         </div>
@@ -1631,6 +1714,51 @@
               <span class="telemetry-label">Sectors Won</span>
               <span id="space-tel-sectors" class="telemetry-val">0 (+0%)</span>
             </div>
+          </div>
+        </div>
+
+        <div id="sister-gauges-wrap">
+          <div id="sister-planet-switcher" class="planet-switcher-bar" role="group" aria-label="Empire Planet Switcher"></div>
+          <div class="gov-head-row">
+            <span id="sister-insp-title" style="font-weight: 700; font-size: 12.5px; color: #fff6e0;">World #1 · Temperate Valley</span>
+            <span id="sister-insp-beam-pill" class="gov-slots-pill">0.0 TW Beamed</span>
+          </div>
+          <div class="meter-group">
+            <div class="meter-label-row">
+              <span id="sister-insp-cond-lbl">Grid Condition · Floor 98%</span>
+              <span id="sister-insp-cond-val" class="mono">100%</span>
+            </div>
+            <div class="meter-track">
+              <div id="sister-insp-cond-fill" class="meter-fill supply-ok" style="width: 100%;"></div>
+            </div>
+          </div>
+          <div class="colony-tune-panel">
+            <div class="tune-row">
+              <div class="tune-label-wrap">
+                <span class="tune-title">Grid Trim</span>
+                <span id="sister-insp-trim-sub" class="tune-sub">100% Nominal · 98% floor</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Inspected Sister World Grid Trim">
+                <button type="button" class="seg-btn" data-sis-trim="eco" title="85% Eco: gentler baseload, 98% condition floor">Eco</button>
+                <button type="button" class="seg-btn active" data-sis-trim="nom" title="100% Nominal: standard output, 98% condition floor">Nom</button>
+                <button type="button" class="seg-btn" data-sis-trim="over" title="128% Overdrive: +28% gross TW, wears toward 80–96% floor unless serviced">Over</button>
+              </div>
+            </div>
+            <div class="tune-row">
+              <div class="tune-label-wrap">
+                <span class="tune-title">Relay Uplink</span>
+                <span id="sister-insp-rel-sub" class="tune-sub">60% Beam · +8% Lab R&amp;D</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Inspected Sister World Relay Uplink">
+                <button type="button" class="seg-btn" data-sis-rel="30" title="30% Uplink: 70% retained locally for +18% Utility Lab R&amp;D &amp; +4% condition floor">30%</button>
+                <button type="button" class="seg-btn active" data-sis-rel="60" title="60% Balanced: beams 60% TW to Relay Bus &amp; +8% Utility Lab R&amp;D">60%</button>
+                <button type="button" class="seg-btn" data-sis-rel="90" title="90% Max Beam: beams 90% TW to Relay Bus (-5% condition floor, 0% Lab bonus)">90%</button>
+              </div>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button id="btn-sister-phase-tune" type="button" class="action-btn primary" style="flex: 1; padding: 6px 10px; font-size: 11.5px;">⚡ Phase-Tune (+15% TW · 30s)</button>
+            <button id="btn-sister-return-frontier" type="button" class="action-btn" style="padding: 6px 10px; font-size: 11.5px;">← Active World</button>
           </div>
         </div>
       </section>
@@ -1888,25 +2016,27 @@
                 </div>
               </div>
               <div id="gov-approval-fx" class="gov-approval-fx">Civic modifier: +8% tariff · +10% demand pull</div>
+              <div id="gov-approval-drivers" class="setting-item-sub">Target 80%: Grid +12% · Tariff +0% · Regime +10% · Acts +0%</div>
+              <div id="gov-next-slot-hint" class="setting-item-sub" style="color: var(--amber);">Policy Slots scale at Village (1), City (2), National (3), Planetary (4) + R&amp;D Econ Keystone (+1).</div>
             </section>
 
             <section>
               <div class="section-head">
                 <h2 class="section-title">Governing Regime</h2>
-                <span id="gov-regime-tag" class="console-subtitle mono">Active mandate</span>
+                <span id="gov-regime-tag" class="console-subtitle mono">Active mandate · 15s cd</span>
               </div>
               <div class="regime-grid" role="group" aria-label="Governing Regime">
                 <button type="button" class="regime-card active" data-regime="welfare">
                   <span class="regime-name">Civic Welfare</span>
-                  <span class="regime-sub">+10% approval, +15% growth spd, +15s storage</span>
+                  <span class="regime-sub">+10% approval, +15% growth spd, +15s storage · ↑ VGLT</span>
                 </button>
                 <button type="button" class="regime-card" data-regime="market">
                   <span class="regime-name">Free Market</span>
-                  <span class="regime-sub">+18% tariff, +20% export rate, -10% approval</span>
+                  <span class="regime-sub">+18% tariff, +20% export rate, -10% approval · ↑ PYRO</span>
                 </button>
                 <button type="button" class="regime-card" data-regime="technate">
                   <span class="regime-name">Technate</span>
-                  <span class="regime-sub">+50% Lab R&amp;D, -10% plant cost, -6% tariff</span>
+                  <span class="regime-sub">+50% Lab R&amp;D, -10% plant cost, -15% wear, -6% tariff · ↑ ASTR</span>
                 </button>
               </div>
             </section>
@@ -1914,7 +2044,7 @@
             <section>
               <div class="section-head">
                 <h2 class="section-title">Executive Decrees</h2>
-                <span id="gov-decree-tag" class="console-subtitle mono">Emergency &amp; capital</span>
+                <span id="gov-decree-tag" class="console-subtitle mono">90s / 75s cd</span>
               </div>
               <div class="decree-grid">
                 <button id="btn-decree-bonds" type="button" class="decree-btn">
@@ -1922,14 +2052,14 @@
                     <span>Grid Bonds</span>
                     <span id="decree-bonds-stat" class="mono">+60s $</span>
                   </span>
-                  <span id="decree-bonds-sub" class="decree-sub">Instant cash grant; -15% tariff for 45s</span>
+                  <span id="decree-bonds-sub" class="decree-sub">Instant 60s steady cash grant; -15% tariff coupon for 45s (90s cd)</span>
                 </button>
                 <button id="btn-decree-appeal" type="button" class="decree-btn">
                   <span class="decree-title">
                     <span>Conservation</span>
                     <span id="decree-appeal-stat" class="mono">-20% load</span>
                   </span>
-                  <span id="decree-appeal-sub" class="decree-sub">Cuts civic power draw -20% for 30s</span>
+                  <span id="decree-appeal-sub" class="decree-sub">Cuts citizen draw -20% &amp; +6% approval target for 30s (75s cd)</span>
                 </button>
               </div>
             </section>
@@ -1939,6 +2069,7 @@
                 <h2 class="section-title">Energy &amp; Fiscal Policy Acts</h2>
                 <span id="gov-policies-sub" class="console-subtitle mono">1 slot open</span>
               </div>
+              <div class="setting-item-sub" style="margin-bottom: 6px;">Enact or repeal acts into open Council slots (12s transition cooldown). Active acts also shift Valley Energy Exchange valuations.</div>
               <div id="gov-policies-list" class="upgrades-list"></div>
             </section>
           </div>
@@ -1946,20 +2077,21 @@
           <section id="space-doctrine-section" style="display: none;">
             <div class="section-head">
               <h2 class="section-title" style="color: var(--amber);">Imperial Space Doctrine</h2>
-              <span id="space-doctrine-cd" class="console-subtitle mono">Orbital mandate</span>
+              <span id="space-doctrine-cd" class="console-subtitle mono">Orbital mandate · 10s cd</span>
             </div>
+            <div class="setting-item-sub" style="margin-bottom: 6px;">Sets empire-wide orbital laser routing, fleet shields, Bastion charge rate, and Deep-Space Event reserve efficiency.</div>
             <div class="regime-grid" role="group" aria-label="Imperial Space Doctrine">
               <button type="button" class="regime-card active" data-doctrine="doc_balanced">
                 <span class="regime-name">Relay Concordat</span>
-                <span class="regime-sub">+15% Laser Relay TW, +8% VGLT &amp; VERD</span>
+                <span class="regime-sub">+15% Laser Relay Eff &amp; Planet Downlink, +8% VGLT &amp; VERD</span>
               </button>
               <button type="button" class="regime-card" data-doctrine="doc_armada">
                 <span class="regime-name">Armada Mobilize</span>
-                <span class="regime-sub">+30% Swarm TW, +25% Shipyard, +24% ASTR/PYRO, -8% tariff</span>
+                <span class="regime-sub">+30% Swarm Shields, +25% Shipyard, +24% ASTR/PYRO, -8% tariff</span>
               </button>
               <button type="button" class="regime-card" data-doctrine="doc_aegis">
                 <span class="regime-name">Bastion Aegis</span>
-                <span class="regime-sub">+40% Bastion chg, +25% Shields, +18% VGLT</span>
+                <span class="regime-sub">+40% Bastion chg, +12% Shields, -50% Event TWh cost, +18% VGLT</span>
               </button>
             </div>
           </section>
@@ -1994,6 +2126,26 @@
             </div>
           </section>
 
+          <section aria-label="Sector Starmap Telemetry and Node Inspector">
+            <div class="section-head">
+              <h2 class="section-title">Sector Starmap &amp; Power Flow</h2>
+              <button id="btn-sector-doctrine-jump" type="button" class="submenu-jump-btn" title="Open Imperial Space Doctrine in Policy tab">Doctrine: Concordat ↗</button>
+            </div>
+            <div id="sector-inspector-card" class="info-callout-box">
+              <div class="gov-head-row">
+                <span id="sector-insp-title" style="font-weight: 700; font-size: 11.5px; color: var(--amber);">Click any Starmap planet, station, or fleet node to inspect</span>
+              </div>
+              <div id="sector-node-detail" style="color: var(--text-primary); font-size: 11px;">Sister Worlds &amp; 35% of raw Frontier supply feed the Orbital Relay Array.</div>
+              <div id="sector-flow-summary" class="mono" style="font-size: 10px; color: var(--text-secondary);">Uplink: 0.0 TW × 72% Eff = 0.0 TW Net Bus</div>
+              <div class="beam-legend-row" aria-label="Sector Laser Beam Legend">
+                <span><i class="beam-swatch" style="background: #ffd872;"></i>Sister / Fleet TW</span>
+                <span><i class="beam-swatch" style="background: #9ef0a4;"></i>Planet Downlink</span>
+                <span><i class="beam-swatch" style="background: #7eeab6;"></i>Peace Treaty</span>
+                <span><i class="beam-swatch" style="background: #c8a4ff;"></i>Penrose Feed</span>
+              </div>
+            </div>
+          </section>
+
           <section>
             <div class="section-head">
               <h2 class="section-title">Laser Relay Bus Allocation</h2>
@@ -2006,18 +2158,19 @@
                   <span id="space-relay-split-sub" class="tune-sub">60% Swarm · 40% Planet</span>
                 </div>
                 <div class="seg-group" role="group" aria-label="Laser Relay Allocation">
-                  <button type="button" class="seg-btn" data-relay-pct="20" title="Route 80% of Relay Relay Bus to Frontier Planet downlink (+planet output) & 20% to Swarm">20% Swarm</button>
-                  <button type="button" class="seg-btn active" data-relay-pct="60" title="Balanced: 60% to Swarm & Orbital Bastions, 40% to Frontier Planet">60% Bal</button>
-                  <button type="button" class="seg-btn" data-relay-pct="90" title="Maximum Fleet Power: 90% to Drone Swarm & Bastions, 10% to Frontier Planet">90% Fleet</button>
+                  <button type="button" class="seg-btn" data-relay-pct="20" title="Route 80% of Relay Bus to Frontier Planet downlink (+planet output) &amp; 20% to Swarm">20% Swarm</button>
+                  <button type="button" class="seg-btn active" data-relay-pct="60" title="Balanced: 60% to Swarm &amp; Orbital Bastions, 40% to Frontier Planet">60% Bal</button>
+                  <button type="button" class="seg-btn" data-relay-pct="90" title="Maximum Fleet Power: 90% to Drone Swarm &amp; Bastions, 10% to Frontier Planet">90% Fleet</button>
                 </div>
               </div>
+              <div id="space-relay-explain" class="setting-item-sub">Swarm share charges Orbital Bastions &amp; powers Drone combat (10s sustained EMA); Planet share multiplies Frontier generator output.</div>
             </div>
           </section>
 
           <section>
             <div class="section-head">
               <h2 class="section-title">Orbital Space Stations</h2>
-              <span id="space-stations-sub" class="console-subtitle mono">Battery &amp; Defense</span>
+              <span id="space-stations-sub" class="console-subtitle mono">Relay, Bastion &amp; Fleet</span>
             </div>
             <div id="space-stations-list" class="upgrades-list"></div>
           </section>
@@ -2027,6 +2180,7 @@
               <h2 class="section-title" style="color: var(--amber);">Kardashev Stellar Wonders</h2>
               <span id="space-wonders-sub" class="console-subtitle mono">0 / 4 Tier-III</span>
             </div>
+            <div class="setting-item-sub" style="margin-bottom: 6px;">Permanent megastructures requiring liberated Sectors, Cash, and Utility Lab R&amp;D credit.</div>
             <div id="space-wonders-list" class="upgrades-list"></div>
           </section>
 
@@ -2073,6 +2227,7 @@
               <div id="swarm-formula-sub" class="contract-sub">
                 Swarm TW scales with Sustained Relay TW × Drone Fleet × Defense Shields. Out-power the rival swarm to conquer the sector!
               </div>
+              <div id="swarm-rules-note" class="setting-item-sub">Exceed 102% of Rival TW to push frontline to 100%. Bastion &gt;0.2 TWh adds +15% combat TW; Bastion Surge burns 35% TWh (min 12 TWh) for +55% TW ×(1 + 18%/Bastion lv) for 10s.</div>
               <div class="btn-row">
                 <button id="btn-swarm-engage" type="button" class="action-btn primary">Engage Rival Swarm</button>
                 <button id="btn-bastion-pulse" type="button" class="action-btn" disabled title="Discharge 35% of Orbital Battery Bastion for a 10s laser surge">⚡ Bastion Surge</button>
@@ -2086,7 +2241,7 @@
               <span id="diplo-status-tag" class="console-subtitle mono">Rival: 100% TW</span>
             </div>
             <div class="diplo-box">
-              <div id="diplo-summary-line" class="upg-desc">Sign a peaceful Power Export Treaty for steady revenue, or weaken high-tier rival armadas before invading.</div>
+              <div id="diplo-summary-line" class="upg-desc">Sign a peaceful Power Export Treaty for steady revenue (auto-pauses in battle), or stack Jam Relays (2× -15%) + Tech Envoy (-10%) up to -35% max Rival TW reduction.</div>
               <div class="diplo-grid">
                 <button id="btn-diplo-treaty" type="button" class="diplo-btn" title="Dedicate 15% of Laser Relay TW to peaceful export for steady cash &amp; +12% VGLT/VERD">
                   <span id="diplo-treaty-title" class="diplo-btn-title">⚡ Export Treaty</span>
@@ -2123,10 +2278,19 @@
         </div>
 
         <div id="tab-space-planets" class="tab-pane">
+          <section aria-label="Empire Multi-Planet Switcher">
+            <div class="section-head">
+              <h2 class="section-title">Empire Worlds Directory</h2>
+              <span id="planets-lab-bonus-tag" class="console-subtitle mono" style="color: var(--sage-bright);">+8% Sister Lab</span>
+            </div>
+            <div id="planets-tab-switcher" class="planet-switcher-bar" style="margin-bottom: 4px;"></div>
+            <div class="setting-item-sub">Select any Sister World below (or double-click it on the Sector Map) to zoom into its 500B Ecumenopolis valley and fine-tune its Grid Trim, Laser Uplink Split, and Orbital Rectennas.</div>
+          </section>
+
           <section>
             <div class="section-head">
               <h2 class="section-title">Active Frontier Colony</h2>
-              <span class="console-subtitle mono">Live Valley Grid</span>
+              <span class="console-subtitle mono">Live Growing Grid</span>
             </div>
             <div id="space-frontier-card" class="planet-insp-card selected">
               <div class="gov-head-row">
@@ -2134,9 +2298,10 @@
                 <span id="space-frontier-status" class="gov-slots-pill">Fully Powered</span>
               </div>
               <div id="space-frontier-stats" class="upg-desc">Pop: 8 · Supply: 0 W · Downlink Boost: +0%</div>
+              <div class="setting-item-sub">Your active construction valley — build generators, enact council policies &amp; reach 500B Ecumenopolis to launch the next Colony Ark.</div>
               <div class="btn-row">
-                <button id="btn-zoom-frontier" type="button" class="action-btn primary">Zoom In &amp; Fine-Tune Valley</button>
-                <button id="btn-space-open-system" type="button" class="action-btn">⚙️ System &amp; Challenges</button>
+                <button id="btn-zoom-frontier" type="button" class="action-btn primary">Zoom to Active Valley</button>
+                <button id="btn-space-open-system" type="button" class="action-btn">⚙️ Settings &amp; Challenges</button>
               </div>
             </div>
           </section>
@@ -2144,7 +2309,10 @@
           <section>
             <div class="section-head">
               <h2 class="section-title">Established Sister Worlds</h2>
-              <span id="space-colonies-count" class="console-subtitle mono">1 Ecumenopolis</span>
+              <div style="display: inline-flex; align-items: center; gap: 6px;">
+                <button id="btn-tune-all-colonies" type="button" class="overhaul-all-btn" title="Phase-tune all ready Sister World orbital rectennas (+15% TW for 30s)">⚡ Tune All</button>
+                <span id="space-colonies-count" class="console-subtitle mono">1 Ecumenopolis</span>
+              </div>
             </div>
             <div id="space-colonies-list" class="upgrades-list"></div>
           </section>
@@ -2252,9 +2420,65 @@
         </div>
 
         <div id="tab-system" class="tab-pane">
-          <section id="automation-controls-section" style="display: none;">
+          <nav id="system-submenu-nav" class="submenu-nav-bar" aria-label="Settings Submenu Directory">
+            <button type="button" class="submenu-jump-btn" data-sys-jump="display-settings-section">Display &amp; 3D</button>
+            <button type="button" class="submenu-jump-btn" data-sys-jump="automation-controls-section">Automation</button>
+            <button type="button" class="submenu-jump-btn" data-sys-jump="telemetry-chart-section">Telemetry</button>
+            <button type="button" class="submenu-jump-btn" data-sys-jump="challenges-section">Challenges</button>
+            <button type="button" class="submenu-jump-btn" data-sys-jump="stats-settings-section">Stats</button>
+            <button type="button" class="submenu-jump-btn" data-sys-jump="save-settings-section">Save &amp; Data</button>
+          </nav>
+
+          <section id="display-settings-section">
+            <div class="section-head">
+              <h2 class="section-title">Display, 3D Viewport &amp; Themes</h2>
+              <span class="console-subtitle mono">Shortcuts: V · W · Shift+D</span>
+            </div>
+            <div class="upgrades-list">
+              <div class="toggle-row" style="gap: 8px;">
+                <div class="setting-item-col">
+                  <span class="setting-item-title">Viewport Renderer (V key)</span>
+                  <span id="sys-render-desc" class="setting-item-sub">2D: Classic painterly canvas for Planet Valley &amp; Sector Map</span>
+                </div>
+                <div class="seg-group" role="group" aria-label="Viewport Renderer Mode">
+                  <button type="button" class="seg-btn active" data-render-mode="2d" title="Classic 2D Painterly Canvas for both Planet Valley and Space Sector Map">2D</button>
+                  <button type="button" class="seg-btn" data-render-mode="optA" title="Hybrid Option A: 2D Painterly Planet Valley + Three.js 3D Space Orrery">3D Space</button>
+                  <button type="button" class="seg-btn" data-render-mode="optB" title="Full 3D Option B: Three.js 3D Diorama Valley + 3D Space Orrery">Full 3D</button>
+                </div>
+              </div>
+              <div class="toggle-row" style="gap: 8px;">
+                <div class="setting-item-col">
+                  <span class="setting-item-title">Console Color Theme</span>
+                  <span id="sys-theme-desc" class="setting-item-sub">Classic: Warm utility brass &amp; dark slate control room</span>
+                </div>
+                <div class="seg-group" role="group" aria-label="Console Theme">
+                  <button type="button" class="seg-btn active" data-ui-theme="classic" title="Warm utility brass &amp; dark slate control room">Classic</button>
+                  <button type="button" class="seg-btn" data-ui-theme="obsidian" title="High-contrast pitch obsidian &amp; amber night shift">Obsidian</button>
+                  <button type="button" class="seg-btn" data-ui-theme="cobalt" title="Deep substation cobalt blue &amp; crisp telemetry">Cobalt</button>
+                </div>
+              </div>
+              <label class="toggle-row" style="gap: 10px; cursor: pointer;">
+                <div class="setting-item-col">
+                  <span class="setting-item-title">Watch Mode (W key)</span>
+                  <span class="setting-item-sub">Hides operator console for a full-screen valley or space panorama &amp; requests screen wake lock</span>
+                </div>
+                <input id="opt-watch-toggle" type="checkbox" />
+              </label>
+              <label class="toggle-row" style="gap: 10px; cursor: pointer;">
+                <div class="setting-item-col">
+                  <span class="setting-item-title">Reduced Motion</span>
+                  <span class="setting-item-sub">Softens lightning flashes, laser beam pulses, camera fly-ins &amp; particle motion</span>
+                </div>
+                <input id="opt-reduced-motion" type="checkbox" />
+              </label>
+              <button id="btn-system-cheat" type="button" class="action-btn">🛠️ Toggle Playtest Cheat Deck (Shift+D)</button>
+            </div>
+          </section>
+
+          <section id="automation-controls-section">
             <div class="section-head">
               <h2 class="section-title">Automation Dispatch</h2>
+              <span id="auto-status-badge" class="console-subtitle mono">0 / 3 Online</span>
             </div>
             <div id="automation-toggles" class="upgrades-list"></div>
           </section>
@@ -2263,11 +2487,12 @@
             <div class="section-head">
               <h2 class="section-title">Live Telemetry History</h2>
               <div class="seg-group" role="group" aria-label="Telemetry Chart Series">
-                <button type="button" class="seg-btn active" data-tel-mode="all">All</button>
-                <button type="button" class="seg-btn" data-tel-mode="grid">Grid</button>
-                <button type="button" class="seg-btn" data-tel-mode="econ">Market</button>
+                <button type="button" class="seg-btn active" data-tel-mode="all" title="Show all 4 grid &amp; financial telemetry series">All</button>
+                <button type="button" class="seg-btn" data-tel-mode="grid" title="Show Supply wattage &amp; Public Approval %">Grid</button>
+                <button type="button" class="seg-btn" data-tel-mode="econ" title="Show Net Revenue/s &amp; Exchange Index / Swarm TW">Market</button>
               </div>
             </div>
+            <div class="setting-item-sub" style="margin-bottom: 6px;">Rolling 48-sample trend across grid supply, net cashflow, civic approval, and stock index / fleet TW.</div>
             <div class="telemetry-chart-card">
               <div class="telemetry-svg-wrap" aria-label="Historical Telemetry Sparkline Chart">
                 <svg id="telemetry-svg" width="100%" height="94" viewBox="0 0 356 94" preserveAspectRatio="none">
@@ -2294,55 +2519,26 @@
               <h2 class="section-title">Operator Challenge Runs</h2>
               <span id="challenges-won-badge" class="console-subtitle mono" style="color: var(--amber);">0 / 3 Won</span>
             </div>
+            <div class="setting-item-sub" style="margin-bottom: 6px;">Optional scenario trials. Starting or aborting resets ONLY your Active Frontier Colony — all Sister Worlds, World Seeds, Perks, Medals, and Space Empire progress stay intact.</div>
             <div id="challenges-list" class="upgrades-list"></div>
           </section>
 
-          <section>
+          <section id="stats-settings-section">
             <div class="section-head">
               <h2 class="section-title">Utility Telemetry &amp; Stats</h2>
+              <span class="console-subtitle mono">World / Lifetime</span>
             </div>
             <div id="stats-grid" class="stats-grid"></div>
           </section>
 
-          <section>
-            <div class="section-head">
-              <h2 class="section-title">Display, Themes &amp; Playtest</h2>
-            </div>
-            <div class="upgrades-list">
-              <div class="toggle-row">
-                <span>Viewport Renderer (A/B)</span>
-                <div class="seg-group" role="group" aria-label="Viewport Renderer Mode">
-                  <button type="button" class="seg-btn active" data-render-mode="2d">2D</button>
-                  <button type="button" class="seg-btn" data-render-mode="optA">Opt A</button>
-                  <button type="button" class="seg-btn" data-render-mode="optB">Opt B</button>
-                </div>
-              </div>
-              <div class="toggle-row">
-                <span>Console Brass Theme</span>
-                <div class="seg-group" role="group" aria-label="Console Theme">
-                  <button type="button" class="seg-btn active" data-ui-theme="classic">Classic</button>
-                  <button type="button" class="seg-btn" data-ui-theme="obsidian">Obsidian</button>
-                  <button type="button" class="seg-btn" data-ui-theme="cobalt">Cobalt</button>
-                </div>
-              </div>
-              <label class="toggle-row">
-                <span>Watch Mode (W key)</span>
-                <input id="opt-watch-toggle" type="checkbox" />
-              </label>
-              <label class="toggle-row">
-                <span>Reduced Motion</span>
-                <input id="opt-reduced-motion" type="checkbox" />
-              </label>
-              <button id="btn-system-cheat" type="button" class="action-btn">🛠️ Toggle Playtest Cheat Panel (Shift+D)</button>
-            </div>
-          </section>
-
-          <section>
+          <section id="save-settings-section">
             <div class="section-head">
               <h2 class="section-title">Save Management</h2>
+              <span class="console-subtitle mono">Autosave: 5s · GLS2</span>
             </div>
+            <div class="setting-item-sub" style="margin-bottom: 6px;">Progress autosaves every 5s to local browser storage. Export a signed GLS2 code to back up or transfer across devices.</div>
             <div class="upgrades-list">
-              <textarea id="save-code-box" class="save-textarea" placeholder="Click Export Save to copy your save code, or paste a save code here to Import..."></textarea>
+              <textarea id="save-code-box" class="save-textarea" placeholder="Click Export Save to copy your signed GLS2 save code, or paste a save code here to Import..."></textarea>
               <div class="btn-row">
                 <button id="btn-save-now" type="button" class="action-btn">Save Now</button>
                 <button id="btn-export-save" type="button" class="action-btn">Export Save</button>
@@ -2485,7 +2681,8 @@
       { id: 'perk_scale',   name: 'Modular Prefab Yards',     costSeeds: 2, desc: 'Plant cost scaling drops from ×1.15 to ×1.13 per unit owned' },
       { id: 'perk_stellar', name: 'Kardashev Relay',          costSeeds: 3, desc: 'All power plants permanently produce ×2 output' }
     ];
-    const PERK_MAP = Object.fromEntries(COLONY_PERKS.map((p) => [p.id, p]));
+    const nullMap = (obj) => Object.assign(Object.create(null), obj);
+    const PERK_MAP = nullMap(Object.fromEntries(COLONY_PERKS.map((p) => [p.id, p])));
 
     const MEGA_PROJECTS = [
       { id: 'mega_rail',     name: 'Valley Electric Rail',       unlockSize: 2, cost: 18e3,   drawKW: 25,     desc: '+15% civic demand pull & +10% tariff price (draws 25 kW)',     log: 'Lakeside electric rail causeway opened. Commuter train running.' },
@@ -2493,7 +2690,7 @@
       { id: 'mega_cryo',     name: 'Superconducting Ring',       unlockSize: 6, cost: 480e6,  drawKW: 90e3,   desc: 'Zero I²R line loss at any PF & +600s storage (draws 90 MW)',    log: 'Cryogenic superconducting ring energized around the bay.' },
       { id: 'mega_elevator', name: 'Orbital Space Elevator',     unlockSize: 8, cost: 110e9,  drawKW: 3.2e6,  desc: 'Orbital & Dyson ×2 output + All Plants +25% (draws 3.2 GW)',   log: 'Orbital Space Elevator tether anchored to the central arcology!' }
     ];
-    const MEGA_MAP = Object.fromEntries(MEGA_PROJECTS.map((m) => [m.id, m]));
+    const MEGA_MAP = nullMap(Object.fromEntries(MEGA_PROJECTS.map((m) => [m.id, m])));
 
     const CONTRACT_TIERS = [
       { minSize: 1, name: 'Timber Sawmill Run',       surge: 0.18 },
@@ -2519,60 +2716,69 @@
       'World Technate'
     ];
 
-    const GOV_REGIMES = {
+    const GOV_REGIMES = nullMap({
       welfare:  { id: 'welfare',  name: 'Civic Welfare', desc: '+10% approval, +15% growth speed, +15s storage' },
       market:   { id: 'market',   name: 'Free Market',   desc: '+18% retail tariff, +20% export rate, -10% approval' },
       technate: { id: 'technate', name: 'Technate',      desc: '+50% Lab R&D rate, -10% plant cost, -15% wear, -6% tariff' }
-    };
+    });
 
     const GOV_POLICIES = [
       {
         id: 'pol_rural', name: 'Rural Electrification Grant', unlockSize: 1, tag: 'Civic', approvalDelta: 8,
+        tickers: '↑ VGLT & VERD',
         buff: '+25% civic demand pull, +8% tariff & +8% approval',
         tradeoff: 'Trade-off: +10% power needed per citizen'
       },
       {
         id: 'pol_thermal', name: 'Thermal Deregulation', unlockSize: 1, tag: 'Baseload', approvalDelta: -10,
+        tickers: '↑ PYRO · ↓ VERD',
         buff: 'Diesel, Geothermal & Nuclear output +35%',
         tradeoff: 'Trade-off: +30% plant wear rate & -10% approval'
       },
       {
         id: 'pol_green', name: 'Feed-In Renewable Subsidy', unlockSize: 2, tag: 'Clean', approvalDelta: 10,
+        tickers: '↑ VERD · ↓ PYRO',
         buff: 'Water, Wind, Solar & Hydro +30%, +15% export & +10% approval',
         tradeoff: 'Trade-off: -8% retail tariff'
       },
       {
         id: 'pol_zoning', name: 'Industrial Tax Abatement', unlockSize: 2, tag: 'Industry', approvalDelta: -4,
+        tickers: '↑ PYRO',
         buff: 'Plant & Mega-Project costs -15% & Contract cash +30%',
         tradeoff: 'Trade-off: -10% retail tariff & -4% approval'
       },
       {
         id: 'pol_insulation', name: 'Strict Building Codes', unlockSize: 3, tag: 'Efficiency', approvalDelta: 8,
+        tickers: '↑ VERD & VGLT',
         buff: 'Power needed per citizen -18% & +8% approval',
         tradeoff: 'Trade-off: +10% power plant build cost'
       },
       {
         id: 'pol_public_om', name: 'Public Works O&M Corps', unlockSize: 4, tag: 'Maint', approvalDelta: 6,
+        tickers: '↑ VGLT',
         buff: 'Crew O&M cost -50%, wear -35% & +90s battery reserve',
         tradeoff: 'Trade-off: -6% municipal tariff levy'
       },
       {
         id: 'pol_science', name: 'National Science Endowment', unlockSize: 5, tag: 'R&D', approvalDelta: 4,
+        tickers: '↑ ASTR',
         buff: 'Utility Lab R&D rate 2× & max Lab upgrade discount +10%',
         tradeoff: 'Trade-off: -8% all plant output (research draw)'
       },
       {
         id: 'pol_sovereign', name: 'Peak Sovereign Tariff', unlockSize: 6, tag: 'Fiscal', approvalDelta: -14,
+        tickers: '↑ VGLT & PYRO',
         buff: '+35% retail tariff & +15s Peak Pricing duration',
         tradeoff: 'Trade-off: -14% approval & -8% demand pull'
       },
       {
         id: 'pol_orbital', name: 'Stellar Frontier Act', unlockSize: 7, tag: 'Stellar', approvalDelta: 6,
+        tickers: '↑ ASTR',
         buff: 'Fusion, Orbital & Dyson output +45% & +6% approval',
         tradeoff: 'Trade-off: +25% crew O&M cost & +5% citizen draw'
       }
     ];
-    const POLICY_MAP = Object.fromEntries(GOV_POLICIES.map((p) => [p.id, p]));
+    const POLICY_MAP = nullMap(Object.fromEntries(GOV_POLICIES.map((p) => [p.id, p])));
 
     const PLANET_BIOMES = [
       {
@@ -2596,7 +2802,7 @@
         challenge: 'Heavy industry (+25% citizen draw · +20% wear)'
       }
     ];
-    const BIOME_MAP = Object.fromEntries(PLANET_BIOMES.map((b) => [b.id, b]));
+    const BIOME_MAP = nullMap(Object.fromEntries(PLANET_BIOMES.map((b) => [b.id, b])));
 
     const INTERTIE_TOWNS = [
       {
@@ -2620,7 +2826,7 @@
         log: '765 kV UHV Spaceport trunkline energized — orbital launch pads fed from valley bus.'
       }
     ];
-    const INTERTIE_MAP = Object.fromEntries(INTERTIE_TOWNS.map((t) => [t.id, t]));
+    const INTERTIE_MAP = nullMap(Object.fromEntries(INTERTIE_TOWNS.map((t) => [t.id, t])));
 
     const CRISIS_TYPES = [
       {
@@ -2648,7 +2854,7 @@
         bTitle: 'Throttle Queue', bSub: '+10% load for 30s · safe payout', bSurge: 0.10, bCashSec: 22, bApp: 0
       }
     ];
-    const CRISIS_MAP = Object.fromEntries(CRISIS_TYPES.map((c) => [c.id, c]));
+    const CRISIS_MAP = nullMap(Object.fromEntries(CRISIS_TYPES.map((c) => [c.id, c])));
 
     const MEDALS = [
       { id: 'm_spark',     name: 'First Spark',        icon: 'bolt',   desc: 'Commission your 1st generator' },
@@ -2676,7 +2882,7 @@
       { id: 'm_biomes',    name: 'Exoplanet Surveyor', icon: 'globe',  desc: 'Complete Tidal, Mesa, or Crater world' },
       { id: 'm_allbiomes', name: 'Grand Terraformer',  icon: 'star',   desc: 'Complete all 3 specialist Planet Biomes' }
     ];
-    const MEDAL_MAP = Object.fromEntries(MEDALS.map((m) => [m.id, m]));
+    const MEDAL_MAP = nullMap(Object.fromEntries(MEDALS.map((m) => [m.id, m])));
 
     const STOCK_FEE = 0.015;
     const STOCK_HOLD_CD = 12.0;
@@ -2707,7 +2913,7 @@
         hint: 'High-beta R&D: rises w/ Technate, Science/Stellar acts, Lab & Gain'
       }
     ];
-    const STOCK_MAP = Object.fromEntries(STOCK_ASSETS.map((s, idx) => [s.id, { ...s, idx }]));
+    const STOCK_MAP = nullMap(Object.fromEntries(STOCK_ASSETS.map((s, idx) => [s.id, { ...s, idx }])));
 
     const SPACE_STATIONS = [
       {
@@ -2727,13 +2933,13 @@
         desc: 'Fabricates +2.0 Autonomous Drones/s & +10 drones per manual Wing'
       }
     ];
-    const SPACE_STATION_MAP = Object.fromEntries(SPACE_STATIONS.map((s) => [s.id, s]));
+    const SPACE_STATION_MAP = nullMap(Object.fromEntries(SPACE_STATIONS.map((s) => [s.id, s])));
 
-    const SPACE_DOCTRINES = {
+    const SPACE_DOCTRINES = nullMap({
       doc_balanced: { id: 'doc_balanced', name: 'Relay Concordat' },
       doc_armada:   { id: 'doc_armada',   name: 'Armada Mobilize' },
       doc_aegis:    { id: 'doc_aegis',    name: 'Bastion Aegis' }
-    };
+    });
 
     const SPACE_EVENTS = [
       {
@@ -2761,7 +2967,7 @@
         bTitle: 'Standard Toll', bSub: 'Modest steady transit fee · Keep 100% Swarm TW'
       }
     ];
-    const SPACE_EVENT_MAP = Object.fromEntries(SPACE_EVENTS.map((e) => [e.id, e]));
+    const SPACE_EVENT_MAP = nullMap(Object.fromEntries(SPACE_EVENTS.map((e) => [e.id, e])));
 
     const RIVAL_SECTOR_NAMES = [
       'Rust-Belt Scavengers',
@@ -2795,7 +3001,7 @@
       { id: 'doldrums', name: 'High-Pressure Calm', minSize: 2, solar: 1.10, wind: 0.60, hydro: 1.00, demand: 1.00, rain: 0.0, heat: 0.2, badge: '-40% Wind · +10% Sun',  dispatch: 'Stagnant high-pressure dome settled (-40% Wind, +10% Solar).' },
       { id: 'heat',     name: 'Summer Heatwave',    minSize: 3, solar: 1.15, wind: 0.75, hydro: 0.90, demand: 1.14, rain: 0.0, heat: 1.0, badge: '+14% AC Load · +15% Sun', dispatch: 'Heatwave warning: Air-conditioning load +14%, Solar +15%, Wind -25%.' }
     ];
-    const WEATHER_MAP = Object.fromEntries(WEATHER_TYPES.map((w) => [w.id, w]));
+    const WEATHER_MAP = nullMap(Object.fromEntries(WEATHER_TYPES.map((w) => [w.id, w])));
 
     function calcDailyLoadCurve(dayTime, highestSize, hasSmartTOU, isEclipse = false) {
       if (highestSize < 3 && !isEclipse) return { mult: 1.0, phase: 'flat' };
@@ -3176,7 +3382,7 @@
       }
     );
 
-    const UPGRADE_MAP = Object.fromEntries(UPGRADES.map((u) => [u.id, u]));
+    const UPGRADE_MAP = nullMap(Object.fromEntries(UPGRADES.map((u) => [u.id, u])));
 
     const RD_BRANCHES = [
       { id: 'phys',  name: 'Grid Physics' },
@@ -3194,7 +3400,7 @@
       { id: 'rd_astro_2', branch: 'astro', tier: 2, req: 'rd_astro_1',labCost: 35e3,    name: 'Maser Optics',      desc: 'Orbital & Dyson +30%, +12% Relay Eff & +20% Bastion chg' },
       { id: 'rd_astro_3', branch: 'astro', tier: 3, req: 'rd_astro_2',labCost: 2.5e6,   name: '🛰️ Dyson Array Key', desc: 'Keystone: +25% Relay TW, +35% Swarm TW & Orbital/Dyson +40%', keystone: true }
     ];
-    const RD_TECH_MAP = Object.fromEntries(RD_TECH_NODES.map((n) => [n.id, n]));
+    const RD_TECH_MAP = nullMap(Object.fromEntries(RD_TECH_NODES.map((n) => [n.id, n])));
 
     const KARDASHEV_WONDERS = [
       {
@@ -3218,7 +3424,7 @@
         log: 'MATRIOSHKA STELLAR BRAIN ONLINE. Kardashev Type-III Ascension achieved!'
       }
     ];
-    const WONDER_MAP = Object.fromEntries(KARDASHEV_WONDERS.map((w) => [w.id, w]));
+    const WONDER_MAP = nullMap(Object.fromEntries(KARDASHEV_WONDERS.map((w) => [w.id, w])));
 
     const CHALLENGE_MODES = [
       {
@@ -3237,7 +3443,7 @@
         reward: '+25% permanent Stock Seat Limit & +15% Lab R&D rate'
       }
     ];
-    const CHALLENGE_MAP = Object.fromEntries(CHALLENGE_MODES.map((c) => [c.id, c]));
+    const CHALLENGE_MAP = nullMap(Object.fromEntries(CHALLENGE_MODES.map((c) => [c.id, c])));
 
     function createFreshState() {
       const sizeReachedAt = Array(CITY_SIZES.length).fill(null);
@@ -3372,14 +3578,85 @@
     }
 
     let state = createFreshState();
+    let inspectedColonyIdx = -1;
 
     function isSpaceUnlocked() {
       return (Number(state.worldsSeeded) || 0) >= 1;
     }
 
+    function getInspectedColonyIndex() {
+      if (!isSpaceUnlocked() || !state.space || !Array.isArray(state.space.colonies)) {
+        inspectedColonyIdx = -1;
+        return -1;
+      }
+      if (!Number.isInteger(inspectedColonyIdx) || inspectedColonyIdx < 0 || inspectedColonyIdx >= state.space.colonies.length) {
+        inspectedColonyIdx = -1;
+        return -1;
+      }
+      return inspectedColonyIdx;
+    }
+
+    function setInspectedColonyIndex(idx) {
+      if (!isSpaceUnlocked()) {
+        inspectedColonyIdx = -1;
+        return -1;
+      }
+      const sp = ensureSpaceState();
+      if (typeof idx !== 'number' || !Number.isInteger(idx) || idx < 0 || idx >= sp.colonies.length) {
+        inspectedColonyIdx = -1;
+        return -1;
+      }
+      inspectedColonyIdx = idx;
+      return inspectedColonyIdx;
+    }
+
+    function getSisterColonyEqFloor(c, maintSupport = 0) {
+      if (state.space && state.space.wonders && state.space.wonders.kw_matrioshka) return 1.0;
+      const rPct = [30, 60, 90].includes(Number(c && c.relayPct)) ? Number(c.relayPct) : 60;
+      const relDelta = rPct === 30 ? 0.04 : rPct === 90 ? -0.05 : 0.0;
+      const baseFloor = (c && c.trim === 'over')
+        ? Math.min(0.96, 0.80 + Math.max(0, maintSupport) * 0.03)
+        : 0.98;
+      return Math.max(0.75, Math.min(0.99, baseFloor + relDelta));
+    }
+
+    function getSisterLocalLabBonusFrac() {
+      if (!isSpaceUnlocked()) return 0;
+      const sp = ensureSpaceState();
+      let bonus = 0;
+      for (let i = 0; i < sp.colonies.length; i++) {
+        const col = sp.colonies[i];
+        if (!col || typeof col !== 'object') continue;
+        const rPct = [30, 60, 90].includes(Number(col.relayPct)) ? Number(col.relayPct) : 60;
+        bonus += (rPct === 30 ? 0.18 : rPct === 60 ? 0.08 : 0.0);
+      }
+      return Math.max(0, Math.min(0.45, bonus));
+    }
+
     function calcDefaultColonyTW(idx, biomeId) {
       const bMult = biomeId === 'crater' ? 1.25 : biomeId === 'mesa' ? 1.15 : biomeId === 'archipelago' ? 1.10 : 1.0;
       return 18.0 * Math.pow(1.65, Math.min(20, Math.max(0, idx))) * bMult;
+    }
+
+    function sanitizeSelectedSpaceNode(rawNode, colCount) {
+      if (typeof rawNode !== 'string') return 'frontier';
+      if (
+        rawNode === 'frontier' ||
+        rawNode === 'st_relay' ||
+        rawNode === 'st_battery' ||
+        rawNode === 'st_defense' ||
+        rawNode === 'st_shipyard' ||
+        rawNode === 'swarm' ||
+        rawNode === 'event'
+      ) {
+        return rawNode;
+      }
+      const m = /^col_(0|[1-9]\d*)$/.exec(rawNode);
+      if (m) {
+        const idx = Number(m[1]);
+        if (Number.isInteger(idx) && idx >= 0 && idx < colCount) return rawNode;
+      }
+      return 'frontier';
     }
 
     function ensureSpaceState() {
@@ -3390,7 +3667,9 @@
       if (sp.viewMode !== 'planet' && sp.viewMode !== 'space') sp.viewMode = 'planet';
       if (!isSpaceUnlocked()) {
         sp.viewMode = 'planet';
+        sp.selectedNode = 'frontier';
         sp.colonies = [];
+        inspectedColonyIdx = -1;
         return sp;
       }
       if (![20, 60, 90].includes(Number(sp.relaySwarmPct))) sp.relaySwarmPct = 60;
@@ -3424,22 +3703,39 @@
       if (!Array.isArray(sp.colonies)) sp.colonies = [];
 
       const targetCols = Math.min(24, Math.max(0, Math.floor(Number(state.worldsSeeded) || 0)));
-      while (sp.colonies.length < targetCols) {
-        const idx = sp.colonies.length;
-        const bId = PLANET_BIOMES[idx % PLANET_BIOMES.length].id;
-        sp.colonies.push({
-          worldNum: idx + 1,
-          biome: bId,
-          baseTW: calcDefaultColonyTW(idx, bId),
-          relayPct: 60,
-          trim: 'nom',
-          cond: 1.0,
-          tuneSec: 0,
-          tuneCd: 0
-        });
+      for (let i = 0; i < targetCols; i++) {
+        const defB = PLANET_BIOMES[i % PLANET_BIOMES.length].id;
+        const c = sp.colonies[i];
+        if (!c || typeof c !== 'object' || Array.isArray(c)) {
+          sp.colonies[i] = {
+            worldNum: i + 1,
+            biome: defB,
+            baseTW: calcDefaultColonyTW(i, defB),
+            relayPct: 60,
+            trim: 'nom',
+            cond: 1.0,
+            tuneSec: 0,
+            tuneCd: 0
+          };
+        } else {
+          const bId = BIOME_MAP[c.biome] ? c.biome : defB;
+          const defTW = calcDefaultColonyTW(i, bId);
+          c.worldNum = i + 1;
+          c.biome = bId;
+          c.baseTW = Number.isFinite(c.baseTW) ? Math.max(10.0, Math.min(defTW * 2.5, c.baseTW)) : defTW;
+          c.relayPct = [30, 60, 90].includes(Number(c.relayPct)) ? Number(c.relayPct) : 60;
+          c.trim = (c.trim === 'eco' || c.trim === 'nom' || c.trim === 'over') ? c.trim : 'nom';
+          c.cond = Number.isFinite(c.cond) ? Math.max(0.72, Math.min(1.0, c.cond)) : 1.0;
+          c.tuneSec = Number.isFinite(c.tuneSec) ? Math.max(0, Math.min(30.0, c.tuneSec)) : 0;
+          c.tuneCd = Number.isFinite(c.tuneCd) ? Math.max(0, Math.min(45.0, c.tuneCd)) : 0;
+        }
       }
       if (sp.colonies.length > targetCols) {
         sp.colonies = sp.colonies.slice(0, targetCols);
+      }
+      sp.selectedNode = sanitizeSelectedSpaceNode(sp.selectedNode, sp.colonies.length);
+      if (!Number.isInteger(inspectedColonyIdx) || inspectedColonyIdx < 0 || inspectedColonyIdx >= sp.colonies.length) {
+        inspectedColonyIdx = -1;
       }
 
       if (!sp.battle || typeof sp.battle !== 'object') {
@@ -3586,6 +3882,10 @@
         if (!state.activeChallenge) return false;
         const oldName = CHALLENGE_MAP[state.activeChallenge] ? CHALLENGE_MAP[state.activeChallenge].name : 'Challenge';
         state.activeChallenge = '';
+        inspectedColonyIdx = -1;
+        if (isSpaceUnlocked()) {
+          ensureSpaceState().selectedNode = 'frontier';
+        }
         recomputeDerived();
         logDispatch(`${oldName} challenge aborted. Standard grid rules restored.`);
         showToast(`Aborted ${oldName}.`);
@@ -3671,6 +3971,7 @@
         state.nextCrisisSec = 48 + Math.random() * 22;
       }
 
+      inspectedColonyIdx = -1;
       resetLiveTelemetry();
       ensureSpaceState();
       recomputeDerived();
@@ -3793,6 +4094,35 @@
       return 1 + Math.max(-0.20, Math.min(0.20, norm * 0.20));
     }
 
+    function calcApprovalBreakdown() {
+      if (!isGovChartered()) {
+        return { targetApp: 75, relDelta: 0, tariffDelta: 0, regDelta: 0, polDelta: 0, appealDelta: 0, nextSlotHint: '' };
+      }
+      const relDelta = live.statusMode === 'ok'
+        ? 12
+        : live.statusMode === 'battery'
+          ? 5
+          : -Math.round(34 * (1 - (Number(live.servedRatio) || 0)));
+      const tariffDelta = -(Number(state.tariffStep) || 0) * 4;
+      const reg = getGovRegime();
+      const regDelta = reg === 'welfare' ? 10 : reg === 'market' ? -10 : 0;
+      let polDelta = 0;
+      for (let p = 0; p < GOV_POLICIES.length; p++) {
+        if (isPolicyActive(GOV_POLICIES[p].id)) polDelta += GOV_POLICIES[p].approvalDelta;
+      }
+      const appealDelta = (state.govAppealSec || 0) > 0 ? 6 : 0;
+      const targetApp = Math.round(Math.max(5, Math.min(100, 68 + relDelta + tariffDelta + regDelta + polDelta + appealDelta)));
+      let nextSlotHint = '';
+      if (state.highestSize < 3) nextSlotHint = 'Next Council Slot unlocks at City (6,000 people)';
+      else if (state.highestSize < 6) nextSlotHint = 'Next Council Slot unlocks at Megacity (10M people)';
+      else if (state.highestSize < 9) nextSlotHint = 'Next Council Slot unlocks at Continental City (40B people)';
+      else nextSlotHint = 'Maximum Civic Charter slots unlocked (4/4)';
+      const econKeyNote = hasTech('rd_econ_3')
+        ? ' · R&D Econ Keystone (+1 slot active ✓)'
+        : (getWorldKeystone() ? '' : ' · R&D Econ Keystone adds +1 bonus slot');
+      return { targetApp, relDelta, tariffDelta, regDelta, polDelta, appealDelta, nextSlotHint: nextSlotHint + econKeyNote };
+    }
+
     function getLabRateMult() {
       let m = 0.75;
       if (getGovRegime() === 'technate') m *= 1.50;
@@ -3802,6 +4132,7 @@
       if (hasTech('rd_astro_1')) m *= 1.30;
       if (hasChallengeWon('chal_volatile')) m *= 1.15;
       if (isWonderBuilt('kw_matrioshka')) m *= 2.0;
+      m *= (1 + getSisterLocalLabBonusFrac());
       return m;
     }
 
@@ -5066,6 +5397,7 @@
 
       const starliftMult = (sp.wonders && sp.wonders.kw_starlifter) ? 1.35 : 1.0;
       const matrioshkaOn = !!(sp.wonders && sp.wonders.kw_matrioshka);
+      const maintSupport = (sp.stations.st_relay || 0) + (sp.stations.st_defense || 0);
       let sisterBeamedTW = 0;
       const colonyOutputs = [];
       for (let i = 0; i < sp.colonies.length; i++) {
@@ -5076,8 +5408,11 @@
         const totTW = c.baseTW * starliftMult * trimMult * condMult * tuneMult;
         const rPct = [30, 60, 90].includes(Number(c.relayPct)) ? Number(c.relayPct) : 60;
         const beamedTW = totTW * (rPct / 100);
+        const localTW = Math.max(0, totTW - beamedTW);
+        const eqFloorPct = Math.round(getSisterColonyEqFloor(c, maintSupport) * 100);
+        const labBonusPct = rPct === 30 ? 18 : rPct === 60 ? 8 : 0;
         sisterBeamedTW += beamedTW;
-        colonyOutputs.push({ totTW, beamedTW, condPct: Math.round(condMult * 100) });
+        colonyOutputs.push({ totTW, beamedTW, localTW, condPct: Math.round(condMult * 100), eqFloorPct, labBonusPct });
       }
 
       const batLv = sp.stations.st_battery || 0;
@@ -5175,10 +5510,13 @@
       if (!isSpaceUnlocked()) return false;
       if (trim !== 'eco' && trim !== 'nom' && trim !== 'over') return false;
       const sp = ensureSpaceState();
+      if (!Number.isInteger(colIdx) || colIdx < 0 || colIdx >= sp.colonies.length) return false;
       const c = sp.colonies[colIdx];
       if (!c || c.trim === trim) return false;
       c.trim = trim;
-      logDispatch(`World #${c.worldNum} grid trim set to ${trim.toUpperCase()}.`);
+      recomputeDerived();
+      const label = trim === 'over' ? 'OVERDRIVE (128% TW)' : trim === 'eco' ? 'ECO (85% TW)' : 'NOMINAL (100% TW)';
+      logDispatch(`World #${c.worldNum} grid trim set to ${label}.`);
       return true;
     }
 
@@ -5187,23 +5525,46 @@
       const p = Number(pct);
       if (p !== 30 && p !== 60 && p !== 90) return false;
       const sp = ensureSpaceState();
+      if (!Number.isInteger(colIdx) || colIdx < 0 || colIdx >= sp.colonies.length) return false;
       const c = sp.colonies[colIdx];
       if (!c || c.relayPct === p) return false;
       c.relayPct = p;
-      logDispatch(`World #${c.worldNum} laser relay export set to ${p}%.`);
+      recomputeDerived();
+      const labTag = p === 30 ? ' (+18% Lab & +4% cond floor)' : p === 60 ? ' (+8% Lab)' : ' (Max Beam · -5% cond floor)';
+      logDispatch(`World #${c.worldNum} laser relay uplink set to ${p}%${labTag}.`);
       return true;
     }
 
     function tuneColonyPlanet(colIdx) {
       if (!isSpaceUnlocked()) return false;
       const sp = ensureSpaceState();
+      if (!Number.isInteger(colIdx) || colIdx < 0 || colIdx >= sp.colonies.length) return false;
       const c = sp.colonies[colIdx];
       if (!c || (c.tuneCd || 0) > 0) return false;
       c.cond = 1.0;
       c.tuneSec = 30.0;
-      c.tuneCd = 20.0;
-      logDispatch(`World #${c.worldNum} orbital rectennas phase-tuned (+15% TW for 30s).`);
+      c.tuneCd = 45.0;
+      logDispatch(`World #${c.worldNum} orbital rectennas phase-tuned (100% cond & +15% TW for 30s, 45s cd).`);
       return true;
+    }
+
+    function tuneAllColonyPlanets() {
+      if (!isSpaceUnlocked()) return 0;
+      const sp = ensureSpaceState();
+      let count = 0;
+      for (let i = 0; i < sp.colonies.length; i++) {
+        const c = sp.colonies[i];
+        if (c && (c.tuneCd || 0) <= 0) {
+          c.cond = 1.0;
+          c.tuneSec = 30.0;
+          c.tuneCd = 45.0;
+          count++;
+        }
+      }
+      if (count > 0) {
+        logDispatch(`Phase-tuned orbital rectennas on ${count} Sister ${count === 1 ? 'World' : 'Worlds'} (+15% TW for 30s, 45s cd).`);
+      }
+      return count;
     }
 
     function engageOrRetreatSwarm() {
@@ -5325,9 +5686,7 @@
           c.cond = 1.0;
           continue;
         }
-        const eqFloor = c.trim === 'over'
-          ? Math.min(0.96, 0.80 + maintSupport * 0.03)
-          : 0.98;
+        const eqFloor = getSisterColonyEqFloor(c, maintSupport);
         const curC = Number.isFinite(c.cond) ? c.cond : 1.0;
         if (curC > eqFloor) {
           c.cond = Math.max(eqFloor, curC - 0.0035 * dt);
@@ -5514,6 +5873,28 @@
       }
     }
 
+    function relaxSteadyApproval(dt, isBrownout) {
+      if (!isGovChartered()) {
+        state.approval = 75;
+        return;
+      }
+      let targetApp = 68 + (isBrownout ? -20 : 12);
+      targetApp -= (Number(state.tariffStep) || 0) * 4;
+      const reg = getGovRegime();
+      if (reg === 'welfare') targetApp += 10;
+      else if (reg === 'market') targetApp -= 10;
+      for (let p = 0; p < GOV_POLICIES.length; p++) {
+        if (isPolicyActive(GOV_POLICIES[p].id)) targetApp += GOV_POLICIES[p].approvalDelta;
+      }
+      if ((state.govAppealSec || 0) > 0) targetApp += 6;
+      targetApp = Math.max(5, Math.min(100, targetApp));
+      const curApp = typeof state.approval === 'number' ? state.approval : 75;
+      state.approval = curApp + (targetApp - curApp) * (1 - Math.exp(-dt / 8.0));
+      if (Math.abs(state.approval - derived.lastApprovalSnap) >= 1.5) {
+        recomputeDerived();
+      }
+    }
+
     function settleGapChunk(dt, settleActiveCrisis) {
       if (dt <= 0) return;
       state.worldElapsedSec += dt;
@@ -5654,6 +6035,7 @@
       live.avgIncomePerSec = steadyNow;
       const prevRoll = Number.isFinite(state.rollingIncomePerSec) ? Math.max(0, state.rollingIncomePerSec) : 1.5;
       state.rollingIncomePerSec = prevRoll + (steadyNow - prevRoll) * (1 - Math.exp(-dt / 20.0));
+      relaxSteadyApproval(dt, isGapBrown);
       updateMarket(dt, steadyNow, true, isGapBrown);
 
       if (state.contract && typeof state.contract === 'object') {
@@ -7186,6 +7568,7 @@
       state.autoPlantPolicy = autoPolicy;
       state.tutorialDone = true;
 
+      inspectedColonyIdx = -1;
       crankTokens = 3.0;
       resetLiveTelemetry();
       ensureSpaceState();
@@ -7665,9 +8048,10 @@
             trim: (rc && ['eco', 'nom', 'over'].includes(rc.trim)) ? rc.trim : 'nom',
             cond: rc ? clampNum(rc.cond, 0.72, 1.0, 1.0) : 1.0,
             tuneSec: rc ? clampNum(rc.tuneSec, 0, 30.0, 0) : 0,
-            tuneCd: rc ? clampNum(rc.tuneCd, 0, 25.0, 0) : 0
+            tuneCd: rc ? clampNum(rc.tuneCd, 0, 45.0, 0) : 0
           });
         }
+        sp.selectedNode = sanitizeSelectedSpaceNode(rawSp.selectedNode, sp.colonies.length);
 
         if (rawSp.battle && typeof rawSp.battle === 'object' && !Array.isArray(rawSp.battle)) {
           const bAct = Boolean(rawSp.battle.active) && sp.drones >= 2;
@@ -7702,6 +8086,7 @@
       }
 
       state = base;
+      inspectedColonyIdx = -1;
       ensureSpaceState();
       recomputeDerived();
       const loadMesa = getWorldBiome().id === 'mesa' ? 1.08 : 1.0;
@@ -7879,9 +8264,22 @@
                   }
                 }
               }
-              const netPerSec = calcSteadyNetRevenuePerSec();
+              const loadCeil = state.batteryMode === 'prep' ? 0.90 : 0.97;
+              const civicSupplyKW = Math.max(0, derived.avgSupplyKW - derived.fixedLoadKW);
+              const rawTargetPop = Math.max(START_POP, (civicSupplyKW * loadCeil * getDemandPullFactor()) / derived.powerPerPersonKW);
+              const safeCapPop = Math.max(START_POP, (civicSupplyKW * Math.min(0.985, loadCeil * getDemandPullFactor())) / (derived.powerPerPersonKW * loadMesa));
+              const targetPop = rawTargetPop >= state.population
+                ? Math.max(state.population, safeCapPop)
+                : Math.min(rawTargetPop, safeCapPop);
+              const growSpeed = (getGovRegime() === 'welfare' ? 1.15 : 1.0) * (isIntertieActive('tie_alpine') ? 1.25 : 1.0);
+              const tau = targetPop >= state.population ? ((hasPerk('perk_growth') ? 1.75 : 3.5) / growSpeed) : 35;
+              state.population += (targetPop - state.population) * (1 - Math.exp(-awaySec / tau));
+
               const offDemKW = state.population * derived.powerPerPersonKW * loadMesa + derived.fixedLoadKW;
               const offBrown = derived.avgSupplyKW + 1e-6 < offDemKW;
+              relaxSteadyApproval(remSec, offBrown);
+              recomputeDerived();
+              const netPerSec = calcSteadyNetRevenuePerSec();
               live.avgIncomePerSec = netPerSec;
               const prevRoll = Number.isFinite(state.rollingIncomePerSec) ? Math.max(0, state.rollingIncomePerSec) : 1.5;
               state.rollingIncomePerSec = prevRoll + (netPerSec - prevRoll) * (1 - Math.exp(-remSec / 20.0));
@@ -7902,17 +8300,6 @@
               const dayAdd = remSec / getDaySeconds();
               state.dayNumber += Math.floor(state.dayTime + dayAdd);
               state.dayTime = (state.dayTime + dayAdd) % 1;
-
-              const loadCeil = state.batteryMode === 'prep' ? 0.90 : 0.97;
-              const civicSupplyKW = Math.max(0, derived.avgSupplyKW - derived.fixedLoadKW);
-              const rawTargetPop = Math.max(START_POP, (civicSupplyKW * loadCeil * getDemandPullFactor()) / derived.powerPerPersonKW);
-              const safeCapPop = Math.max(START_POP, (civicSupplyKW * Math.min(0.985, loadCeil * getDemandPullFactor())) / (derived.powerPerPersonKW * loadMesa));
-              const targetPop = rawTargetPop >= state.population
-                ? Math.max(state.population, safeCapPop)
-                : Math.min(rawTargetPop, safeCapPop);
-              const growSpeed = (getGovRegime() === 'welfare' ? 1.15 : 1.0) * (isIntertieActive('tie_alpine') ? 1.25 : 1.0);
-              const tau = targetPop >= state.population ? ((hasPerk('perk_growth') ? 1.75 : 3.5) / growSpeed) : 35;
-              state.population += (targetPop - state.population) * (1 - Math.exp(-awaySec / tau));
             }
             if (isSpaceUnlocked()) settleSpaceGap(remSec * offRate);
           }
@@ -7930,6 +8317,7 @@
           writeMonotonicClock(nowMs);
         }
       }
+      inspectedColonyIdx = -1;
       sampleTelemetryPoint(true);
       return true;
     }
@@ -8093,6 +8481,7 @@
 
       switch (action) {
         case 'preset_village': {
+          inspectedColonyIdx = -1;
           ensureTierPowered(1, 120);
           state.plants[0] = Math.max(state.plants[0], 10);
           state.plants[1] = Math.max(state.plants[1], 8);
@@ -8103,6 +8492,7 @@
           return finalizeCheat('Jumped to Village ($15K, Government & Market unlocked).');
         }
         case 'preset_megacity': {
+          inspectedColonyIdx = -1;
           ensureTierPowered(6, 22e6);
           state.plants[5] = Math.max(state.plants[5], 12);
           state.plants[6] = Math.max(state.plants[6], 18);
@@ -8113,6 +8503,7 @@
           return finalizeCheat('Jumped to Megacity ($2B, Nuclear baseload online).');
         }
         case 'preset_ecumeno': {
+          inspectedColonyIdx = -1;
           ensureTierPowered(10, 540e9);
           state.plants[9] = Math.max(state.plants[9], 40);
           state.plants[10] = Math.max(state.plants[10], 7000);
@@ -8122,8 +8513,10 @@
           return finalizeCheat('Jumped to Ecumenopolis (540B pop · Colony Ark ready).');
         }
         case 'preset_space': {
+          inspectedColonyIdx = -1;
           ensureTierPowered(Math.max(2, state.highestSize), Math.max(state.population, 850));
           const sp = ensureSpaceForCheat(true);
+          sp.selectedNode = 'frontier';
           sp.stations.st_relay = Math.max(1, sp.stations.st_relay || 0);
           sp.stations.st_battery = Math.max(1, sp.stations.st_battery || 0);
           sp.drones = Math.max(60, sp.drones || 0);
@@ -8388,13 +8781,14 @@
       hasMedal, getMedalCount,
       getStockPrice, getStockSeatLimit, calcStockFundamentals, calcStockDividendPerSec,
       setStockOrderFrac, getStockBuyPreview, buyStock, sellStock, sellAllStocks,
-      isSpaceUnlocked, ensureSpaceState, getFrontierDownlinkMult, getStationLevel, getStationCost, buySpaceStation,
+      isSpaceUnlocked, ensureSpaceState, getInspectedColonyIndex, setInspectedColonyIndex,
+      getSisterColonyEqFloor, getSisterLocalLabBonusFrac, getFrontierDownlinkMult, getStationLevel, getStationCost, buySpaceStation,
       getDroneWingInfo, buyDroneWing, getRivalSectorInfo, calcSpaceTelemetry,
-      setSpaceViewMode, setRelaySwarmPct, setSpaceDoctrine, setColonyTrim, setColonyRelayPct, tuneColonyPlanet,
+      setSpaceViewMode, setRelaySwarmPct, setSpaceDoctrine, setColonyTrim, setColonyRelayPct, tuneColonyPlanet, tuneAllColonyPlanets,
       engageOrRetreatSwarm, triggerBastionOvercharge, chooseSpaceEventOption,
-      getPeakMult, getMaxLabDiscountFrac,
+      getPeakMult, getMaxLabDiscountFrac, getLabRateMult,
       isGovChartered, getMaxPolicySlots, getActivePolicyCount, isPolicyActive, getGovRegime,
-      getApprovalTariffMult, getApprovalPullMult, setGovRegime, togglePolicy,
+      getApprovalTariffMult, getApprovalPullMult, calcApprovalBreakdown, setGovRegime, togglePolicy,
       getBondGrantAmount, issueGridBonds, declareConservationAppeal,
       buyPerk, buildOrToggleMega, buildOrToggleIntertie,
       getContractOffer, acceptOrCancelContract,
@@ -8406,6 +8800,11 @@
       saveGame, wipeSave, loadGame, exportSaveCode, importSaveCode, createFreshState, applyLoadedObject, showToast
     };
 
+    function isReducedMotion() {
+      return GL.getState().reducedMotionUser ||
+        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    }
+
     {
     const canvas = document.getElementById('scene-canvas');
     const ctx = canvas.getContext('2d');
@@ -8413,11 +8812,6 @@
     let cw = 900;
     let ch = 640;
     let dpr = 1;
-
-    function isReducedMotion() {
-      return GL.getState().reducedMotionUser ||
-        (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    }
 
     function hash01(seed, a, b = 0) {
       let h = (seed ^ Math.imul(a + 1, 374761393) ^ Math.imul(b + 1, 668265263)) >>> 0;
@@ -8461,8 +8855,63 @@
       return Math.floor(Math.log(Math.max(1, pop / 8)) * 3.0);
     }
 
-    function rebuildSkylineIfNeeded() {
-      const st = GL.getState();
+    const SISTER_ECUMENO_PLANTS = [12, 10, 14, 18, 20, 8, 10, 8, 6, 8, 6];
+    const SISTER_WEATHER_FX = { solar: 1.0, wind: 1.0, hydro: 1.0, demand: 1.0, rain: 0.0, heat: 0.0 };
+    const activeRenderView = { isSister: false, colIdx: -1, col: null, biomeId: 'valley', st: null, live: null };
+
+    function syncActiveRenderView() {
+      const realSt = GL.getState();
+      const inSpace = GL.isSpaceUnlocked() && realSt.space && realSt.space.viewMode === 'space';
+      const cIdx = !inSpace ? GL.getInspectedColonyIndex() : -1;
+      const col = (cIdx >= 0 && realSt.space && Array.isArray(realSt.space.colonies)) ? realSt.space.colonies[cIdx] : null;
+      if (!col) {
+        activeRenderView.isSister = false;
+        activeRenderView.colIdx = -1;
+        activeRenderView.col = null;
+        activeRenderView.biomeId = GL.getWorldBiome().id;
+        activeRenderView.st = realSt;
+        activeRenderView.live = GL.live;
+        return activeRenderView;
+      }
+      const wNum = Math.max(1, Number(col.worldNum) || (cIdx + 1));
+      const seed = 1337 + (wNum - 1) * 7919;
+      const dayT = ((realSt.dayTime + (cIdx + 1) * 0.27) % 1 + 1) % 1;
+      const matrioshkaOn = !!(realSt.space.wonders && realSt.space.wonders.kw_matrioshka);
+      const condFrac = matrioshkaOn ? 1.0 : Math.max(0.72, Math.min(1.0, Number(col.cond) || 1.0));
+      activeRenderView.isSister = true;
+      activeRenderView.colIdx = cIdx;
+      activeRenderView.col = col;
+      activeRenderView.biomeId = GL.BIOME_MAP[col.biome] ? col.biome : 'valley';
+      activeRenderView.st = {
+        worldSeed: seed,
+        highestSize: 10,
+        highestPopWorld: 500e9,
+        population: 500e9,
+        dayTime: dayT,
+        windSpeed: 0.78,
+        plants: SISTER_ECUMENO_PLANTS,
+        upgrades: { auto_rods: true },
+        batteryKWh: 0.92,
+        blackoutTimer: 0,
+        weatherId: 'clear',
+        crisis: null,
+        totalClicks: 100,
+        worldsSeeded: realSt.worldsSeeded,
+        renderMode: realSt.renderMode,
+        space: realSt.space
+      };
+      activeRenderView.live = {
+        litFraction: (col.tuneSec || 0) > 0 ? 1.0 : condFrac,
+        sunlight: GL.calcSunlight(dayT),
+        maxBatKWh: 1.0,
+        weatherFx: SISTER_WEATHER_FX,
+        ball: GL.live.ball
+      };
+      return activeRenderView;
+    }
+
+    function rebuildSkylineIfNeeded(targetSt) {
+      const st = targetSt || activeRenderView.st || GL.getState();
       const step = getCoarsePopStep(st.highestPopWorld);
       if (step === cachedStep && st.worldSeed === cachedSeed) return;
       cachedStep = step;
@@ -8532,15 +8981,27 @@
 
     function resizeCanvas() {
       const rect = canvas.parentElement.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = Math.max(240, rect.width);
-      ch = Math.max(120, rect.height);
-      canvas.width = Math.floor(cw * dpr);
-      canvas.height = Math.floor(ch * dpr);
+      const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      const nextCw = Math.max(240, Math.round(rect.width));
+      const nextCh = Math.max(120, Math.round(rect.height));
+      const targetW = Math.floor(nextCw * nextDpr);
+      const targetH = Math.floor(nextCh * nextDpr);
+      if (nextCw === cw && nextCh === ch && nextDpr === dpr && canvas.width === targetW && canvas.height === targetH) {
+        return;
+      }
+      dpr = nextDpr;
+      cw = nextCw;
+      ch = nextCh;
+      canvas.width = targetW;
+      canvas.height = targetH;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       if (gl3dResizeHook) gl3dResizeHook(cw, ch, dpr);
     }
     window.addEventListener('resize', resizeCanvas);
+    if (typeof ResizeObserver === 'function' && canvas.parentElement) {
+      const sceneRo = new ResizeObserver(() => resizeCanvas());
+      sceneRo.observe(canvas.parentElement);
+    }
 
     spawnClickFXFn = (cx, cy, kwh) => {
       const defTx = gl3dDynamoScreen ? gl3dDynamoScreen.x : cw * 0.21;
@@ -8609,7 +9070,7 @@
     let satPhase = 0;
     let plumePhase = 0;
 
-    function getAtmosphere(dayTime) {
+    function getAtmosphere(dayTime, biomeOverride) {
       const stops = [
         { t: 0.00, skyT: [17, 23, 36],  skyM: [29, 39, 58],   skyB: [54, 62, 78],   mist: [72, 80, 98],    mtnFar: [30, 38, 54],  mtnMid: [22, 30, 42],  hill: [16, 24, 24],  fg: [9, 14, 14],   night: 1.0 },
         { t: 0.21, skyT: [24, 32, 48],  skyM: [52, 56, 76],   skyB: [126, 98, 88],  mist: [152, 128, 116], mtnFar: [48, 54, 72],  mtnMid: [34, 42, 54],  hill: [22, 30, 28],  fg: [11, 16, 15],  night: 0.88 },
@@ -8638,7 +9099,7 @@
       let fg = mixArr(a.fg, b.fg, f);
       const night = lerp(a.night, b.night, f);
 
-      const biomeId = GL.getWorldBiome().id;
+      const biomeId = biomeOverride || activeRenderView.biomeId || GL.getWorldBiome().id;
       if (biomeId === 'archipelago') {
         skyT = mixArr(skyT, [22, 68, 92], 0.30);
         skyM = mixArr(skyM, [64, 134, 152], 0.28 * (1 - night * 0.5));
@@ -8704,7 +9165,7 @@
     }
 
     function drawTreeLine(xStartNorm, xEndNorm, yFn, count, minH, maxH, color, seedOffset) {
-      const seed = GL.getState().worldSeed;
+      const seed = (activeRenderView.st || GL.getState()).worldSeed;
       ctx.fillStyle = color;
       for (let i = 0; i < count; i++) {
         const f = i / Math.max(1, count - 1);
@@ -8720,9 +9181,11 @@
     let spaceHitNodes = [];
 
     function renderScene(dt) {
-      rebuildSkylineIfNeeded();
-      const st = GL.getState();
-      const live = GL.live;
+      const rv = syncActiveRenderView();
+      rebuildSkylineIfNeeded(rv.st);
+      const realSt = GL.getState();
+      const st = rv.st;
+      const live = rv.live;
       const reduced = isReducedMotion();
 
       easedWind += (st.windSpeed - easedWind) * (1 - Math.exp(-dt * 1.4));
@@ -8737,8 +9200,8 @@
         plumePhase = (plumePhase + dt * 0.42) % (Math.PI * 200);
       }
 
-      const rMode = st.renderMode || '2d';
-      const inSpaceView = GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space';
+      const rMode = realSt.renderMode || '2d';
+      const inSpaceView = GL.isSpaceUnlocked() && realSt.space && realSt.space.viewMode === 'space';
       const want3D = (rMode === 'optB') || (rMode === 'optA' && inSpaceView);
       if (want3D && gl3dController && gl3dController.isSupported()) {
         gl3dController.render(dt, st, live, reduced, inSpaceView, rMode);
@@ -8748,12 +9211,12 @@
       gl3dDynamoScreen = null;
 
       if (inSpaceView) {
-        renderSpaceMap(dt, st, reduced);
+        renderSpaceMap(dt, realSt, reduced);
         return;
       }
       spaceHitNodes.length = 0;
 
-      const atm = getAtmosphere(st.dayTime);
+      const atm = getAtmosphere(st.dayTime, rv.biomeId);
       const valleyBaseY = ch * 0.56;
       const shoreY = ch * 0.555;
       const bayBottomY = ch * 0.725;
@@ -8778,21 +9241,40 @@
       }
 
       if (GL.isSpaceUnlocked()) {
-        const dlBoost = Math.max(0, GL.getFrontierDownlinkMult() - 1);
         const rx = cw * 0.505;
-        const beamAlpha = Math.min(0.38, 0.12 + dlBoost * 0.18);
-        const dlGrad = ctx.createLinearGradient(rx, 0, rx, valleyBaseY + 12);
-        dlGrad.addColorStop(0, `rgba(255, 214, 112, ${(beamAlpha * 1.15).toFixed(3)})`);
-        dlGrad.addColorStop(0.65, `rgba(242, 182, 74, ${(beamAlpha * 0.55).toFixed(3)})`);
-        dlGrad.addColorStop(1, 'rgba(242, 182, 74, 0)');
-        ctx.fillStyle = dlGrad;
-        ctx.beginPath();
-        ctx.moveTo(rx - 9, 0);
-        ctx.lineTo(rx + 9, 0);
-        ctx.lineTo(rx + 3, valleyBaseY + 12);
-        ctx.lineTo(rx - 3, valleyBaseY + 12);
-        ctx.closePath();
-        ctx.fill();
+        if (rv.isSister && rv.col) {
+          const isTuned = (rv.col.tuneSec || 0) > 0;
+          const relShare = (Number(rv.col.relayPct) || 60) / 90;
+          const halfW = 4 + relShare * 8 + (isTuned ? 3 : 0);
+          const upAlpha = Math.min(0.52, 0.22 + relShare * 0.18 + (isTuned ? 0.12 : 0));
+          const upGrad = ctx.createLinearGradient(rx, valleyBaseY + 12, rx, 0);
+          upGrad.addColorStop(0, `rgba(255, 232, 146, ${(upAlpha * 1.15).toFixed(3)})`);
+          upGrad.addColorStop(0.55, `rgba(244, 186, 74, ${(upAlpha * 0.85).toFixed(3)})`);
+          upGrad.addColorStop(1, `rgba(255, 214, 108, ${(upAlpha * 0.45).toFixed(3)})`);
+          ctx.fillStyle = upGrad;
+          ctx.beginPath();
+          ctx.moveTo(rx - halfW * 1.35, 0);
+          ctx.lineTo(rx + halfW * 1.35, 0);
+          ctx.lineTo(rx + halfW * 0.45, valleyBaseY + 12);
+          ctx.lineTo(rx - halfW * 0.45, valleyBaseY + 12);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          const dlBoost = Math.max(0, GL.getFrontierDownlinkMult() - 1);
+          const beamAlpha = Math.min(0.38, 0.12 + dlBoost * 0.18);
+          const dlGrad = ctx.createLinearGradient(rx, 0, rx, valleyBaseY + 12);
+          dlGrad.addColorStop(0, `rgba(255, 214, 112, ${(beamAlpha * 1.15).toFixed(3)})`);
+          dlGrad.addColorStop(0.65, `rgba(242, 182, 74, ${(beamAlpha * 0.55).toFixed(3)})`);
+          dlGrad.addColorStop(1, 'rgba(242, 182, 74, 0)');
+          ctx.fillStyle = dlGrad;
+          ctx.beginPath();
+          ctx.moveTo(rx - 9, 0);
+          ctx.lineTo(rx + 9, 0);
+          ctx.lineTo(rx + 3, valleyBaseY + 12);
+          ctx.lineTo(rx - 3, valleyBaseY + 12);
+          ctx.closePath();
+          ctx.fill();
+        }
       }
 
       if (st.crisis && (st.crisis.pending || st.crisis.active)) {
@@ -8959,8 +9441,8 @@
       ctx.closePath();
       ctx.fill();
 
-      const builtTies = GL.INTERTIE_TOWNS.filter((t) => GL.isIntertieBuilt(t.id)).length;
-      const activeTies = GL.getActiveIntertieCount();
+      const builtTies = rv.isSister ? 4 : GL.INTERTIE_TOWNS.filter((t) => GL.isIntertieBuilt(t.id)).length;
+      const activeTies = rv.isSister ? 4 : GL.getActiveIntertieCount();
       if (builtTies > 0) {
         const towerCount = 2 + builtTies;
         const passCol = activeTies > 0
@@ -9115,11 +9597,13 @@
     let climberPhase = 0.35;
 
     function drawSkylineMegaProjects(st, atm, shoreY, bayBottomY, reduced, dt) {
-      const lit = GL.live.litFraction;
+      const lit = (activeRenderView.live || GL.live).litFraction;
       const night = atm.night;
+      const megaBuilt = (id) => activeRenderView.isSister || GL.isMegaBuilt(id);
+      const megaOn = (id) => activeRenderView.isSister || GL.isMegaActive(id);
 
-      if (GL.isMegaBuilt('mega_elevator')) {
-        const active = GL.isMegaActive('mega_elevator') && lit > 0.05;
+      if (megaBuilt('mega_elevator')) {
+        const active = megaOn('mega_elevator') && lit > 0.05;
         if (!reduced && active) {
           climberPhase = (climberPhase + dt * 0.042) % 1;
         }
@@ -9164,8 +9648,8 @@
         }
       }
 
-      if (GL.isMegaBuilt('mega_foundry')) {
-        const active = GL.isMegaActive('mega_foundry') && lit > 0.05;
+      if (megaBuilt('mega_foundry')) {
+        const active = megaOn('mega_foundry') && lit > 0.05;
         const fx = Math.round(cw * 0.375);
         const fy = shoreY + 1;
         const hallCol = rgbStr(mixArr([62, 60, 66], [22, 24, 32], night));
@@ -9212,8 +9696,8 @@
         }
       }
 
-      if (GL.isMegaBuilt('mega_cryo')) {
-        const active = GL.isMegaActive('mega_cryo') && lit > 0.05;
+      if (megaBuilt('mega_cryo')) {
+        const active = megaOn('mega_cryo') && lit > 0.05;
         const x1 = cw * 0.415;
         const x2 = cw * 0.845;
         const cy = shoreY + 1.5;
@@ -9237,8 +9721,8 @@
         }
       }
 
-      if (GL.isMegaBuilt('mega_rail')) {
-        const active = GL.isMegaActive('mega_rail') && lit > 0.05;
+      if (megaBuilt('mega_rail')) {
+        const active = megaOn('mega_rail') && lit > 0.05;
         if (!reduced && active) {
           railPhase = (railPhase + dt * 0.048) % 1;
         }
@@ -9288,7 +9772,7 @@
 
     let rainPhase = 0;
     function drawWeatherAtmosphere(st, shoreY, reduced, dt) {
-      const wfx = GL.live.weatherFx;
+      const wfx = (activeRenderView.live || GL.live).weatherFx;
       if (!wfx) return;
       if (!reduced && wfx.rain > 0.02) {
         rainPhase = (rainPhase + dt * 0.85) % 1;
@@ -9363,7 +9847,7 @@
     }
 
     function drawBayAndCity(st, atm, shoreY, bayBottomY) {
-      const biomeId = GL.getWorldBiome().id;
+      const biomeId = activeRenderView.biomeId || GL.getWorldBiome().id;
       const wTopTint = biomeId === 'archipelago' ? [38, 126, 138] : biomeId === 'mesa' ? [118, 86, 68] : biomeId === 'crater' ? [96, 48, 44] : [68, 86, 102];
       const wMidTint = biomeId === 'archipelago' ? [22, 96, 112]  : biomeId === 'mesa' ? [82, 62, 54]  : biomeId === 'crater' ? [62, 32, 34] : [42, 64, 82];
       const wBotTint = biomeId === 'archipelago' ? [16, 68, 84]   : biomeId === 'mesa' ? [52, 40, 38]  : biomeId === 'crater' ? [38, 20, 26] : [28, 48, 64];
@@ -9377,7 +9861,7 @@
       ctx.fillStyle = rgbStr(mixArr(atm.hill, [28, 34, 38], 0.5));
       ctx.fillRect(cw * 0.41, shoreY - 3, cw * 0.54, 5);
 
-      const lit = GL.live.litFraction;
+      const lit = (activeRenderView.live || GL.live).litFraction;
       const night = atm.night;
       const rowPitch = 6.5;
 
@@ -9599,7 +10083,7 @@
       if (st.plants[4] > 0) {
         const rows = Math.min(3, 1 + Math.floor(Math.log2(st.plants[4] + 1) * 0.7));
         const cols = Math.min(6, 2 + Math.floor(st.plants[4] / 3));
-        const sunGlint = GL.live.sunlight;
+        const sunGlint = (activeRenderView.live || GL.live).sunlight;
         for (let r = 0; r < rows; r++) {
           const baseY = shoreY + (bayBottomY - shoreY) * (0.48 + r * 0.16);
           for (let c = 0; c < cols; c++) {
@@ -9654,8 +10138,9 @@
       ctx.lineTo(ux + 10, uy - 11);
       ctx.closePath();
       ctx.fill();
-      if (GL.live.litFraction > 0.05 || st.totalClicks > 0) {
-        ctx.fillStyle = `rgba(255, 198, 98, ${0.45 + 0.5 * GL.live.litFraction})`;
+      const vLit = (activeRenderView.live || GL.live).litFraction;
+      if (vLit > 0.05 || st.totalClicks > 0) {
+        ctx.fillStyle = `rgba(255, 198, 98, ${0.45 + 0.5 * vLit})`;
         ctx.fillRect(ux - 9, uy - 7, 4, 4);
       }
       if (st.plants[1] > 0) {
@@ -9855,8 +10340,9 @@
         const midX = (xL + xR) * 0.5, midY = (yL + yR) * 0.5;
         ctx.fillStyle = concreteFace;
         ctx.fillRect(midX - 6, midY - 8, 12, 10);
-        if (GL.live.litFraction > 0.1) {
-          ctx.fillStyle = `rgba(255, 206, 114, ${0.65 * GL.live.litFraction})`;
+        const damLit = (activeRenderView.live || GL.live).litFraction;
+        if (damLit > 0.1) {
+          ctx.fillStyle = `rgba(255, 206, 114, ${0.65 * damLit})`;
           ctx.fillRect(midX - 2, midY - 5, 4, 3);
         }
 
@@ -10053,7 +10539,7 @@
         mesa:        { c1: [198, 122, 68], c2: [96, 48, 32],  halo: 'rgba(244, 176, 108, 0.34)' },
         crater:      { c1: [112, 126, 146], c2: [44, 52, 68], halo: 'rgba(154, 218, 245, 0.34)' }
       };
-      const pal = palettes[biomeId] || palettes.valley;
+      const pal = Object.prototype.hasOwnProperty.call(palettes, biomeId) ? palettes[biomeId] : palettes.valley;
 
       ctx.save();
       const halo = ctx.createRadialGradient(x, y, r * 0.75, x, y, r * 1.65);
@@ -10119,10 +10605,10 @@
       const w1 = ctx.measureText(line1).width;
       ctx.font = '500 9.5px "JetBrains Mono", monospace';
       const w2 = line2 ? ctx.measureText(line2).width : 0;
-      const boxW = Math.max(w1, w2) + 12;
+      const boxW = Math.ceil(Math.max(w1, w2) + 12);
       const boxH = line2 ? 27 : 16;
-      const bx = Math.max(4, Math.min(cw - boxW - 4, x - boxW * 0.5));
-      const by = Math.min(ch - boxH - 4, y);
+      const bx = Math.round(Math.max(4, Math.min(cw - boxW - 4, x - boxW * 0.5)));
+      const by = Math.round(Math.min(ch - boxH - 4, y));
 
       ctx.fillStyle = 'rgba(15, 16, 22, 0.84)';
       ctx.strokeStyle = accent ? 'rgba(242, 186, 78, 0.62)' : 'rgba(215, 180, 115, 0.28)';
@@ -10158,7 +10644,8 @@
       const isWatch = document.body.classList.contains('watch-mode');
 
       hudMeasureAccum += dt;
-      if (cw !== lastHudCw || ch !== lastHudCh || hudMeasureAccum >= 0.4) {
+      const sizeChanged = cw !== lastHudCw || ch !== lastHudCh;
+      if (sizeChanged || hudMeasureAccum >= 0.4) {
         hudMeasureAccum = 0;
         lastHudCw = cw;
         lastHudCh = ch;
@@ -10168,10 +10655,12 @@
           const cRect = canvas.getBoundingClientRect();
           const hRect = hudEl.getBoundingClientRect();
           if (hRect.height > 0) {
-            measured = Math.max(measured, hRect.bottom - cRect.top + 8);
+            measured = Math.max(measured, Math.round(hRect.bottom - cRect.top + 8));
           }
         }
-        cachedHudSafeBottom = measured;
+        if (sizeChanged || Math.abs(measured - cachedHudSafeBottom) >= 3) {
+          cachedHudSafeBottom = measured;
+        }
       }
       const topSafe = Math.min(ch * 0.46, cachedHudSafeBottom);
 
@@ -10445,11 +10934,12 @@
         const cn = colNodes[i];
         const sel = sp.selectedNode === `col_${cn.idx}`;
         const tuned = (cn.col.tuneSec || 0) > 0;
+        const beamedTxt = cn.out.beamedTW.toFixed(1);
         drawPlanetOrb(cn.x, cn.y, cn.r, cn.col.biome, 0.92, sel, tuned, cn.idx + 1);
         drawNodeLabel(
           cn.x, cn.y + cn.r + 5,
           `World #${cn.col.worldNum}`,
-          `${cn.out.beamedTW.toFixed(1)} TW`,
+          sel ? (compact ? `${beamedTxt}TW · Zoom` : `${beamedTxt} TW · Click to Zoom`) : `${beamedTxt} TW`,
           sel || tuned
         );
         spaceHitNodes.push({ x: cn.x, y: cn.y, r: cn.r + 14, kind: 'colony', idx: cn.idx });
@@ -10598,6 +11088,7 @@
         ctx.fillRect(barX, barY, barW, barH);
         ctx.fillStyle = '#f2ba4e';
         ctx.fillRect(barX, barY, barW * progFrac, barH);
+        spaceHitNodes.push({ x: px + plaqueW * 0.5, y: py + plaqueH * 0.5, r: 62, kind: 'swarm' });
       }
       ctx.restore();
 
@@ -11817,13 +12308,14 @@ void main() {
 
       let spaceWorld = null;
       let valleyWorld = null;
-      let planetTexCache = {};
+      let planetTexCache = Object.create(null);
 
       const camState = {
         space:  { az: 0.0,  el: 0.44, dist: 44, tAz: 0.0,  tEl: 0.44, tDist: 44, minD: 20, maxD: 82, minEl: -0.35, maxEl: 1.25 },
         valley: { az: 0.04, el: 0.34, dist: 38, tAz: 0.04, tEl: 0.34, tDist: 38, minD: 20, maxD: 68, minEl: 0.10,  maxEl: 1.12 }
       };
       let lastInSpace = null;
+      let lastInspectedCol = -1;
       let altFly = 0;
       let smoothFrameMs = 1.8;
       let hudUpdateAccum = 99;
@@ -11901,7 +12393,7 @@ void main() {
                 if (renderer) { try { renderer.dispose(); } catch (_) {} renderer = null; }
                 spaceWorld = null;
                 valleyWorld = null;
-                planetTexCache = {};
+                planetTexCache = Object.create(null);
                 T = mod;
                 tmpV = new T.Vector3();
                 tmpPos = new T.Vector3();
@@ -11972,7 +12464,7 @@ void main() {
           mesa:        { ocean: '#4a2518', land1: '#b85d34', land2: '#df9252', pole: '#ecc79c', halo: 0xf4a868 },
           crater:      { ocean: '#242a38', land1: '#566278', land2: '#8594ad', pole: '#b8c6dc', halo: 0x9ad8f5 }
         };
-        const pal = pals[biomeId] || pals.valley;
+        const pal = Object.prototype.hasOwnProperty.call(pals, biomeId) ? pals[biomeId] : pals.valley;
 
         const cSurf = document.createElement('canvas');
         cSurf.width = 256; cSurf.height = 128;
@@ -12280,9 +12772,9 @@ void main() {
 
         const cs = camState.space;
         const damp = 1 - Math.exp(-dt * 10);
-        cs.az += (cs.tAz - cs.az) * damp;
-        cs.el += (cs.tEl - cs.el) * damp;
-        cs.dist += (cs.tDist - cs.dist) * damp;
+        cs.az = Math.abs(cs.tAz - cs.az) < 1e-4 ? cs.tAz : cs.az + (cs.tAz - cs.az) * damp;
+        cs.el = Math.abs(cs.tEl - cs.el) < 1e-4 ? cs.tEl : cs.el + (cs.tEl - cs.el) * damp;
+        cs.dist = Math.abs(cs.tDist - cs.dist) < 1e-4 ? cs.tDist : cs.dist + (cs.tDist - cs.dist) * damp;
 
         const aspect = cw / Math.max(1, ch);
         const basePull = compact ? 1.18 : 1.0;
@@ -12504,7 +12996,13 @@ void main() {
           const p2 = projectTo2D(w.camera, cp.wx, cp.wy, cp.wz);
           if (!p2) continue;
           const lx = compact ? Math.max(36, Math.min(cw - 36, p2.x)) : p2.x;
-          drawNodeLabel(lx, p2.y + 18, `World #${cp.col.worldNum}`, `${cp.out.beamedTW.toFixed(1)} TW`, cp.sel || cp.tuned);
+          const beamedTxt = cp.out.beamedTW.toFixed(1);
+          drawNodeLabel(
+            lx, p2.y + 18,
+            `World #${cp.col.worldNum}`,
+            cp.sel ? (compact ? `${beamedTxt}TW · Zoom` : `${beamedTxt} TW · Click to Zoom`) : `${beamedTxt} TW`,
+            cp.sel || cp.tuned
+          );
           spaceHitNodes.push({ x: p2.x, y: p2.y, r: 30, kind: 'colony', idx: cp.cIdx });
         }
 
@@ -12580,6 +13078,7 @@ void main() {
             ctx.fillStyle = '#f2ba4e';
             ctx.fillRect(barX, barY, barW * progFrac, 6);
             ctx.restore();
+            spaceHitNodes.push({ x: px + plaqueW * 0.5, y: py + plaqueH * 0.5, r: 62, kind: 'swarm' });
           }
           spaceHitNodes.push({ x: swP2.x, y: swP2.y, r: 74, kind: 'swarm' });
         }
@@ -12922,9 +13421,9 @@ void main() {
 
         const cs = camState.valley;
         const damp = 1 - Math.exp(-dt * 10);
-        cs.az += (cs.tAz - cs.az) * damp;
-        cs.el += (cs.tEl - cs.el) * damp;
-        cs.dist += (cs.tDist - cs.dist) * damp;
+        cs.az = Math.abs(cs.tAz - cs.az) < 1e-4 ? cs.tAz : cs.az + (cs.tAz - cs.az) * damp;
+        cs.el = Math.abs(cs.tEl - cs.el) < 1e-4 ? cs.tEl : cs.el + (cs.tEl - cs.el) * damp;
+        cs.dist = Math.abs(cs.tDist - cs.dist) < 1e-4 ? cs.tDist : cs.dist + (cs.tDist - cs.dist) * damp;
 
         const aspect = cw / Math.max(1, ch);
         const basePull = (cw < 560 || ch < 440) ? 1.14 : 1.0;
@@ -12939,7 +13438,7 @@ void main() {
         v.camera.position.set(cx, cy, cz);
         v.camera.lookAt(0.5, 1.2, -1.0);
 
-        const biomeId = GL.getWorldBiome().id;
+        const biomeId = activeRenderView.biomeId || GL.getWorldBiome().id;
         if (v.builtBiome !== biomeId) {
           v.builtBiome = biomeId;
           const bCols = {
@@ -12948,13 +13447,13 @@ void main() {
             mesa:        { g: 0x9c5634, p: 0x7c3e26, w: 0x2c4e5c },
             crater:      { g: 0x4e5668, p: 0x3a4252, w: 0x1d2b3e }
           };
-          const bc = bCols[biomeId] || bCols.valley;
+          const bc = Object.prototype.hasOwnProperty.call(bCols, biomeId) ? bCols[biomeId] : bCols.valley;
           v.groundMat.color.set(bc.g);
           v.peakMat.color.set(bc.p);
           v.waterMat.color.set(bc.w);
         }
 
-        const atm = getAtmosphere(st.dayTime);
+        const atm = getAtmosphere(st.dayTime, biomeId);
         v.scene.background.setRGB(atm.skyM[0] / 255, atm.skyM[1] / 255, atm.skyM[2] / 255);
         v.scene.fog.color.setRGB(atm.skyB[0] / 255, atm.skyB[1] / 255, atm.skyB[2] / 255);
         v.hemiLight.color.setRGB(atm.skyT[0] / 255, atm.skyT[1] / 255, atm.skyT[2] / 255);
@@ -13021,13 +13520,14 @@ void main() {
         v.fusionGroup.visible = (st.plants[8] || 0) > 0;
         if (v.fusionGroup.visible && !reduced) v.tokRing.rotation.z = spaceAnimPhase * 1.6;
 
+        const isSis = activeRenderView.isSister;
         v.downlinkBeam.visible = GL.isSpaceUnlocked();
-        const hasElev = GL.isMegaActive('mega_elevator');
+        const hasElev = isSis || GL.isMegaActive('mega_elevator');
         v.elevatorTether.visible = hasElev;
         v.elevatorPod.visible = hasElev;
         if (hasElev) v.elevatorPod.position.y = 2.5 + (0.5 + 0.5 * Math.sin(spaceAnimPhase * 0.55)) * 14;
-        v.superRing.visible = GL.isMegaActive('mega_ring');
-        const hasRail = GL.isMegaActive('mega_rail');
+        v.superRing.visible = isSis || GL.isMegaActive('mega_cryo') || GL.isMegaActive('mega_ring');
+        const hasRail = isSis || GL.isMegaActive('mega_rail');
         v.railTrain.visible = hasRail;
         if (hasRail) v.railTrain.position.x = 4.2 + Math.sin(spaceAnimPhase * 0.75) * 5.8;
 
@@ -13087,14 +13587,19 @@ void main() {
         }
         setVisible(true);
 
-        if (lastInSpace !== null && lastInSpace !== inSpaceView && rMode === 'optB' && !reduced) {
-          altFly = 1.0;
+        if (rMode === 'optB' && !reduced) {
+          if (lastInSpace !== null && lastInSpace !== inSpaceView) {
+            altFly = 1.0;
+          } else if (!inSpaceView && lastInspectedCol !== activeRenderView.colIdx) {
+            altFly = 0.65;
+          }
         }
         lastInSpace = inSpaceView;
+        lastInspectedCol = activeRenderView.colIdx;
         if (altFly > 0) altFly = Math.max(0, altFly - dt * 1.6);
         const flyEase = altFly * altFly;
 
-        const rKey = `${rMode}_${inSpaceView ? 1 : 0}_${st.highestSize}_${st.worldsSeeded}`;
+        const rKey = `${rMode}_${inSpaceView ? 1 : 0}_${st.highestSize}_${st.worldsSeeded}_${activeRenderView.colIdx}_${activeRenderView.biomeId}`;
         softFrameAccum += dt;
         if (isSoftwareGL && rKey === lastRenderedKey && softFrameAccum < 0.065) {
           return;
@@ -13211,15 +13716,30 @@ void main() {
     }
     cancelSceneHoldFn = cancelAllScenePointers;
 
+    function isSisterSceneView() {
+      return !isSpaceSceneView() && GL.getInspectedColonyIndex() >= 0;
+    }
+
     function doSceneCrankAt(x, y) {
       const st = GL.getState();
+      const cIdx = GL.getInspectedColonyIndex();
+      if (cIdx >= 0) {
+        if (st.space && Array.isArray(st.space.colonies) && st.space.colonies[cIdx]) {
+          const col = st.space.colonies[cIdx];
+          const wasUntuned = (col.tuneSec || 0) <= 0.5;
+          if (GL.tuneColonyPlanet(cIdx) && wasUntuned) {
+            GL.showToast(`⚡ World #${col.worldNum} orbital rectennas phase-tuned (+15% TW for 30s)!`);
+          }
+        }
+        return;
+      }
       GL.doCrank(x, y);
       const hint = document.getElementById('scene-hint');
       if (hint && st.totalClicks >= 5) hint.style.opacity = '0';
     }
 
     function tickSceneHoldCrank() {
-      if (!sceneHoldState || isSpaceSceneView() || isWatchSceneMode()) {
+      if (!sceneHoldState || isSpaceSceneView() || isSisterSceneView() || isWatchSceneMode()) {
         stopSceneHold();
         return;
       }
@@ -13239,12 +13759,12 @@ void main() {
 
     function startSceneHold(ptrId, x, y, isTouch, is3D) {
       stopSceneHold();
-      if (isSpaceSceneView() || isWatchSceneMode()) return;
+      if (isSpaceSceneView() || isSisterSceneView() || isWatchSceneMode()) return;
       sceneHoldState = { ptrId, x, y, isTouch, is3D };
       const delayMs = is3D ? SCENE_HOLD_DELAY_3D_MS : SCENE_HOLD_DELAY_2D_MS;
       sceneHoldDelayTimer = setTimeout(() => {
         sceneHoldDelayTimer = null;
-        if (!sceneHoldState || sceneHoldState.ptrId !== ptrId || isSpaceSceneView() || isWatchSceneMode()) {
+        if (!sceneHoldState || sceneHoldState.ptrId !== ptrId || isSpaceSceneView() || isSisterSceneView() || isWatchSceneMode()) {
           stopSceneHold();
           return;
         }
@@ -13337,7 +13857,7 @@ void main() {
 
       const wasSpace = isSpaceSceneView();
       handleSceneClickAt(x, y, isTouch);
-      if (!wasSpace && !isSpaceSceneView() && !isWatchSceneMode()) {
+      if (!wasSpace && !isSpaceSceneView() && !isSisterSceneView() && !isWatchSceneMode()) {
         try { scenePane.setPointerCapture(e.pointerId); } catch (_) {}
         startSceneHold(e.pointerId, x, y, isTouch, false);
       }
@@ -13756,7 +14276,33 @@ void main() {
       vicSectorsVal: document.getElementById('vic-sectors-val'),
       vicBadgesVal: document.getElementById('vic-badges-val'),
       vicTimeVal: document.getElementById('vic-time-val'),
-      victoryClose: document.getElementById('victory-close-btn')
+      victoryClose: document.getElementById('victory-close-btn'),
+
+      btnViewFrontier: document.getElementById('btn-view-frontier'),
+      btnHeaderSystem: document.getElementById('btn-header-system'),
+      sisterGaugesWrap: document.getElementById('sister-gauges-wrap'),
+      sisterPlanetSwitcher: document.getElementById('sister-planet-switcher'),
+      sisterInspTitle: document.getElementById('sister-insp-title'),
+      sisterInspBeamPill: document.getElementById('sister-insp-beam-pill'),
+      sisterInspCondLbl: document.getElementById('sister-insp-cond-lbl'),
+      sisterInspCondVal: document.getElementById('sister-insp-cond-val'),
+      sisterInspCondFill: document.getElementById('sister-insp-cond-fill'),
+      sisterInspTrimSub: document.getElementById('sister-insp-trim-sub'),
+      sisterInspRelSub: document.getElementById('sister-insp-rel-sub'),
+      btnSisterPhaseTune: document.getElementById('btn-sister-phase-tune'),
+      btnSisterReturnFrontier: document.getElementById('btn-sister-return-frontier'),
+      govApprovalDrivers: document.getElementById('gov-approval-drivers'),
+      govNextSlotHint: document.getElementById('gov-next-slot-hint'),
+      btnSectorDoctrineJump: document.getElementById('btn-sector-doctrine-jump'),
+      sectorInspTitle: document.getElementById('sector-insp-title'),
+      sectorNodeDetail: document.getElementById('sector-node-detail'),
+      sectorFlowSummary: document.getElementById('sector-flow-summary'),
+      planetsTabSwitcher: document.getElementById('planets-tab-switcher'),
+      planetsLabBonusTag: document.getElementById('planets-lab-bonus-tag'),
+      btnTuneAllColonies: document.getElementById('btn-tune-all-colonies'),
+      sysRenderDesc: document.getElementById('sys-render-desc'),
+      sysThemeDesc: document.getElementById('sys-theme-desc'),
+      autoStatusBadge: document.getElementById('auto-status-badge')
     };
 
     els.btnTariffDown.addEventListener('click', () => {
@@ -13989,9 +14535,7 @@ void main() {
 
     if (els.hudCrisisPill) {
       els.hudCrisisPill.addEventListener('click', () => {
-        if (GL.isSpaceUnlocked() && GL.getState().space && GL.getState().space.viewMode === 'space') {
-          setViewModeUI('planet');
-        }
+        zoomToActiveFrontierUI();
         switchConsoleTab('grid');
       });
     }
@@ -14177,6 +14721,7 @@ void main() {
           <div class="upg-name-row">
             <span class="upg-name">${p.name}</span>
             <span class="upg-tag" data-role="tag">${p.tag}</span>
+            <span class="upg-tag" data-role="tickers" style="display: none;">${p.tickers || ''}</span>
           </div>
           <span class="upg-desc" data-role="buff">${p.buff}</span>
           <span class="policy-tradeoff" data-role="tradeoff">${p.tradeoff}</span>
@@ -14195,6 +14740,7 @@ void main() {
         card,
         pol: p,
         tagEl: card.querySelector('[data-role="tag"]'),
+        tickersEl: card.querySelector('[data-role="tickers"]'),
         buffEl: card.querySelector('[data-role="buff"]'),
         tradeoffEl: card.querySelector('[data-role="tradeoff"]'),
         btn
@@ -14387,10 +14933,51 @@ void main() {
       };
     });
 
+    let lastPlanetSwitcherKey = '';
+    function syncPlanetSwitchersUI(sp, st, isSpace, inspIdx) {
+      const cols = (sp && Array.isArray(sp.colonies)) ? sp.colonies : [];
+      const key = `${cols.map((c) => c.worldNum).join(',')}_${st.worldsSeeded}_${isSpace ? 'sp' : 'pl'}_${inspIdx}_${sp ? sp.selectedNode : ''}`;
+      if (key === lastPlanetSwitcherKey) return;
+      lastPlanetSwitcherKey = key;
+
+      const buildBar = (host) => {
+        if (!host) return;
+        host.innerHTML = '';
+        for (let i = 0; i < cols.length; i++) {
+          const c = cols[i];
+          const bInfo = GL.BIOME_MAP[c.biome] || GL.PLANET_BIOMES[0];
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          const isAct = (!isSpace && inspIdx === i) || (isSpace && sp && sp.selectedNode === `col_${i}`);
+          pill.className = 'planet-switch-pill' + (isAct ? ' active' : '');
+          pill.textContent = `World #${c.worldNum}`;
+          pill.title = `Zoom in to Sister World #${c.worldNum} (${bInfo.name} Ecumenopolis)`;
+          pill.addEventListener('click', () => {
+            zoomToSisterWorldUI(i);
+          });
+          host.appendChild(pill);
+        }
+        const fPill = document.createElement('button');
+        fPill.type = 'button';
+        const fAct = (!isSpace && inspIdx < 0) || (isSpace && sp && sp.selectedNode === 'frontier');
+        fPill.className = 'planet-switch-pill frontier' + (fAct ? ' active' : '');
+        fPill.textContent = `★ World #${st.worldsSeeded + 1} Active`;
+        fPill.title = `Zoom in to Active Frontier World #${st.worldsSeeded + 1} (${GL.getWorldBiome().name})`;
+        fPill.addEventListener('click', () => {
+          zoomToActiveFrontierUI();
+        });
+        host.appendChild(fPill);
+      };
+
+      buildBar(els.sisterPlanetSwitcher);
+      buildBar(els.planetsTabSwitcher);
+    }
+
     function rebuildColonyCardsIfNeeded(colonies) {
       if (!els.spaceColoniesList) return;
       if (colonies.length === lastColonyBuildCount) return;
       lastColonyBuildCount = colonies.length;
+      lastPlanetSwitcherKey = '';
       els.spaceColoniesList.innerHTML = '';
       colonyRefs = colonies.map((c, idx) => {
         const card = document.createElement('div');
@@ -14402,24 +14989,40 @@ void main() {
             <span class="upg-tag perm" data-role="beam">0.0 TW beamed</span>
           </div>
           <div class="upg-desc" data-role="stats">Ecumenopolis · Cond 100%</div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
-            <div class="seg-group" role="group" aria-label="Sister World Grid Trim">
-              <button type="button" class="seg-btn" data-col-trim="eco">Eco</button>
-              <button type="button" class="seg-btn" data-col-trim="nom">Nom</button>
-              <button type="button" class="seg-btn" data-col-trim="over">Over</button>
+          <div class="colony-tune-panel">
+            <div class="tune-row">
+              <div class="tune-label-wrap">
+                <span class="tune-title">Grid Trim</span>
+                <span class="tune-sub" data-role="trim-sub">100% Nominal</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Sister World Grid Trim">
+                <button type="button" class="seg-btn" data-col-trim="eco" title="85% Eco: gentler baseload, 98% condition floor">Eco</button>
+                <button type="button" class="seg-btn" data-col-trim="nom" title="100% Nominal: standard output, 98% condition floor">Nom</button>
+                <button type="button" class="seg-btn" data-col-trim="over" title="128% Overdrive: +28% gross TW, higher wear unless serviced">Over</button>
+              </div>
             </div>
-            <div class="seg-group" role="group" aria-label="Sister World Relay Share">
-              <button type="button" class="seg-btn" data-col-rel="30">30%</button>
-              <button type="button" class="seg-btn" data-col-rel="60">60%</button>
-              <button type="button" class="seg-btn" data-col-rel="90">90%</button>
+            <div class="tune-row">
+              <div class="tune-label-wrap">
+                <span class="tune-title">Relay Uplink</span>
+                <span class="tune-sub" data-role="rel-sub">60% Beam · +8% Lab</span>
+              </div>
+              <div class="seg-group" role="group" aria-label="Sister World Relay Share">
+                <button type="button" class="seg-btn" data-col-rel="30" title="30% Uplink / 70% Local: +18% Utility Lab R&amp;D &amp; +4% condition floor">30%</button>
+                <button type="button" class="seg-btn" data-col-rel="60" title="60% Balanced: beams 60% TW to Relay Bus &amp; +8% Utility Lab R&amp;D">60%</button>
+                <button type="button" class="seg-btn" data-col-rel="90" title="90% Max Beam: beams 90% TW to Relay Bus (-5% condition floor, 0% Lab)">90%</button>
+              </div>
             </div>
-            <button type="button" class="plant-maint-btn" data-role="tune-btn">Tune +15%</button>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="action-btn primary" data-role="zoom-btn" style="flex:1; padding:5px 9px; font-size:11px;">🔍 Zoom In &amp; Fine-Tune</button>
+            <button type="button" class="plant-maint-btn" data-role="tune-btn" style="padding:5px 9px;">⚡ Tune +15%</button>
           </div>
         `;
         card.addEventListener('click', (ev) => {
           if (ev.target.closest('button')) return;
           const sp = GL.ensureSpaceState();
           sp.selectedNode = `col_${idx}`;
+          updateHUD();
           updateConsoleDOM(true);
         });
         const trimBtns = Array.from(card.querySelectorAll('[data-col-trim]'));
@@ -14442,6 +15045,13 @@ void main() {
             }
           });
         });
+        const zoomBtn = card.querySelector('[data-role="zoom-btn"]');
+        zoomBtn.addEventListener('click', () => {
+          const bInfo = GL.BIOME_MAP[c.biome] || GL.PLANET_BIOMES[0];
+          if (zoomToSisterWorldUI(idx)) {
+            GL.showToast(`Zoomed in to Sister World #${c.worldNum} (${bInfo.name} Ecumenopolis)`);
+          }
+        });
         const tuneBtn = card.querySelector('[data-role="tune-btn"]');
         tuneBtn.addEventListener('click', () => {
           if (GL.tuneColonyPlanet(idx)) {
@@ -14457,8 +15067,11 @@ void main() {
           titleEl: card.querySelector('[data-role="title"]'),
           beamEl: card.querySelector('[data-role="beam"]'),
           statsEl: card.querySelector('[data-role="stats"]'),
+          trimSubEl: card.querySelector('[data-role="trim-sub"]'),
+          relSubEl: card.querySelector('[data-role="rel-sub"]'),
           trimBtns,
           relBtns,
+          zoomBtn,
           tuneBtn
         };
       });
@@ -14521,6 +15134,7 @@ void main() {
       document.body.dataset.activeTab = activeTab;
       document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
       document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `tab-${activeTab}`));
+      if (els.btnHeaderSystem) els.btnHeaderSystem.classList.toggle('active', activeTab === 'system');
       applyAutoMobGauges();
       const cBody = document.querySelector('.console-body');
       const cAside = document.getElementById('console');
@@ -14541,6 +15155,7 @@ void main() {
     function isCrankAllowedNow() {
       const st = GL.getState();
       if (GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space') return false;
+      if (GL.getInspectedColonyIndex() >= 0) return false;
       if (document.body.classList.contains('watch-mode')) return false;
       return true;
     }
@@ -14581,19 +15196,81 @@ void main() {
       if (typeof cancelSceneHoldFn === 'function') cancelSceneHoldFn();
     }
 
+    function zoomToSisterWorldUI(colIdx) {
+      if (!GL.isSpaceUnlocked()) return false;
+      const sp = GL.ensureSpaceState();
+      if (!Array.isArray(sp.colonies) || !sp.colonies[colIdx]) return false;
+      stopAllCrankHolds();
+      sp.selectedNode = `col_${colIdx}`;
+      GL.setInspectedColonyIndex(colIdx);
+      GL.setSpaceViewMode('planet');
+      syncSpaceModeUI();
+      if (activeTab !== 'space-planets' && activeTab !== 'policy' && activeTab !== 'market' && activeTab !== 'system') {
+        switchConsoleTab('space-planets');
+      }
+      updateHUD();
+      updateConsoleDOM(true);
+      return true;
+    }
+
+    function zoomToActiveFrontierUI() {
+      stopAllCrankHolds();
+      GL.setInspectedColonyIndex(-1);
+      if (GL.isSpaceUnlocked()) {
+        GL.ensureSpaceState().selectedNode = 'frontier';
+        GL.setSpaceViewMode('planet');
+      }
+      syncSpaceModeUI();
+      updateHUD();
+      updateConsoleDOM(true);
+      return true;
+    }
+
     function syncSpaceModeUI() {
       const st = GL.getState();
       const unlocked = GL.isSpaceUnlocked();
       if (els.hudSpaceBar) els.hudSpaceBar.classList.toggle('show', unlocked);
-      const isSpace = unlocked && st.space && st.space.viewMode === 'space';
+      const sp = unlocked ? GL.ensureSpaceState() : null;
+      const isSpace = !!(unlocked && sp && sp.viewMode === 'space');
       if (isSpace) stopAllCrankHolds();
+      const inspIdx = (!isSpace && unlocked) ? GL.getInspectedColonyIndex() : -1;
+      const inspCol = (inspIdx >= 0 && sp && Array.isArray(sp.colonies)) ? sp.colonies[inspIdx] : null;
+      const isSisterInspect = !isSpace && !!inspCol;
+
       document.body.classList.toggle('space-mode', isSpace);
+      document.body.classList.toggle('sister-inspect-mode', isSisterInspect);
       if (els.btnViewSpace) els.btnViewSpace.classList.toggle('active', isSpace);
-      if (els.btnViewPlanet) els.btnViewPlanet.classList.toggle('active', !isSpace);
+      if (els.btnViewPlanet) {
+        els.btnViewPlanet.classList.toggle('active', !isSpace);
+        if (isSpace && sp && typeof sp.selectedNode === 'string' && sp.selectedNode.startsWith('col_')) {
+          const selIdx = Number(sp.selectedNode.slice(4));
+          const selCol = sp.colonies && sp.colonies[selIdx];
+          els.btnViewPlanet.textContent = selCol ? `Zoom to World #${selCol.worldNum}` : 'Zoom to Planet';
+        } else if (isSisterInspect && inspCol) {
+          els.btnViewPlanet.textContent = `World #${inspCol.worldNum} Valley`;
+        } else {
+          els.btnViewPlanet.textContent = 'Zoom to Planet';
+        }
+      }
+      if (els.btnViewFrontier) {
+        if (isSisterInspect) {
+          els.btnViewFrontier.style.display = '';
+          els.btnViewFrontier.textContent = `★ World #${st.worldsSeeded + 1}`;
+        } else {
+          els.btnViewFrontier.style.display = 'none';
+        }
+      }
+      if (els.btnHeaderSystem) {
+        els.btnHeaderSystem.classList.toggle('active', activeTab === 'system');
+      }
 
       if (isSpace) {
-        if (activeTab === 'grid' || activeTab === 'ladder' || activeTab === 'system') {
+        if (activeTab === 'grid' || activeTab === 'ladder') {
           switchConsoleTab('space-sector');
+        }
+      } else if (isSisterInspect) {
+        if (activeTab === 'grid' || activeTab === 'ladder') {
+          switchConsoleTab('space-planets');
         }
       } else {
         if (activeTab === 'space-sector' || activeTab === 'space-swarm' || activeTab === 'space-planets') {
@@ -14615,27 +15292,136 @@ void main() {
       if (!hn || !GL.isSpaceUnlocked()) return;
       const sp = GL.ensureSpaceState();
       if (hn.kind === 'frontier') {
-        sp.selectedNode = 'frontier';
-        setViewModeUI('planet');
+        zoomToActiveFrontierUI();
         GL.showToast(`Zoomed in to World #${GL.getState().worldsSeeded + 1} (${GL.getWorldBiome().name})`);
       } else if (hn.kind === 'colony') {
-        sp.selectedNode = `col_${hn.idx}`;
+        const nodeKey = `col_${hn.idx}`;
+        const col = sp.colonies && sp.colonies[hn.idx];
+        if (sp.selectedNode === nodeKey && col) {
+          const bInfo = GL.BIOME_MAP[col.biome] || GL.PLANET_BIOMES[0];
+          zoomToSisterWorldUI(hn.idx);
+          GL.showToast(`Zoomed in to Sister World #${col.worldNum} (${bInfo.name} Ecumenopolis)`);
+          return;
+        }
+        sp.selectedNode = nodeKey;
         switchConsoleTab('space-planets');
-      } else if (hn.kind === 'station' || hn.kind === 'event') {
+        updateHUD();
+        updateConsoleDOM(true);
+        const targetCard = document.getElementById(`colony-card-${hn.idx}`);
+        if (targetCard) {
+          targetCard.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+        }
+      } else if (hn.kind === 'station') {
+        sp.selectedNode = hn.id || 'st_relay';
         switchConsoleTab('space-sector');
+        updateConsoleDOM(true);
+      } else if (hn.kind === 'event') {
+        sp.selectedNode = 'event';
+        switchConsoleTab('space-sector');
+        updateConsoleDOM(true);
       } else if (hn.kind === 'swarm') {
+        sp.selectedNode = 'swarm';
         switchConsoleTab('space-swarm');
+        updateConsoleDOM(true);
       }
     };
 
     if (els.btnViewSpace) els.btnViewSpace.addEventListener('click', () => setViewModeUI('space'));
-    if (els.btnViewPlanet) els.btnViewPlanet.addEventListener('click', () => setViewModeUI('planet'));
-    if (els.btnZoomFrontier) {
-      els.btnZoomFrontier.addEventListener('click', () => {
-        GL.ensureSpaceState().selectedNode = 'frontier';
-        setViewModeUI('planet');
+    if (els.btnViewPlanet) {
+      els.btnViewPlanet.addEventListener('click', () => {
+        if (GL.isSpaceUnlocked()) {
+          const sp = GL.ensureSpaceState();
+          if (sp.viewMode === 'space' && typeof sp.selectedNode === 'string' && sp.selectedNode.startsWith('col_')) {
+            const selIdx = Number(sp.selectedNode.slice(4));
+            if (sp.colonies && sp.colonies[selIdx]) {
+              const bInfo = GL.BIOME_MAP[sp.colonies[selIdx].biome] || GL.PLANET_BIOMES[0];
+              zoomToSisterWorldUI(selIdx);
+              GL.showToast(`Zoomed in to Sister World #${sp.colonies[selIdx].worldNum} (${bInfo.name} Ecumenopolis)`);
+              return;
+            }
+          }
+        }
+        zoomToActiveFrontierUI();
       });
     }
+    if (els.btnViewFrontier) {
+      els.btnViewFrontier.addEventListener('click', () => {
+        zoomToActiveFrontierUI();
+      });
+    }
+    if (els.btnZoomFrontier) {
+      els.btnZoomFrontier.addEventListener('click', () => {
+        zoomToActiveFrontierUI();
+      });
+    }
+    if (els.btnSisterReturnFrontier) {
+      els.btnSisterReturnFrontier.addEventListener('click', () => {
+        zoomToActiveFrontierUI();
+      });
+    }
+    document.querySelectorAll('[data-sis-trim]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cIdx = GL.getInspectedColonyIndex();
+        if (cIdx >= 0 && GL.setColonyTrim(cIdx, btn.dataset.sisTrim)) {
+          updateHUD();
+          updateConsoleDOM(true);
+        }
+      });
+    });
+    document.querySelectorAll('[data-sis-rel]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cIdx = GL.getInspectedColonyIndex();
+        if (cIdx >= 0 && GL.setColonyRelayPct(cIdx, Number(btn.dataset.sisRel))) {
+          updateHUD();
+          updateConsoleDOM(true);
+        }
+      });
+    });
+    if (els.btnSisterPhaseTune) {
+      els.btnSisterPhaseTune.addEventListener('click', () => {
+        const cIdx = GL.getInspectedColonyIndex();
+        if (cIdx >= 0 && GL.tuneColonyPlanet(cIdx)) {
+          updateHUD();
+          updateConsoleDOM(true);
+        }
+      });
+    }
+    if (els.btnTuneAllColonies) {
+      els.btnTuneAllColonies.addEventListener('click', () => {
+        if (GL.tuneAllColonyPlanets() > 0) {
+          updateHUD();
+          updateConsoleDOM(true);
+        }
+      });
+    }
+    if (els.btnSectorDoctrineJump) {
+      els.btnSectorDoctrineJump.addEventListener('click', () => {
+        switchConsoleTab('policy');
+        if (els.spaceDoctrineSection) {
+          els.spaceDoctrineSection.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    }
+    if (els.btnHeaderSystem) {
+      els.btnHeaderSystem.addEventListener('click', () => {
+        if (activeTab === 'system') {
+          const st = GL.getState();
+          const inSp = GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space';
+          const inSis = !inSp && GL.isSpaceUnlocked() && GL.getInspectedColonyIndex() >= 0;
+          switchConsoleTab(inSp ? 'space-sector' : inSis ? 'space-planets' : 'grid');
+        } else {
+          switchConsoleTab('system');
+        }
+      });
+    }
+    document.querySelectorAll('[data-sys-jump]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sec = document.getElementById(btn.dataset.sysJump);
+        if (sec) {
+          sec.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        }
+      });
+    });
     if (els.hudSpaceEventPill) {
       els.hudSpaceEventPill.addEventListener('click', () => {
         setViewModeUI('space');
@@ -14816,17 +15602,17 @@ void main() {
     }
     if (els.btnSpaceOpenSystem) {
       els.btnSpaceOpenSystem.addEventListener('click', () => {
-        setViewModeUI('planet');
         switchConsoleTab('system');
       });
     }
     if (els.hudChallengePill) {
       els.hudChallengePill.style.cursor = 'pointer';
       els.hudChallengePill.addEventListener('click', () => {
-        if (GL.isSpaceUnlocked() && GL.getState().space && GL.getState().space.viewMode === 'space') {
-          setViewModeUI('planet');
-        }
         switchConsoleTab('system');
+        const chSec = document.getElementById('challenges-section');
+        if (chSec) {
+          chSec.scrollIntoView({ behavior: isReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+        }
       });
     }
 
@@ -14841,6 +15627,11 @@ void main() {
       });
     });
 
+    const THEME_DESCS = Object.assign(Object.create(null), {
+      classic: 'Classic: Warm utility brass & dark slate control room',
+      obsidian: 'Obsidian: High-contrast pitch black & amber night-shift console',
+      cobalt: 'Cobalt: Deep substation navy-blue & crisp telemetry accents'
+    });
     let lastAppliedTheme = '';
     function syncThemeUI() {
       const cur = GL.getState().uiTheme || 'classic';
@@ -14848,6 +15639,9 @@ void main() {
         lastAppliedTheme = cur;
         document.body.dataset.theme = cur;
         document.querySelectorAll('[data-ui-theme]').forEach((b) => b.classList.toggle('active', b.dataset.uiTheme === cur));
+      }
+      if (els.sysThemeDesc) {
+        els.sysThemeDesc.textContent = THEME_DESCS[cur] || THEME_DESCS.classic;
       }
     }
     document.querySelectorAll('[data-ui-theme]').forEach((btn) => {
@@ -14859,6 +15653,11 @@ void main() {
       });
     });
 
+    const RENDER_MODE_DESCS = Object.assign(Object.create(null), {
+      '2d': '2D: Classic painterly canvas for Planet Valley & Sector Map',
+      optA: '3D Space (Opt A): 2D Painterly Planet Valley + Three.js 3D Space Orrery',
+      optB: 'Full 3D (Opt B): Three.js 3D Diorama Valley + 3D Space Orrery'
+    });
     let lastAppliedRenderMode = '';
     function syncRenderModeUI() {
       const cur = GL.getState().renderMode || '2d';
@@ -14868,6 +15667,9 @@ void main() {
         document.querySelectorAll('[data-render-mode]').forEach((b) => {
           b.classList.toggle('active', b.dataset.renderMode === cur);
         });
+      }
+      if (els.sysRenderDesc) {
+        els.sysRenderDesc.textContent = RENDER_MODE_DESCS[cur] || RENDER_MODE_DESCS['2d'];
       }
     }
 
@@ -14923,6 +15725,7 @@ void main() {
       `;
       const btn = card.querySelector('[data-role="btn"]');
       btn.addEventListener('click', () => {
+        stopAllCrankHolds();
         const st = GL.getState();
         const isAct = st.activeChallenge === ch.id;
         const armTarget = isAct ? `abort_${ch.id}` : `start_${ch.id}`;
@@ -14940,10 +15743,15 @@ void main() {
         clearTimeout(challengeArmTimer);
         lastUpgradesKey = '';
         lastAutoKey = '';
+        lastColonyBuildCount = -1;
         if (GL.startOrAbortChallenge(isAct ? '' : ch.id)) {
+          if (!isAct && GL.isSpaceUnlocked()) {
+            GL.setSpaceViewMode('planet');
+          }
           syncBuyModeButtons();
           syncSpaceModeUI();
           syncThemeUI();
+          if (!isAct) switchConsoleTab('grid');
           updateHUD();
           updateConsoleDOM(true);
         }
@@ -15000,14 +15808,24 @@ void main() {
       syncRenderModeUI();
       syncSpaceModeUI();
 
-      els.hudClock.textContent = formatClock(st.dayNumber, st.dayTime);
-      els.hudCitySize.textContent = isSpace ? `Empire · ${st.worldsSeeded + 1} Worlds` : curSize.name;
-      els.hudPop.textContent = `${GL.fmtPop(st.population)} people`;
+      const inspIdx = (!isSpace && spaceUnlocked) ? GL.getInspectedColonyIndex() : -1;
+      const inspCol = (inspIdx >= 0 && st.space && Array.isArray(st.space.colonies)) ? st.space.colonies[inspIdx] : null;
+
+      if (inspCol) {
+        const sisDayT = ((st.dayTime + (inspIdx + 1) * 0.27) % 1 + 1) % 1;
+        els.hudClock.textContent = formatClock(st.dayNumber, sisDayT);
+        els.hudCitySize.textContent = `World #${inspCol.worldNum} · Ecumenopolis`;
+        els.hudPop.textContent = '500B people';
+      } else {
+        els.hudClock.textContent = formatClock(st.dayNumber, st.dayTime);
+        els.hudCitySize.textContent = isSpace ? `Empire · ${st.worldsSeeded + 1} Worlds` : curSize.name;
+        els.hudPop.textContent = `${GL.fmtPop(st.population)} people`;
+      }
       if (sceneHintEl) {
-        sceneHintEl.style.opacity = (isSpace || st.totalClicks >= 5 || st.highestSize >= 1 || st.plants[0] + st.plants[1] > 0) ? '0' : '1';
+        sceneHintEl.style.opacity = (isSpace || inspCol || st.totalClicks >= 5 || st.highestSize >= 1 || st.plants[0] + st.plants[1] > 0) ? '0' : '1';
       }
 
-      if (!isSpace && (st.highestSize >= 1 || st.weatherId !== 'clear')) {
+      if (!isSpace && !inspCol && (st.highestSize >= 1 || st.weatherId !== 'clear')) {
         const wInfo = GL.WEATHER_MAP[st.weatherId] || GL.WEATHER_TYPES[0];
         els.hudWeather.classList.add('show');
         els.hudWeatherName.textContent = wInfo.name;
@@ -15069,6 +15887,13 @@ void main() {
         const sPct = Math.round(sp.battle.active ? sp.battle.progress : Math.min(100, (tel.playerCombatTW / Math.max(1, tel.sector.rivalTW)) * 100));
         els.hudNextPct.textContent = `${sPct}%`;
         els.hudNextFill.style.width = `${Math.max(0, Math.min(100, sPct)).toFixed(1)}%`;
+      } else if (inspCol) {
+        const tel = GL.calcSpaceTelemetry();
+        const out = tel.colonyOutputs[inspIdx] || { totTW: inspCol.baseTW, beamedTW: inspCol.baseTW * 0.6, condPct: 100, labBonusPct: 8 };
+        els.hudPower.textContent = `${out.beamedTW.toFixed(1)} TW beamed / ${out.totTW.toFixed(1)} TW total`;
+        els.hudNextLabel.textContent = `Sister Fine-Tune · Cond ${out.condPct}% · +${out.labBonusPct}% Lab`;
+        els.hudNextPct.textContent = `${out.condPct}%`;
+        els.hudNextFill.style.width = `${Math.max(8, Math.min(100, out.condPct))}%`;
       } else {
         els.hudPower.textContent = `${GL.fmtPower(live.supplyKW)} made / ${GL.fmtPower(live.demandKW)} needed`;
         if (curSizeIdx < GL.CITY_SIZES.length - 1) {
@@ -15186,9 +16011,17 @@ void main() {
       updateTutorialUI(st, derived);
 
       const curBiome = GL.getWorldBiome();
-      els.worldTag.textContent = st.worldsSeeded > 0
-        ? `World #${st.worldsSeeded + 1} · ${curBiome.name}`
-        : 'Utility Dispatch';
+      const headInSpace = GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space';
+      const headInspIdx = (!headInSpace && GL.isSpaceUnlocked()) ? GL.getInspectedColonyIndex() : -1;
+      const headInspCol = (headInspIdx >= 0 && st.space && Array.isArray(st.space.colonies)) ? st.space.colonies[headInspIdx] : null;
+      if (headInspCol) {
+        const bInfo = GL.BIOME_MAP[headInspCol.biome] || GL.PLANET_BIOMES[0];
+        els.worldTag.textContent = `World #${headInspCol.worldNum} · ${bInfo.name}`;
+      } else {
+        els.worldTag.textContent = st.worldsSeeded > 0
+          ? `World #${st.worldsSeeded + 1} · ${curBiome.name}`
+          : 'Utility Dispatch';
+      }
 
       if (Array.isArray(st.dispatchLog)) {
         const last4 = st.dispatchLog.slice(-4);
@@ -15239,7 +16072,7 @@ void main() {
       const batPct = Math.min(100, (st.batteryKWh / batMax) * 100);
       const curBatSec = live.demandKW > 0 ? st.batteryKWh / live.demandKW : 0;
       els.meterBatteryText.textContent =
-        `${GL.fmtEnergy(st.batteryKWh)} (${curBatSec.toFixed(curBatSec < 10 ? 1 : 0)}s / ${GL.fmtDuration(derived.batterySeconds)})`;
+        `${GL.fmtEnergy(st.batteryKWh)} (${curBatSec.toFixed(curBatSec < 100 ? 1 : 0)}s / ${GL.fmtDuration(derived.batterySeconds)})`;
       els.meterBatteryFill.style.width = `${batPct.toFixed(1)}%`;
 
       els.telPrice.textContent = `${GL.fmtMoney(GL.getEffectivePrice())}/kWh`;
@@ -15914,9 +16747,25 @@ void main() {
           const pSign = pDelta >= 0 ? '+' : '';
           els.govApprovalFx.textContent = `Civic modifier: ${tSign}${tDelta}% tariff · ${pSign}${pDelta}% demand pull`;
 
+          const brk = GL.calcApprovalBreakdown();
+          if (els.govApprovalDrivers) {
+            const fmtD = (v) => `${v >= 0 ? '+' : ''}${v}%`;
+            const parts = [
+              `Grid ${fmtD(brk.relDelta)}`,
+              `Tariff ${fmtD(brk.tariffDelta)}`,
+              `Regime ${fmtD(brk.regDelta)}`,
+              `Acts ${fmtD(brk.polDelta)}`
+            ];
+            if (brk.appealDelta !== 0) parts.push(`Appeal ${fmtD(brk.appealDelta)}`);
+            els.govApprovalDrivers.textContent = `Target ${brk.targetApp}% (Base 68% · ${parts.join(' · ')})`;
+          }
+          if (els.govNextSlotHint) {
+            els.govNextSlotHint.textContent = brk.nextSlotHint;
+          }
+
           const curReg = GL.getGovRegime();
           const regCd = Math.ceil(st.govRegimeCd || 0);
-          els.govRegimeTag.textContent = regCd > 0 ? `Reform cooldown · ${regCd}s` : 'Active mandate';
+          els.govRegimeTag.textContent = regCd > 0 ? `Reform cooldown · ${regCd}s` : 'Active mandate · 15s cd';
           document.querySelectorAll('[data-regime]').forEach((b) => {
             const isCur = b.dataset.regime === curReg;
             b.classList.toggle('active', isCur);
@@ -15931,7 +16780,7 @@ void main() {
           els.decreeBondsStat.textContent = bondCd > 0 ? `${bondCd}s cd` : `+${GL.fmtMoney(bondGrant, true)}`;
           els.decreeBondsSub.textContent = bondDebt > 0
             ? `Servicing coupon (-15% tariff · ${bondDebt}s left)`
-            : 'Instant 60s cash grant; -15% tariff for 45s';
+            : 'Instant 60s steady cash grant; -15% tariff for 45s (90s cd)';
 
           const appCd = Math.ceil(st.govAppealCd || 0);
           const appActive = Math.ceil(st.govAppealSec || 0);
@@ -15941,8 +16790,8 @@ void main() {
             ? `${appActive}s live`
             : appCd > 0 ? `${appCd}s cd` : '-20% load';
           els.decreeAppealSub.textContent = appActive > 0
-            ? `Broadcast live: -20% citizen draw (${appActive}s)`
-            : 'Cuts civic power draw -20% for 30s (+approval)';
+            ? `Broadcast live: -20% citizen draw & +6% approval (${appActive}s)`
+            : 'Cuts civic power draw -20% & +6% approval target for 30s (75s cd)';
 
           els.govPoliciesSub.textContent = openPolSlots > 0
             ? `${openPolSlots} ${openPolSlots === 1 ? 'slot' : 'slots'} open`
@@ -15967,18 +16816,27 @@ void main() {
               const reqSz = GL.CITY_SIZES[p.unlockSize];
               pr.tagEl.textContent = reqSz.name;
               pr.tagEl.className = 'upg-tag';
+              if (pr.tickersEl) pr.tickersEl.style.display = 'none';
               pr.btn.disabled = true;
               pr.btn.className = 'policy-btn';
               pr.btn.textContent = 'Locked';
             } else if (enacted) {
               pr.tagEl.textContent = p.tag;
               pr.tagEl.className = 'upg-tag perm';
+              if (pr.tickersEl) {
+                pr.tickersEl.textContent = p.tickers || '';
+                pr.tickersEl.style.display = p.tickers ? 'inline-block' : 'none';
+              }
               pr.btn.disabled = pCd > 0;
               pr.btn.className = 'policy-btn repeal';
               pr.btn.textContent = pCd > 0 ? `Wait ${pCd}s` : 'Active ✓';
             } else {
               pr.tagEl.textContent = p.tag;
               pr.tagEl.className = 'upg-tag';
+              if (pr.tickersEl) {
+                pr.tickersEl.textContent = p.tickers || '';
+                pr.tickersEl.style.display = p.tickers ? 'inline-block' : 'none';
+              }
               const full = activePolCount >= maxPolSlots;
               pr.btn.disabled = pCd > 0 || full;
               pr.btn.className = 'policy-btn';
@@ -16223,30 +17081,76 @@ void main() {
         const hasRods = !!st.upgrades['auto_rods'];
         const hasGridOp = !!st.upgrades['auto_plants'];
         const hasPlanOff = !!st.upgrades['auto_upgrades'];
-        const autoKey = `${hasRods}-${hasGridOp}-${hasPlanOff}`;
-
-        if (hasRods || hasGridOp || hasPlanOff) {
-          els.autoSection.style.display = 'block';
-          if (autoKey !== lastAutoKey) {
-            lastAutoKey = autoKey;
-            els.autoToggles.innerHTML = '';
-            const items = [
-              hasGridOp && { label: 'Grid Operator (Auto-build plants)', prop: 'autoPlantEnabled' },
-              hasPlanOff && { label: 'Planning Office (Auto-buy upgrades)', prop: 'autoUpgradeEnabled' },
-              hasRods && { label: 'Lightning Rods (Auto-catch events)', prop: 'autoRodsEnabled' }
-            ].filter(Boolean);
-            items.forEach((it) => {
+        const unlockedAutoCnt = (hasGridOp ? 1 : 0) + (hasPlanOff ? 1 : 0) + (hasRods ? 1 : 0);
+        const activeAutoCnt = (hasGridOp && st.autoPlantEnabled ? 1 : 0)
+          + (hasPlanOff && st.autoUpgradeEnabled ? 1 : 0)
+          + (hasRods && st.autoRodsEnabled ? 1 : 0);
+        if (els.autoStatusBadge) {
+          els.autoStatusBadge.textContent = unlockedAutoCnt > 0
+            ? `${activeAutoCnt} / 3 Active`
+            : '0 / 3 Unlocked';
+        }
+        els.autoSection.style.display = 'block';
+        const autoKey = `${hasRods}-${hasGridOp}-${hasPlanOff}-${!!st.autoPlantEnabled}-${!!st.autoUpgradeEnabled}-${!!st.autoRodsEnabled}`;
+        if (autoKey !== lastAutoKey) {
+          lastAutoKey = autoKey;
+          els.autoToggles.innerHTML = '';
+          const autoDefs = [
+            {
+              unlocked: hasRods,
+              title: 'Lightning Rods',
+              sub: 'Auto-captures valley & space Ball Lightning orbs for Peak Pricing & cash',
+              reqLabel: `${GL.CITY_SIZES[4].name} (${GL.fmtPop(GL.CITY_SIZES[4].pop)})`,
+              prop: 'autoRodsEnabled'
+            },
+            {
+              unlocked: hasGridOp,
+              title: 'Grid Operator',
+              sub: 'Auto-builds generators using your Dispatch Auto-Builder policy',
+              reqLabel: `${GL.CITY_SIZES[5].name} (${GL.fmtPop(GL.CITY_SIZES[5].pop)})`,
+              prop: 'autoPlantEnabled'
+            },
+            {
+              unlocked: hasPlanOff,
+              title: 'Planning Office',
+              sub: 'Auto-purchases affordable Dispatch upgrades in background',
+              reqLabel: `${GL.CITY_SIZES[6].name} (${GL.fmtPop(GL.CITY_SIZES[6].pop)})`,
+              prop: 'autoUpgradeEnabled'
+            }
+          ];
+          autoDefs.forEach((it) => {
+            if (it.unlocked) {
               const row = document.createElement('label');
               row.className = 'toggle-row';
-              row.innerHTML = `<span>${it.label}</span><input type="checkbox" ${st[it.prop] ? 'checked' : ''} />`;
+              row.style.gap = '10px';
+              row.style.cursor = 'pointer';
+              row.innerHTML = `
+                <div class="setting-item-col">
+                  <span class="setting-item-title">${it.title}</span>
+                  <span class="setting-item-sub">${it.sub}</span>
+                </div>
+                <input type="checkbox" ${st[it.prop] ? 'checked' : ''} />
+              `;
               row.querySelector('input').addEventListener('change', (ev) => {
                 GL.getState()[it.prop] = ev.target.checked;
+                updateConsoleDOM(true);
               });
               els.autoToggles.appendChild(row);
-            });
-          }
-        } else {
-          els.autoSection.style.display = 'none';
+            } else {
+              const row = document.createElement('div');
+              row.className = 'toggle-row';
+              row.style.gap = '10px';
+              row.style.opacity = '0.78';
+              row.innerHTML = `
+                <div class="setting-item-col">
+                  <span class="setting-item-title">${it.title}</span>
+                  <span class="setting-item-sub">${it.sub} · Permanent upgrade in Dispatch</span>
+                </div>
+                <span class="upg-tag">${it.reqLabel}</span>
+              `;
+              els.autoToggles.appendChild(row);
+            }
+          });
         }
 
         if (els.telLineSupply) {
@@ -16376,8 +17280,72 @@ void main() {
         const sp = GL.ensureSpaceState();
         const tel = GL.calcSpaceTelemetry();
         const dlPct = Math.round((GL.getFrontierDownlinkMult() - 1) * 100);
+        const isSpaceView = sp.viewMode === 'space';
+        const inspIdx = !isSpaceView ? GL.getInspectedColonyIndex() : -1;
+        const inspCol = (inspIdx >= 0 && Array.isArray(sp.colonies)) ? sp.colonies[inspIdx] : null;
 
+        syncPlanetSwitchersUI(sp, st, isSpaceView, inspIdx);
         checkVictoryModalUI();
+
+        if (!isSpaceView && inspCol) {
+          const iOut = tel.colonyOutputs[inspIdx] || {
+            totTW: inspCol.baseTW,
+            beamedTW: inspCol.baseTW * 0.6,
+            localTW: inspCol.baseTW * 0.4,
+            condPct: 100,
+            eqFloorPct: 98,
+            labBonusPct: 8
+          };
+          const bInfo = GL.BIOME_MAP[inspCol.biome] || GL.PLANET_BIOMES[0];
+          const tSec = Math.ceil(inspCol.tuneSec || 0);
+          const tCd = Math.ceil(inspCol.tuneCd || 0);
+          if (els.sisterInspTitle) {
+            els.sisterInspTitle.textContent = `World #${inspCol.worldNum} · ${bInfo.name}`;
+          }
+          if (els.sisterInspBeamPill) {
+            els.sisterInspBeamPill.textContent = `${iOut.beamedTW.toFixed(1)} / ${iOut.totTW.toFixed(1)} TW`;
+          }
+          if (els.sisterInspCondLbl) {
+            els.sisterInspCondLbl.textContent = `Grid Condition · Floor ${iOut.eqFloorPct}%${tSec > 0 ? ` · +15% (${tSec}s)` : ''}`;
+          }
+          if (els.sisterInspCondVal) {
+            els.sisterInspCondVal.textContent = `${iOut.condPct}%`;
+          }
+          if (els.sisterInspCondFill) {
+            els.sisterInspCondFill.style.width = `${Math.max(8, Math.min(100, iOut.condPct))}%`;
+            els.sisterInspCondFill.className = 'meter-fill ' + (
+              iOut.condPct >= 92 ? 'supply-ok' : iOut.condPct >= 82 ? 'supply-warn' : 'supply-low'
+            );
+          }
+          if (els.sisterInspTrimSub) {
+            els.sisterInspTrimSub.textContent = inspCol.trim === 'eco'
+              ? `85% Eco · ${iOut.eqFloorPct}% floor`
+              : inspCol.trim === 'over'
+                ? `128% Overdrive · ${iOut.eqFloorPct}% floor`
+                : `100% Nominal · ${iOut.eqFloorPct}% floor`;
+          }
+          if (els.sisterInspRelSub) {
+            els.sisterInspRelSub.textContent = `${inspCol.relayPct}% Beam (${iOut.beamedTW.toFixed(1)} TW) · +${iOut.labBonusPct}% Lab`;
+          }
+          document.querySelectorAll('[data-sis-trim]').forEach((b) => {
+            const act = b.dataset.sisTrim === inspCol.trim;
+            b.classList.toggle('active', act);
+            b.classList.toggle('eco', act && inspCol.trim === 'eco');
+          });
+          document.querySelectorAll('[data-sis-rel]').forEach((b) => {
+            const act = Number(b.dataset.sisRel) === inspCol.relayPct;
+            b.classList.toggle('active', act);
+            b.classList.toggle('eco', act && inspCol.relayPct === 30);
+          });
+          if (els.btnSisterPhaseTune) {
+            els.btnSisterPhaseTune.disabled = tCd > 0;
+            els.btnSisterPhaseTune.textContent = tSec > 0
+              ? `⚡ Phase-Tuned +15% (${tSec}s)`
+              : tCd > 0
+                ? `⚡ Rectennas Cooling (${tCd}s)`
+                : '⚡ Phase-Tune (+15% TW · 30s)';
+          }
+        }
 
         if (els.spaceBusText) {
           els.spaceBusText.textContent = `${tel.totalRelayTW.toFixed(1)} TW · +${dlPct}% downlink`;
@@ -16434,6 +17402,57 @@ void main() {
         }
 
         if (activeTab === 'space-sector' || force) {
+          if (els.btnSectorDoctrineJump) {
+            const docDef = GL.SPACE_DOCTRINES[sp.doctrine] || GL.SPACE_DOCTRINES.doc_balanced;
+            els.btnSectorDoctrineJump.textContent = `Doctrine: ${docDef.name} ↗`;
+          }
+          if (els.sectorFlowSummary) {
+            const trNote = sp.treatyActive && !sp.battle.active ? ' (-15% Treaty)' : '';
+            els.sectorFlowSummary.textContent =
+              `Uplink: Sister ${tel.sisterBeamedTW.toFixed(1)} + Frontier ${tel.frontierUpTW.toFixed(1)} TW × ${Math.round(tel.relayEff * 100)}% Eff${trNote} = ${tel.totalRelayTW.toFixed(1)} TW → ${tel.swarmBusTW.toFixed(1)} TW Fleet & +${dlPct}% Planet`;
+          }
+          if (els.sectorInspTitle && els.sectorNodeDetail) {
+            const selNode = typeof sp.selectedNode === 'string' ? sp.selectedNode : 'frontier';
+            const colK = selNode.startsWith('col_') ? Number(selNode.slice(4)) : -1;
+            const sc = (Number.isInteger(colK) && colK >= 0 && sp.colonies[colK]) ? sp.colonies[colK] : null;
+            if (sc) {
+              const cOut = tel.colonyOutputs[colK] || { totTW: sc.baseTW, beamedTW: sc.baseTW * 0.6, condPct: 100, eqFloorPct: 98, labBonusPct: 8 };
+              const bName = (GL.BIOME_MAP[sc.biome] || GL.PLANET_BIOMES[0]).name;
+              els.sectorInspTitle.textContent = `Selected: Sister World #${sc.worldNum} · ${bName} (500B Ecumenopolis)`;
+              els.sectorNodeDetail.textContent =
+                `Beaming ${cOut.beamedTW.toFixed(1)} TW (${sc.relayPct}% uplink of ${cOut.totTW.toFixed(1)} TW) · Cond ${cOut.condPct}% (Floor ${cOut.eqFloorPct}%) · Local +${cOut.labBonusPct}% Lab. Click again on Starmap to zoom into its valley.`;
+            } else if (selNode === 'st_relay') {
+              els.sectorInspTitle.textContent = `Selected: Laser Relay Array · Lv ${sp.stations.st_relay || 0}`;
+              els.sectorNodeDetail.textContent =
+                `Central optical hub routing ${tel.totalRelayTW.toFixed(1)} TW net bus at ${Math.round(tel.relayEff * 100)}% efficiency (${sp.relaySwarmPct}% Fleet / ${100 - sp.relaySwarmPct}% Frontier Planet).`;
+            } else if (selNode === 'st_battery') {
+              els.sectorInspTitle.textContent = `Selected: Orbital Battery Bastion · Lv ${sp.stations.st_battery || 0}`;
+              els.sectorNodeDetail.textContent =
+                `Holding ${(sp.orbitalBatTWh || 0).toFixed(1)} / ${tel.maxBatTWh.toFixed(0)} TWh capacitor reserve. Powers 10s Bastion Surges, Jam Relays sabotage (18 TWh), and Space Events.`;
+            } else if (selNode === 'st_defense') {
+              els.sectorInspTitle.textContent = `Selected: Orbital Defense Station · Lv ${sp.stations.st_defense || 0}`;
+              els.sectorNodeDetail.textContent =
+                `Projecting ×${tel.shieldMult.toFixed(2)} Swarm Point-Defense Shields & reducing drone combat losses.`;
+            } else if (selNode === 'st_shipyard') {
+              els.sectorInspTitle.textContent = `Selected: Swarm Shipyard · Lv ${sp.stations.st_shipyard || 0}`;
+              els.sectorNodeDetail.textContent =
+                `Auto-fabricating +${tel.shipyardRate.toFixed(1)} drones/s (${GL.fmtPop(sp.drones)} active drones · ×${tel.droneMult.toFixed(2)} fleet projection).`;
+            } else if (selNode === 'swarm') {
+              els.sectorInspTitle.textContent = `Selected: Sector ${tel.sector.tier} Frontline · ${tel.sector.name}`;
+              els.sectorNodeDetail.textContent =
+                `Your Swarm ${tel.playerCombatTW.toFixed(1)} TW vs Rival ${tel.sector.rivalTW.toFixed(1)} TW (${sp.battle.active ? `Battle ${Math.round(sp.battle.progress)}%` : 'Standby'}). Liberated Sectors: ${sp.sectorsWon} (+${sp.sectorsWon * 15}% global output).`;
+            } else if (selNode === 'event') {
+              const evDefNow = sp.event && GL.SPACE_EVENT_MAP[sp.event.id];
+              els.sectorInspTitle.textContent = `Selected: Deep-Space Anomaly · ${evDefNow ? evDefNow.name : 'Orbital Corridor'}`;
+              els.sectorNodeDetail.textContent =
+                'Respond to coronal flares, derelict Dyson relays, probe raids, and trade convoys for bonus Cash, Lab R&D, and Drones.';
+            } else {
+              els.sectorInspTitle.textContent = `Selected: World #${st.worldsSeeded + 1} · ${GL.getWorldBiome().name} (Active Frontier)`;
+              els.sectorNodeDetail.textContent =
+                `Beaming ${tel.frontierUpTW.toFixed(1)} TW (35% raw supply) up to Relay Array · Receiving +${dlPct}% Planet Downlink multiplier. Click planet on Starmap to zoom in.`;
+            }
+          }
+
           const evSt = sp.event || { pending: false, active: false };
           const showEv = !!(evSt.pending || evSt.active);
           if (els.spaceEvSection) els.spaceEvSection.style.display = showEv ? 'block' : 'none';
@@ -16493,11 +17512,34 @@ void main() {
 
           for (let i = 0; i < stationRefs.length; i++) {
             const sr = stationRefs[i];
-            const lv = sp.stations[sr.def.id] || 0;
-            const cost = GL.getStationCost(sr.def.id);
+            const sid = sr.def.id;
+            const lv = sp.stations[sid] || 0;
+            const cost = GL.getStationCost(sid);
             const maxed = lv >= sr.def.maxLv;
             sr.card.classList.toggle('active-station', lv > 0);
+            sr.card.classList.toggle('selected', sp.selectedNode === sid);
             sr.lvEl.textContent = maxed ? `Lv ${lv} MAX` : `Lv ${lv}`;
+            if (sid === 'st_relay') {
+              sr.descEl.textContent = maxed
+                ? `Cur: +${lv * 12}% Relay TW & +${lv * 8}% Planet Downlink (Maxed)`
+                : `Cur: +${lv * 12}% Relay TW & +${lv * 8}% Downlink → Next: +${(lv + 1) * 12}% TW & +${(lv + 1) * 8}% Downlink`;
+            } else if (sid === 'st_battery') {
+              const curSurge = Math.round(55 * (1 + lv * 0.18));
+              const nextSurge = Math.round(55 * (1 + (lv + 1) * 0.18));
+              sr.descEl.textContent = maxed
+                ? `Cur: ${tel.maxBatTWh.toFixed(0)} TWh cap & +${curSurge}% Surge TW (Maxed)`
+                : `Cur: ${tel.maxBatTWh.toFixed(0)} TWh cap & +${curSurge}% Surge → Next: +150 TWh & +${nextSurge}% Surge`;
+            } else if (sid === 'st_defense') {
+              const lossRed = Math.round((1 - Math.pow(0.82, lv)) * 100);
+              const nextLossRed = Math.round((1 - Math.pow(0.82, lv + 1)) * 100);
+              sr.descEl.textContent = maxed
+                ? `Cur: +${lv * 22}% Shields (×${tel.shieldMult.toFixed(2)}) & -${lossRed}% drone loss (Maxed)`
+                : `Cur: +${lv * 22}% Shields (×${tel.shieldMult.toFixed(2)}) & -${lossRed}% loss → Next: +${(lv + 1) * 22}% Shields & -${nextLossRed}% loss`;
+            } else if (sid === 'st_shipyard') {
+              sr.descEl.textContent = maxed
+                ? `Cur: +${(lv * 2).toFixed(1)}/s base (${tel.shipyardRate.toFixed(1)}/s net) & +${25 + lv * 10}/wing (Maxed)`
+                : `Cur: +${(lv * 2).toFixed(1)}/s (${tel.shipyardRate.toFixed(1)}/s net) & +${25 + lv * 10}/wing → Next: +${((lv + 1) * 2).toFixed(1)}/s & +${25 + (lv + 1) * 10}/wing`;
+            }
             sr.btn.disabled = maxed || st.money + 1e-7 < cost;
             sr.btn.textContent = maxed ? 'Maxed' : GL.fmtMoney(cost, true);
           }
@@ -16511,19 +17553,24 @@ void main() {
             const w = wr.def;
             const built = GL.isWonderBuilt(w.id);
             const unlocked = GL.canUnlockWonder(w.id);
-            const canAfford = unlocked && st.money + 1e-7 >= w.cashCost && (st.labValue || 0) + 1e-7 >= w.labCost;
+            const hasCash = st.money + 1e-7 >= w.cashCost;
+            const hasLab = (st.labValue || 0) + 1e-7 >= w.labCost;
+            const canAfford = unlocked && hasCash && hasLab;
             wr.card.classList.toggle('built', built);
             if (built) {
               wr.tagEl.textContent = w.ascension ? 'Ascended ✦' : 'Online ✓';
+              wr.descEl.textContent = `${w.desc} · Active across empire ✓`;
               wr.btn.disabled = true;
               wr.btn.textContent = 'Built ✓';
             } else if (!unlocked) {
               const needSec = (sp.sectorsWon || 0) < w.reqSectors;
               wr.tagEl.textContent = needSec ? `Win ${w.reqSectors} ${w.reqSectors === 1 ? 'Sector' : 'Sectors'}` : 'Need 3 Wonders';
+              wr.descEl.textContent = `${w.desc} · Costs ${GL.fmtMoney(w.cashCost, true)} + ${GL.fmtMoney(w.labCost, true)} Lab`;
               wr.btn.disabled = true;
               wr.btn.textContent = 'Locked';
             } else {
-              wr.tagEl.textContent = `+${GL.fmtMoney(w.labCost, true)} Lab`;
+              wr.tagEl.textContent = `${hasLab ? '✓' : 'Need'} ${GL.fmtMoney(w.labCost, true)} Lab`;
+              wr.descEl.textContent = `${w.desc} · Banked Lab: ${GL.fmtMoney(st.labValue || 0, true)}`;
               wr.btn.disabled = !canAfford;
               wr.btn.textContent = GL.fmtMoney(w.cashCost, true);
             }
@@ -16589,6 +17636,13 @@ void main() {
             els.diploStatusTag.textContent = `Rival: ${rivalStrengthPct}% TW${sp.treatyActive ? ' · Treaty ON' : ''}`;
             els.diploStatusTag.style.color = (tel.sector.debuffFrac || 0) > 0 || sp.treatyActive ? 'var(--sage-bright)' : 'var(--text-muted)';
           }
+          if (els.diploSummaryLine) {
+            const debPct = Math.round((tel.sector.debuffFrac || 0) * 100);
+            const tRevNow = GL.calcTreatyRevenuePerSec();
+            els.diploSummaryLine.textContent = sp.treatyActive && !sp.battle.active
+              ? `Export Treaty live (+${GL.fmtMoney(tRevNow)}/s for 15% Relay TW; auto-pauses in battle). Covert debuff on Sector ${tel.sector.tier}: -${debPct}% / -35% max Rival TW.`
+              : `Export Treaty trades 15% Relay TW for steady $/s & +12% VGLT/VERD (auto-pauses in battle). Jam Relays (2× -15%) + Tech Envoy (-10%) stack up to -35% Rival TW (currently -${debPct}%).`;
+          }
           if (els.btnDiploTreaty) {
             const trCd = Math.ceil(sp.treatyCd || 0);
             const tRev = GL.calcTreatyRevenuePerSec();
@@ -16652,33 +17706,75 @@ void main() {
         }
 
         if (activeTab === 'space-planets' || force) {
+          if (els.planetsLabBonusTag) {
+            const sisLabPct = Math.round(GL.getSisterLocalLabBonusFrac() * 100);
+            els.planetsLabBonusTag.textContent = `+${sisLabPct}% Sister Lab (max +45%)`;
+          }
           const frontBiome = GL.getWorldBiome();
-          els.spaceFrontierCard.classList.toggle('selected', sp.selectedNode === 'frontier');
+          els.spaceFrontierCard.classList.toggle('selected', (!isSpaceView && inspIdx < 0) || (isSpaceView && sp.selectedNode === 'frontier'));
           els.spaceFrontierTitle.textContent = `World #${st.worldsSeeded + 1} · ${frontBiome.name}`;
           els.spaceFrontierStatus.textContent = live.statusMode === 'ok'
             ? 'Fully Powered'
             : live.statusMode === 'battery' ? 'On Battery' : 'Brownout';
           els.spaceFrontierStats.textContent =
             `${GL.CITY_SIZES[GL.getCurrentSizeIndex(st.population)].name} (${GL.fmtPop(st.population)}) · ${GL.fmtPower(live.supplyKW)} · Relay Boost +${dlPct}%`;
+          if (els.btnZoomFrontier) {
+            els.btnZoomFrontier.textContent = (!isSpaceView && inspIdx < 0) ? 'Viewing Active Valley ✓' : 'Zoom to Active Valley';
+          }
 
           rebuildColonyCardsIfNeeded(sp.colonies);
           els.spaceColoniesCount.textContent = `${sp.colonies.length} ${sp.colonies.length === 1 ? 'Ecumenopolis' : 'Sister Worlds'}`;
+          let readyColTunes = 0;
+          let anyColUntuned = false;
           for (let i = 0; i < colonyRefs.length; i++) {
             const cr = colonyRefs[i];
             const c = sp.colonies[i];
             if (!c) continue;
-            const out = tel.colonyOutputs[i] || { totTW: c.baseTW, beamedTW: c.baseTW * 0.6, condPct: 100 };
+            const out = tel.colonyOutputs[i] || { totTW: c.baseTW, beamedTW: c.baseTW * 0.6, condPct: 100, eqFloorPct: 98, labBonusPct: 8 };
             const bInfo = GL.BIOME_MAP[c.biome] || GL.PLANET_BIOMES[0];
-            cr.card.classList.toggle('selected', sp.selectedNode === `col_${i}`);
+            const viewingThis = !isSpaceView && inspIdx === i;
+            cr.card.classList.toggle('selected', viewingThis || (isSpaceView && sp.selectedNode === `col_${i}`));
             cr.titleEl.textContent = `World #${c.worldNum} · ${bInfo.name}`;
             cr.beamEl.textContent = `${out.beamedTW.toFixed(1)} TW beamed`;
             const tSec = Math.ceil(c.tuneSec || 0);
-            cr.statsEl.textContent = `Total ${out.totTW.toFixed(1)} TW · Cond ${out.condPct}%${tSec > 0 ? ` · Tuned +15% (${tSec}s)` : ''}`;
-            cr.trimBtns.forEach((b) => b.classList.toggle('active', b.dataset.colTrim === c.trim));
-            cr.relBtns.forEach((b) => b.classList.toggle('active', Number(b.dataset.colRel) === c.relayPct));
             const tCd = Math.ceil(c.tuneCd || 0);
+            if (tSec <= 0) anyColUntuned = true;
+            if (tCd <= 0) readyColTunes++;
+            cr.statsEl.textContent = `500B Ecumenopolis · Total ${out.totTW.toFixed(1)} TW · Cond ${out.condPct}%${tSec > 0 ? ` · Tuned +15% (${tSec}s)` : ''}`;
+            if (cr.trimSubEl) {
+              cr.trimSubEl.textContent = c.trim === 'eco'
+                ? `85% Eco · ${out.eqFloorPct}% floor`
+                : c.trim === 'over'
+                  ? `128% Over · ${out.eqFloorPct}% floor`
+                  : `100% Nom · ${out.eqFloorPct}% floor`;
+            }
+            if (cr.relSubEl) {
+              cr.relSubEl.textContent = `${c.relayPct}% Beam · +${out.labBonusPct}% Lab`;
+            }
+            cr.trimBtns.forEach((b) => {
+              const act = b.dataset.colTrim === c.trim;
+              b.classList.toggle('active', act);
+              b.classList.toggle('eco', act && c.trim === 'eco');
+            });
+            cr.relBtns.forEach((b) => {
+              const act = Number(b.dataset.colRel) === c.relayPct;
+              b.classList.toggle('active', act);
+              b.classList.toggle('eco', act && c.relayPct === 30);
+            });
+            if (cr.zoomBtn) {
+              cr.zoomBtn.textContent = viewingThis ? 'Viewing Valley ✓' : '🔍 Zoom In & Fine-Tune';
+            }
             cr.tuneBtn.disabled = tCd > 0;
-            cr.tuneBtn.textContent = tSec > 0 ? `Tuned (${tSec}s)` : tCd > 0 ? `Wait ${tCd}s` : 'Tune +15%';
+            cr.tuneBtn.textContent = tSec > 0 ? `⚡ Tuned (${tSec}s)` : tCd > 0 ? `Wait ${tCd}s` : '⚡ Tune +15%';
+          }
+          if (els.btnTuneAllColonies) {
+            els.btnTuneAllColonies.classList.toggle('show', sp.colonies.length >= 1);
+            els.btnTuneAllColonies.disabled = readyColTunes === 0;
+            els.btnTuneAllColonies.textContent = !anyColUntuned
+              ? 'All Tuned ✓'
+              : readyColTunes > 0
+                ? `⚡ Tune All (${readyColTunes})`
+                : 'Cooling...';
           }
         }
       }
@@ -16714,6 +17810,7 @@ void main() {
     });
 
     function fireCrankBtnOnce() {
+      if (!isCrankAllowedNow()) return;
       if (GL.doCrank()) updateHUD();
     }
 
@@ -16829,6 +17926,7 @@ void main() {
     });
 
     els.prestigeBtn.addEventListener('click', () => {
+      stopAllCrankHolds();
       if (GL.getState().highestSize < 10) return;
       if (!prestigeArmed) {
         prestigeArmed = true;
@@ -16900,6 +17998,7 @@ void main() {
     });
 
     els.btnImport.addEventListener('click', () => {
+      stopAllCrankHolds();
       lastColonyBuildCount = -1;
       const ok = GL.importSaveCode(els.saveCodeBox.value);
       if (ok) {
@@ -16916,6 +18015,7 @@ void main() {
     let wipeArmed = false;
     let wipeTimer = null;
     els.btnWipe.addEventListener('click', () => {
+      stopAllCrankHolds();
       if (!wipeArmed) {
         wipeArmed = true;
         els.btnWipe.textContent = 'Confirm Wipe?';
@@ -16965,6 +18065,7 @@ void main() {
 
     document.querySelectorAll('[data-cheat]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        stopAllCrankHolds();
         const act = btn.getAttribute('data-cheat');
         lastColonyBuildCount = -1;
         lastUpgradesKey = '';
@@ -17012,8 +18113,19 @@ void main() {
         applyRenderModeChoice(next, true);
       } else if ((e.key === 'm' || e.key === 'M') && GL.isSpaceUnlocked()) {
         e.preventDefault();
-        const cur = GL.ensureSpaceState().viewMode;
-        setViewModeUI(cur === 'space' ? 'planet' : 'space');
+        const sp = GL.ensureSpaceState();
+        if (sp.viewMode === 'space') {
+          if (typeof sp.selectedNode === 'string' && sp.selectedNode.startsWith('col_')) {
+            const selIdx = Number(sp.selectedNode.slice(4));
+            if (sp.colonies && sp.colonies[selIdx]) {
+              zoomToSisterWorldUI(selIdx);
+              return;
+            }
+          }
+          zoomToActiveFrontierUI();
+        } else {
+          setViewModeUI('space');
+        }
       }
     });
 
