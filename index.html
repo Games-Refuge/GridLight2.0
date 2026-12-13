@@ -97,6 +97,7 @@
       position: relative; width: 100%; height: 100%;
       overflow: hidden; background: #141821; cursor: pointer;
       touch-action: none; -webkit-tap-highlight-color: transparent;
+      container-type: inline-size; container-name: scenepane;
     }
     #scene-pane.gl-3d-active { cursor: grab; }
     #scene-pane.gl-3d-active.gl-3d-dragging { cursor: grabbing; }
@@ -140,8 +141,11 @@
       display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
       align-items: start; gap: 10px 14px;
     }
-    .hud-left-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .hud-brand-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .hud-left-meta { display: flex; flex-direction: column; gap: 5px; min-width: 0; overflow: hidden; }
+    .hud-brand-line {
+      display: grid; grid-template-columns: auto minmax(0, 1fr);
+      align-items: center; gap: 4px 6px; min-width: 0; overflow: hidden;
+    }
     .hud-day-clock, .hud-city-badge, .hud-weather-pill, .hud-power-readout {
       background: rgba(24, 24, 20, 0.54);
       border: 1px solid rgba(235, 220, 190, 0.16);
@@ -150,28 +154,33 @@
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
     .hud-day-clock {
+      grid-row: 1; grid-column: 1;
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
-      font-size: 12px; letter-spacing: 0.04em; color: rgba(242, 234, 216, 0.88);
-      padding: 3px 9px; white-space: nowrap;
+      font-size: 12px; line-height: 1.35; letter-spacing: 0.04em; color: rgba(242, 234, 216, 0.88);
+      padding: 3px 9px; white-space: nowrap; flex-shrink: 0;
     }
     .hud-weather-pill {
+      grid-row: 1; grid-column: 2; justify-self: start;
       display: none; align-items: center; gap: 6px; padding: 3px 9px;
-      font-family: var(--font-mono); font-size: 11.5px; color: rgba(236, 232, 218, 0.9);
-      white-space: nowrap;
+      font-family: var(--font-mono); font-size: 11.5px; line-height: 1.35; color: rgba(236, 232, 218, 0.9);
+      white-space: nowrap; min-width: 0; max-width: 100%; overflow: hidden;
     }
     .hud-weather-pill.show { display: inline-flex; }
-    .hud-weather-fx { color: var(--amber); font-size: 11px; }
+    #hud-weather-name { flex-shrink: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .hud-weather-fx { color: var(--amber); font-size: 11px; line-height: 1.25; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .hud-city-badge {
-      display: inline-flex; align-items: baseline; gap: 8px; padding: 3px 10px; white-space: nowrap;
+      grid-row: 2; grid-column: 1 / -1; justify-self: start;
+      display: inline-flex; align-items: baseline; gap: 8px; padding: 3px 10px; line-height: 1.35; white-space: nowrap;
+      min-width: 0; max-width: 100%; overflow: hidden;
     }
-    .hud-city-name { font-weight: 600; font-size: 13px; color: var(--amber); letter-spacing: 0.02em; }
-    .hud-city-pop { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: rgba(242, 234, 216, 0.92); }
-    .hud-money-block { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; min-width: 0; }
+    .hud-city-name { font-weight: 600; font-size: 13px; color: var(--amber); letter-spacing: 0.02em; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .hud-city-pop { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 12px; color: rgba(242, 234, 216, 0.92); flex-shrink: 0; }
+    .hud-money-block { display: flex; flex-direction: column; gap: 1px; margin-top: 2px; min-width: 0; max-width: 100%; }
     .hud-money {
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
       font-size: clamp(28px, 3.6vw, 42px); font-weight: 700; letter-spacing: -0.025em;
       color: #fffaf0; text-shadow: 0 2px 16px rgba(10, 10, 8, 0.55); line-height: 1.08;
-      white-space: nowrap;
+      white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
     .hud-income-row {
       display: flex; align-items: center; gap: 12px;
@@ -182,10 +191,10 @@
     .hud-peak-pill {
       display: none; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 4px;
       background: rgba(235, 164, 52, 0.26); border: 1px solid rgba(245, 182, 72, 0.62);
-      color: #ffe09c; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+      color: #ffe09c; font-size: 11.5px; font-weight: 600; white-space: nowrap; flex-shrink: 0;
     }
     .hud-peak-pill.active { display: inline-flex; }
-    .hud-right-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; justify-self: end; min-width: 0; max-width: 100%; }
+    .hud-right-stats { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; justify-self: end; width: 100%; min-width: 0; max-width: 100%; }
     .hud-watch-btn {
       pointer-events: auto; background: rgba(24, 24, 20, 0.58);
       color: rgba(242, 234, 216, 0.88); border: 1px solid rgba(235, 220, 190, 0.2);
@@ -199,7 +208,7 @@
       font-size: 12.5px; color: rgba(242, 234, 216, 0.92); padding: 4px 10px;
       white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
-    .hud-progress-wrap { width: min(290px, 100%); max-width: 340px; display: flex; flex-direction: column; gap: 4px; }
+    .hud-progress-wrap { width: 282px; max-width: 100%; display: flex; flex-direction: column; gap: 4px; }
     .hud-progress-label {
       display: flex; justify-content: space-between; gap: 10px; font-size: 11.5px;
       color: rgba(242, 234, 216, 0.84); text-shadow: 0 1px 4px rgba(0, 0, 0, 0.7); white-space: nowrap;
@@ -217,8 +226,8 @@
 
     body.watch-mode #sky-hud { align-items: center; text-align: center; padding-top: 32px; }
     body.watch-mode .hud-top-row { display: flex; flex-direction: column; align-items: center; gap: 10px; }
-    body.watch-mode .hud-left-meta, body.watch-mode .hud-money-block, body.watch-mode .hud-right-stats { align-items: center; }
-    body.watch-mode .hud-brand-line { justify-content: center; }
+    body.watch-mode .hud-left-meta, body.watch-mode .hud-money-block, body.watch-mode .hud-right-stats { align-items: center; overflow: visible; width: auto; }
+    body.watch-mode .hud-brand-line { display: flex; justify-content: center; flex-wrap: wrap; overflow: visible; gap: 8px; }
     body.watch-mode .hud-money { font-size: clamp(42px, 6vw, 68px); }
     body.watch-mode .hud-income-row { font-size: 16px; justify-content: center; }
     body.watch-mode .hud-progress-wrap { width: 320px; max-width: 86vw; }
@@ -329,6 +338,7 @@
     .status-pill {
       padding: 6px 10px; border-radius: 5px; font-size: 11.5px; font-weight: 600;
       letter-spacing: 0.02em; white-space: nowrap; border: 1px solid transparent;
+      min-width: 110px; text-align: center; font-variant-numeric: tabular-nums;
     }
     .status-pill.ok { background: var(--sage-soft); color: var(--sage-bright); border-color: hsla(98, 35%, 56%, 0.4); }
     .status-pill.battery { background: var(--battery-soft); color: hsl(36, 92%, 70%); border-color: hsla(34, 82%, 56%, 0.42); }
@@ -448,7 +458,7 @@
     .upg-disc-tag {
       font-family: var(--font-mono); font-size: 10px; font-weight: 600;
       color: var(--sage-bright); background: var(--sage-soft);
-      padding: 1px 4px; border-radius: 3px; margin-left: 4px;
+      padding: 1px 4px; border-radius: 3px; margin-left: 2px; flex-shrink: 0; white-space: nowrap;
     }
 
     .console-tabs {
@@ -458,10 +468,10 @@
     }
     .tab-btn {
       background: transparent; border: 1px solid transparent; border-radius: 4px;
-      color: var(--text-secondary); padding: 7px 3px; min-width: 0; overflow: hidden;
-      font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+      color: var(--text-secondary); padding: 7px 2px; min-width: 0; overflow: hidden;
+      font-family: var(--font-sans); font-size: 10.5px; font-weight: 600;
       cursor: pointer; transition: all 0.14s ease;
-      display: inline-flex; align-items: center; justify-content: center; gap: 3px; white-space: nowrap;
+      display: inline-flex; align-items: center; justify-content: center; gap: 2px; white-space: nowrap;
     }
     .tab-btn:hover { color: var(--text-primary); }
     .tab-btn.active {
@@ -471,7 +481,7 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
     }
     .tab-badge {
-      font-family: var(--font-mono); font-size: 9px; padding: 1px 3px; flex-shrink: 0;
+      font-family: var(--font-mono); font-size: 8.5px; padding: 1px 2.5px; flex-shrink: 0;
       border-radius: 3px; background: var(--amber-soft); color: var(--amber); display: none;
     }
     .tab-badge.show { display: inline-block; }
@@ -484,7 +494,7 @@
     .tab-pane { display: none; flex-direction: column; gap: 15px; }
     .tab-pane.active { display: flex; }
 
-    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; min-height: 17px; }
     .section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-secondary); margin: 0; }
 
     .buy-mode-group {
@@ -541,13 +551,17 @@
 
     .upg-info, .plant-main { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
     .upg-name-row, .plant-title-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    #upgrades-list .upg-name-row { flex-wrap: nowrap; min-width: 0; }
     .upg-name, .plant-name { font-size: 12.5px; font-weight: 700; letter-spacing: 0.01em; color: var(--text-primary); }
+    #upgrades-list .upg-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .upg-tag {
       font-size: 10px; text-transform: uppercase; letter-spacing: 0.04em;
       padding: 1px 5px; border-radius: 3px; background: rgba(255, 245, 220, 0.08); color: var(--text-secondary);
+      flex-shrink: 0; white-space: nowrap;
     }
     .upg-tag.perm { background: var(--sage-soft); color: var(--sage-bright); }
     .upg-desc { font-size: 11.5px; color: var(--text-secondary); }
+    #intertie-list .upg-desc { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 31px; line-height: 1.35; }
     .upg-cost, .plant-cost-line {
       font-family: var(--font-mono); font-variant-numeric: tabular-nums;
       font-size: 12.5px; font-weight: 600; color: var(--amber); white-space: nowrap;
@@ -706,10 +720,11 @@
       box-shadow: inset 0 1px 0 rgba(255, 245, 220, 0.06), 0 2px 5px rgba(0, 0, 0, 0.28);
     }
     .contract-card.active { border-color: hsla(98, 42%, 58%, 0.58); }
-    .contract-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .contract-name { font-size: 12.5px; font-weight: 700; color: var(--text-primary); }
-    .contract-reward { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: var(--sage-bright); white-space: nowrap; }
+    .contract-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-width: 0; }
+    .contract-name { font-size: 12.5px; font-weight: 700; color: var(--text-primary); min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .contract-reward { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 600; color: var(--sage-bright); white-space: nowrap; flex-shrink: 0; }
     .contract-sub { font-size: 11.5px; color: var(--text-secondary); }
+    #contract-card .contract-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .contract-bar-row { display: flex; align-items: center; gap: 8px; }
     .contract-btn {
       background: linear-gradient(180deg, hsl(38, 46%, 26%), hsl(36, 46%, 18%));
@@ -742,12 +757,13 @@
       background: var(--bg-panel); border: 1px solid var(--border-strong);
       border-radius: 6px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px;
     }
-    .gov-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .gov-charter-title { font-size: 13.5px; font-weight: 700; color: var(--amber); margin: 0; }
+    .gov-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; white-space: nowrap; min-width: 0; }
+    .gov-head-row > :first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .gov-charter-title { font-size: 13.5px; font-weight: 700; color: var(--amber); margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .gov-slots-pill {
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       color: var(--sage-bright); background: var(--sage-soft);
-      padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+      padding: 2px 7px; border-radius: 4px; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
     }
     .gov-approval-fx { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-secondary); }
     .regime-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
@@ -803,6 +819,7 @@
       display: none; pointer-events: auto; background: rgba(68, 24, 14, 0.86); border: 1px solid hsla(18, 88%, 60%, 0.65);
       color: #ffd8be; padding: 2px 8px; border-radius: 999px; font-family: var(--font-mono);
       font-size: 11px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
     .hud-crisis-pill.active { display: inline-flex; align-items: center; gap: 5px; }
     .crisis-card {
@@ -816,11 +833,13 @@
     .crisis-choice-btn {
       background: var(--bg-well); border: 1px solid hsla(39, 76%, 60%, 0.45); border-radius: 5px;
       padding: 6px 8px; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
-      color: var(--text-primary); font-family: var(--font-sans);
+      color: var(--text-primary); font-family: var(--font-sans); min-width: 0;
     }
     .crisis-choice-btn:hover:not(:disabled) { border-color: var(--amber); background: hsla(38, 34%, 20%, 0.85); }
     .crisis-choice-btn.safe { border-color: var(--border-strong); }
-    .crisis-choice-title { font-size: 11.5px; font-weight: 700; color: var(--amber); display: flex; justify-content: space-between; gap: 4px; }
+    .crisis-choice-title { font-size: 11.5px; font-weight: 700; color: var(--amber); display: flex; justify-content: space-between; align-items: baseline; gap: 4px; white-space: nowrap; min-width: 0; }
+    .crisis-choice-title > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+    .crisis-choice-title .mono { flex-shrink: 0; font-variant-numeric: tabular-nums; }
     .crisis-choice-btn.safe .crisis-choice-title { color: var(--text-primary); }
     .crisis-choice-sub { font-size: 10.5px; color: var(--text-secondary); line-height: 1.28; }
 
@@ -925,7 +944,7 @@
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 6px;
       justify-self: center; align-self: start; pointer-events: none;
     }
-    @media (min-width: 901px) and (max-width: 1260px) {
+    @container scenepane (max-width: 1120px) {
       body:not(.watch-mode) .hud-top-row {
         grid-template-columns: minmax(0, 1fr) auto;
         grid-template-areas: "meta space" "meta right";
@@ -933,7 +952,39 @@
       }
       body:not(.watch-mode) .hud-left-meta { grid-area: meta; }
       body:not(.watch-mode) .hud-center-bars { grid-area: space; justify-self: end; align-items: flex-end; }
-      body:not(.watch-mode) .hud-right-stats { grid-area: right; justify-self: end; }
+      body:not(.watch-mode) .hud-right-stats { grid-area: right; justify-self: end; width: auto; }
+      #scene-pane.gl-3d-active #scene-hint { bottom: 50px; }
+    }
+    @container scenepane (max-width: 680px) {
+      body:not(.watch-mode) #sky-hud { padding: 8px 10px; gap: 4px; }
+      body:not(.watch-mode) .hud-top-row { gap: 4px 8px; }
+      body:not(.watch-mode) .hud-left-meta { gap: 3px; }
+      body:not(.watch-mode) .hud-brand-line { gap: 3px 4px; }
+      body:not(.watch-mode) .hud-day-clock,
+      body:not(.watch-mode) .hud-city-badge,
+      body:not(.watch-mode) .hud-weather-pill { font-size: 9.5px; line-height: 1.35; padding: 2px 5px; gap: 4px; }
+      body:not(.watch-mode) .hud-weather-fx { font-size: 9px; line-height: 1.2; }
+      body:not(.watch-mode) .hud-city-name,
+      body:not(.watch-mode) .hud-city-pop { font-size: 9.5px; }
+      body:not(.watch-mode) .hud-money { font-size: 20px; line-height: 1.06; }
+      body:not(.watch-mode) .hud-income-row { font-size: 11px; gap: 6px; row-gap: 3px; }
+      body:not(.watch-mode) .hud-space-event-pill,
+      body:not(.watch-mode) .hud-crisis-pill,
+      body:not(.watch-mode) .active-chal-pill,
+      body:not(.watch-mode) .hud-peak-pill { font-size: 10px; padding: 2px 7px; }
+      body:not(.watch-mode) .hud-center-bars { gap: 3px; }
+      body:not(.watch-mode) #hud-render-bar,
+      body:not(.watch-mode) #hud-space-bar { padding: 2px; gap: 2px; }
+      body:not(.watch-mode) .hud-mode-btn,
+      body:not(.watch-mode) .hud-render-btn { padding: 2.5px 6px; font-size: 9.5px; }
+      body:not(.watch-mode) .hud-power-readout,
+      body:not(.watch-mode) .hud-progress-wrap { display: none; }
+      body:not(.watch-mode) .hud-watch-btn { font-size: 10px; padding: 2px 6px; }
+      #gl-cam-hud { right: 8px; bottom: 8px; padding: 3px 7px; font-size: 9.5px; gap: 4px; white-space: nowrap; max-width: calc(100% - 16px); }
+    }
+    @container scenepane (max-width: 520px) {
+      body:not(.watch-mode) .hud-weather-fx { display: none; }
+      body:not(.watch-mode) #hud-weather-name { flex-shrink: 1; }
     }
     #hud-render-bar {
       display: inline-flex; align-items: center; pointer-events: auto;
@@ -975,6 +1026,7 @@
       background: rgba(66, 26, 18, 0.9); border: 1px solid hsla(18, 86%, 62%, 0.68);
       color: #ffdec8; padding: 3px 10px; border-radius: 999px;
       font-family: var(--font-mono); font-size: 11px; font-weight: 600; cursor: pointer;
+      white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
     .hud-space-event-pill.active { display: inline-flex; align-items: center; gap: 5px; }
 
@@ -990,7 +1042,7 @@
     .tab-btn.space-only { display: none; }
     body.space-mode .tab-btn.space-only,
     body.sister-inspect-mode .tab-btn.space-only { display: inline-flex; }
-    .hud-income-row { flex-wrap: wrap; row-gap: 4px; }
+    .hud-income-row { flex-wrap: wrap; row-gap: 4px; min-width: 0; }
 
     .planet-switcher-bar {
       display: flex; flex-wrap: wrap; gap: 4px; align-items: center; min-width: 0;
@@ -1101,7 +1153,7 @@
     .mini-ticker-row {
       background: var(--bg-well); border: 1px solid rgba(255, 245, 220, 0.07);
       border-radius: 4px; padding: 5px 8px;
-      display: grid; grid-template-columns: 52px 1fr 68px; align-items: center; gap: 8px;
+      display: grid; grid-template-columns: 46px minmax(0, 1fr) 88px; align-items: center; gap: 6px;
       cursor: pointer; font-family: var(--font-mono); font-size: 11px;
     }
     .mini-ticker-row:hover { border-color: hsla(39, 76%, 60%, 0.42); }
@@ -1271,6 +1323,7 @@
       background: rgba(242, 138, 48, 0.18); border: 1px solid rgba(242, 138, 48, 0.6);
       color: #ffbe78; border-radius: 999px; padding: 2px 8px;
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis;
     }
     .active-chal-pill.show { display: inline-flex; }
 
@@ -1320,7 +1373,7 @@
       #planet-gauges-wrap { gap: 6px !important; }
       #space-gauges-wrap { gap: 6px; }
       #crank-btn { padding: 7px 10px; min-height: 34px; }
-      .status-pill { padding: 5px 8px; font-size: 11px; }
+      .status-pill { padding: 5px 8px; font-size: 11px; min-width: 102px; }
       .telemetry-cell { padding: 4px 6px; }
       .tariff-step-btn { width: 26px; height: 24px; font-size: 14px; }
       body.mob-gauges-collapsed #battery-meter-group,
@@ -1329,7 +1382,8 @@
       body.mob-gauges-collapsed #space-gauges-wrap .telemetry-strip,
       body.mob-gauges-collapsed #sister-gauges-wrap .colony-tune-panel { display: none !important; }
       .console-tabs { margin: 0 10px; flex-shrink: 0; }
-      .tab-btn { min-height: 33px; padding: 5px 2px; font-size: 10.5px; gap: 2px; }
+      .tab-btn { min-height: 33px; padding: 5px 1px; font-size: 10px; gap: 1.5px; }
+      .tab-badge { font-size: 8.5px; padding: 1px 2px; }
       .console-body {
         flex: 1 1 auto; min-height: 0; overflow-y: auto;
         -webkit-overflow-scrolling: touch;
@@ -1345,6 +1399,10 @@
         transform: translateX(-50%) translateY(-6px);
       }
       body[data-mob-split="console"] #event-toast { top: auto; bottom: 30px; }
+      body[data-mob-split="console"]:not(.watch-mode) #gl-cam-hud,
+      body[data-mob-split="console"]:not(.watch-mode) .hud-watch-btn { display: none !important; }
+      body[data-mob-split="console"]:not(.watch-mode) #sky-hud { max-height: 100%; overflow: hidden; }
+      body[data-mob-split="console"]:not(.watch-mode) .hud-income-row { flex-wrap: nowrap; overflow: hidden; }
       #event-toast.visible { transform: translateX(-50%) translateY(0); }
       .medals-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       body:not(.watch-mode) #sky-hud {
@@ -1359,10 +1417,11 @@
         align-items: start;
       }
       body:not(.watch-mode) .hud-left-meta { grid-area: meta; min-width: 0; gap: 3px; }
-      body:not(.watch-mode) .hud-brand-line { gap: 4px; min-width: 0; }
+      body:not(.watch-mode) .hud-brand-line { gap: 3px 4px; min-width: 0; }
       body:not(.watch-mode) .hud-day-clock,
       body:not(.watch-mode) .hud-city-badge,
-      body:not(.watch-mode) .hud-weather-pill { font-size: 9.5px; padding: 2px 5px; gap: 4px; }
+      body:not(.watch-mode) .hud-weather-pill { font-size: 9.5px; line-height: 1.35; padding: 2px 5px; gap: 4px; }
+      body:not(.watch-mode) .hud-weather-fx { font-size: 9px; line-height: 1.2; }
       body:not(.watch-mode) .hud-city-badge { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
       body:not(.watch-mode) .hud-city-name,
       body:not(.watch-mode) .hud-city-pop { font-size: 9.5px; }
@@ -1756,9 +1815,9 @@
               </div>
             </div>
           </div>
-          <div class="btn-row">
-            <button id="btn-sister-phase-tune" type="button" class="action-btn primary" style="flex: 1; padding: 6px 10px; font-size: 11.5px;">⚡ Phase-Tune (+15% TW · 30s)</button>
-            <button id="btn-sister-return-frontier" type="button" class="action-btn" style="padding: 6px 10px; font-size: 11.5px;">← Active World</button>
+          <div class="btn-row" style="flex-wrap: nowrap;">
+            <button id="btn-sister-phase-tune" type="button" class="action-btn primary" style="flex: 1; min-width: 0; padding: 6px 8px; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">⚡ Phase-Tune (+15% · 30s)</button>
+            <button id="btn-sister-return-frontier" type="button" class="action-btn" style="flex-shrink: 0; padding: 6px 8px; font-size: 11px; white-space: nowrap;">← Active</button>
           </div>
         </div>
       </section>
@@ -3050,7 +3109,7 @@
       return sign + '$' + str + MONEY_SUFFIXES[tier];
     }
 
-    function fmtPower(kw) {
+    function fmtPower(kw, cleanWhole = false) {
       if (!Number.isFinite(kw) || Math.abs(kw) < 1e-7) return '0 W';
       const sign = kw < 0 ? '-' : '';
       const watts = Math.abs(kw) * 1000;
@@ -3061,7 +3120,7 @@
       if (scaled >= 100) str = scaled.toFixed(0);
       else if (scaled >= 10) str = scaled.toFixed(1);
       else str = scaled.toFixed(2);
-      str = str.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+      if (cleanWhole) str = str.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace(/\.0$/, '');
       return sign + str + ' ' + POWER_UNITS[tier];
     }
 
@@ -3076,18 +3135,19 @@
       if (scaled >= 100) str = scaled.toFixed(0);
       else if (scaled >= 10) str = scaled.toFixed(1);
       else str = scaled.toFixed(2);
-      str = str.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1');
+      if (minKWhUnit) str = str.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1');
       return sign + str + ' ' + ENERGY_UNITS[tier];
     }
 
-    function fmtPop(pop) {
+    function fmtPop(pop, cleanWhole = false) {
       const n = Math.floor(Math.max(0, pop));
       if (n < 1e6) return n.toLocaleString('en-US');
       const suffixes = ['', 'K', 'M', 'B', 'T', 'Qa'];
       const tier = Math.min(suffixes.length - 1, Math.floor(Math.log10(n) / 3));
       const scaled = n / Math.pow(1000, tier);
       const dec = scaled >= 100 ? 0 : scaled >= 10 ? 1 : 2;
-      return scaled.toFixed(dec).replace(/\.0+$/, '') + suffixes[tier];
+      const str = cleanWhole ? scaled.toFixed(dec).replace(/\.0+$/, '') : scaled.toFixed(dec);
+      return str + suffixes[tier];
     }
 
     function fmtDuration(sec) {
@@ -12390,6 +12450,7 @@ void main() {
             try {
               const mod = await import(urls[i]);
               if (mod && mod.WebGLRenderer && mod.Scene) {
+                const wasActive = Boolean(renderer);
                 if (renderer) { try { renderer.dispose(); } catch (_) {} renderer = null; }
                 spaceWorld = null;
                 valleyWorld = null;
@@ -12403,12 +12464,14 @@ void main() {
                 tmpMat = new T.Matrix4();
                 backendName = 'Three.js r170';
                 supported = true;
+                if (wasActive) ensureRenderer();
                 break;
               }
             } catch (_) {}
           }
         })();
       }
+      setTimeout(tryUpgradeToOfficialThree, 40);
 
       function resetCamera() {
         const st = GL.getState();
@@ -14511,7 +14574,7 @@ void main() {
     const ladderRefs = GL.CITY_SIZES.map((sz) => {
       const row = document.createElement('div');
       row.className = 'ladder-row';
-      const reqStr = sz.pop === 0 ? 'Start (8 people)' : `${GL.fmtPop(sz.pop)} people`;
+      const reqStr = sz.pop === 0 ? 'Start (8 people)' : `${GL.fmtPop(sz.pop, true)} people`;
       row.innerHTML = `
         <div class="ladder-left">
           <span class="ladder-name">${sz.name}</span>
@@ -14916,9 +14979,9 @@ void main() {
       row.id = `mini-ticker-${s.id}`;
       row.title = `Open ${s.id} (${s.name}) on the Valley Energy Exchange`;
       row.innerHTML = `
-        <span style="font-weight:700; color:var(--amber);">${s.id}</span>
+        <span style="font-weight:700; color:var(--amber); white-space:nowrap;">${s.id}</span>
         <span style="color:var(--text-secondary); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;" data-role="drv">${s.sector}</span>
-        <span style="text-align:right; font-weight:600;" data-role="quote">$100.0</span>
+        <span style="text-align:right; font-weight:600; white-space:nowrap; font-variant-numeric:tabular-nums;" data-role="quote">$100.0</span>
       `;
       row.addEventListener('click', () => {
         switchConsoleTab('market');
@@ -15245,9 +15308,9 @@ void main() {
         if (isSpace && sp && typeof sp.selectedNode === 'string' && sp.selectedNode.startsWith('col_')) {
           const selIdx = Number(sp.selectedNode.slice(4));
           const selCol = sp.colonies && sp.colonies[selIdx];
-          els.btnViewPlanet.textContent = selCol ? `Zoom to World #${selCol.worldNum}` : 'Zoom to Planet';
+          els.btnViewPlanet.textContent = selCol ? `Zoom W#${selCol.worldNum}` : 'Zoom to Planet';
         } else if (isSisterInspect && inspCol) {
-          els.btnViewPlanet.textContent = `World #${inspCol.worldNum} Valley`;
+          els.btnViewPlanet.textContent = `W#${inspCol.worldNum} Valley`;
         } else {
           els.btnViewPlanet.textContent = 'Zoom to Planet';
         }
@@ -15255,7 +15318,7 @@ void main() {
       if (els.btnViewFrontier) {
         if (isSisterInspect) {
           els.btnViewFrontier.style.display = '';
-          els.btnViewFrontier.textContent = `★ World #${st.worldsSeeded + 1}`;
+          els.btnViewFrontier.textContent = `★ W#${st.worldsSeeded + 1}`;
         } else {
           els.btnViewFrontier.style.display = 'none';
         }
@@ -15900,7 +15963,7 @@ void main() {
           const nextSz = GL.CITY_SIZES[curSizeIdx + 1];
           const prevPop = curSizeIdx === 0 ? 8 : curSize.pop;
           const pct = Math.max(0, Math.min(100, ((st.population - prevPop) / (nextSz.pop - prevPop)) * 100));
-          els.hudNextLabel.textContent = `Next: ${nextSz.name} (${GL.fmtPop(nextSz.pop)})`;
+          els.hudNextLabel.textContent = `Next: ${nextSz.name} (${GL.fmtPop(nextSz.pop, true)})`;
           els.hudNextPct.textContent = `${Math.floor(pct)}%`;
           els.hudNextFill.style.width = `${pct.toFixed(1)}%`;
         } else {
@@ -16177,10 +16240,10 @@ void main() {
       const availSeeds = GL.getAvailableSeeds();
       const canBuyAnyPerk = GL.COLONY_PERKS.some((p) => !GL.hasPerk(p.id) && availSeeds >= p.costSeeds);
       if (st.highestSize >= 10) {
-        els.prestigeReadyBadge.textContent = 'Ready';
+        els.prestigeReadyBadge.textContent = 'Ark';
         els.prestigeReadyBadge.classList.add('show');
       } else if (canBuyAnyPerk) {
-        els.prestigeReadyBadge.textContent = `${availSeeds} ${availSeeds === 1 ? 'Seed' : 'Seeds'}`;
+        els.prestigeReadyBadge.textContent = `+${availSeeds}`;
         els.prestigeReadyBadge.classList.add('show');
       } else {
         els.prestigeReadyBadge.classList.remove('show');
@@ -16203,10 +16266,10 @@ void main() {
             els.crisisChoices.style.display = 'grid';
             els.crisisBarRow.style.display = 'none';
             els.crisisATitle.textContent = cr.aTitle;
-            els.crisisAReward.textContent = `+${GL.fmtMoney(cOffer.aCash, true)}${cOffer.aLab >= 1 ? ` · +Lab` : ''}`;
+            els.crisisAReward.textContent = `+${GL.fmtMoney(cOffer.aCash)}${cOffer.aLab >= 1 ? ` · +Lab` : ''}`;
             els.crisisASub.textContent = cr.aSub;
             els.crisisBTitle.textContent = cr.bTitle;
-            els.crisisBReward.textContent = cOffer.bCash >= 1 ? `+${GL.fmtMoney(cOffer.bCash, true)}` : 'Fallback';
+            els.crisisBReward.textContent = cOffer.bCash >= 1 ? `+${GL.fmtMoney(cOffer.bCash)}` : 'Fallback';
             els.crisisBSub.textContent = cr.bSub;
           } else {
             const secLeft = Math.max(0, Math.ceil(crState.secLeft || 0));
@@ -16218,7 +16281,7 @@ void main() {
               : '';
             els.crisisStatusTag.textContent = `Active · ${secLeft}s left`;
             els.crisisRewardTag.textContent = cOffer.activeCash >= 1
-              ? `+${GL.fmtMoney(cOffer.activeCash, true)}${cOffer.activeLab >= 1 ? ` · +${GL.fmtMoney(cOffer.activeLab, true)} Lab` : ''}`
+              ? `+${GL.fmtMoney(cOffer.activeCash)}${cOffer.activeLab >= 1 ? ` · +${GL.fmtMoney(cOffer.activeLab)} Lab` : ''}`
               : 'Weathering event';
             els.crisisDesc.textContent = `${pickedTitle}: ${pickedSub}${warn}`;
             els.crisisChoices.style.display = 'none';
@@ -16354,7 +16417,7 @@ void main() {
           const offer = GL.getContractOffer();
           const surgePct = Math.round(offer.tier.surge * 100);
           els.contractName.textContent = offer.tier.name;
-          els.contractReward.textContent = `+${GL.fmtMoney(offer.cash, true)} · +${GL.fmtMoney(offer.lab, true)} Lab`;
+          els.contractReward.textContent = `+${GL.fmtMoney(offer.cash)} · +${GL.fmtMoney(offer.lab)} Lab`;
           els.contractCard.classList.toggle('active', !!cObj.active);
 
           if (cObj.active) {
@@ -16437,7 +16500,7 @@ void main() {
               const reqSz = GL.CITY_SIZES[t.unlockSize];
               tr.tagEl.textContent = reqSz.name;
               tr.tagEl.className = 'upg-tag';
-              tr.descEl.textContent = `Unlocks at ${reqSz.name} (${GL.fmtPop(reqSz.pop)}) · ${t.desc}`;
+              tr.descEl.textContent = `Unlocks at ${reqSz.name} (${GL.fmtPop(reqSz.pop, true)}) · ${t.desc}`;
               tr.btn.disabled = true;
               tr.btn.className = 'mega-btn';
               tr.btn.textContent = GL.fmtMoney(t.cost, true);
@@ -16445,11 +16508,11 @@ void main() {
               const minReqKW = GL.getIntertieMinSupplyKW(t);
               const inBrownout = st.worldElapsedSec > 0.2 && live.statusMode === 'brownout';
               const canEn = GL.canEnergizeIntertie(t);
-              tr.tagEl.textContent = `${GL.fmtPower(t.drawKW)} draw`;
+              tr.tagEl.textContent = `${GL.fmtPower(t.drawKW, true)} draw`;
               tr.tagEl.className = 'upg-tag';
               tr.descEl.textContent = inBrownout
                 ? `Clear valley brownout first · ${t.desc}`
-                : canEn ? t.desc : `Needs ${GL.fmtPower(minReqKW)} reliable supply · ${t.desc}`;
+                : canEn ? t.desc : `Needs ${GL.fmtPower(minReqKW, true)} reliable supply · ${t.desc}`;
               tr.btn.disabled = st.money + 1e-7 < t.cost || !canEn;
               tr.btn.className = 'mega-btn';
               tr.btn.textContent = GL.fmtMoney(t.cost, true);
@@ -16462,7 +16525,7 @@ void main() {
         els.megaSection.style.display = showMega ? 'block' : 'none';
         if (showMega) {
           els.megaLoadTag.textContent = derived.megaLoadKW > 0
-            ? `Draw: ${GL.fmtPower(derived.megaLoadKW)}`
+            ? `Draw: ${GL.fmtPower(derived.megaLoadKW, true)}`
             : '0 W draw';
           for (let i = 0; i < megaRefs.length; i++) {
             const mr = megaRefs[i];
@@ -16482,7 +16545,7 @@ void main() {
             if (built) {
               const mCd = Math.ceil((st.megaCd && st.megaCd[m.id]) || 0);
               const lockByContract = active && !!((st.contract && st.contract.active) || (st.crisis && st.crisis.active));
-              mr.tagEl.textContent = active ? `${GL.fmtPower(m.drawKW)}` : 'Paused';
+              mr.tagEl.textContent = active ? `${GL.fmtPower(m.drawKW, true)}` : 'Paused';
               mr.tagEl.className = 'upg-tag' + (active ? ' perm' : '');
               mr.descEl.textContent = m.desc;
               mr.btn.disabled = mCd > 0 || lockByContract;
@@ -16493,7 +16556,7 @@ void main() {
               const effMegaCost = GL.getMegaCost(m);
               mr.tagEl.textContent = reqSz.name;
               mr.tagEl.className = 'upg-tag';
-              mr.descEl.textContent = `Unlocks at ${reqSz.name} (${GL.fmtPop(reqSz.pop)}) · ${m.desc}`;
+              mr.descEl.textContent = `Unlocks at ${reqSz.name} (${GL.fmtPop(reqSz.pop, true)}) · ${m.desc}`;
               mr.btn.disabled = true;
               mr.btn.className = 'mega-btn';
               mr.btn.textContent = GL.fmtMoney(effMegaCost, true);
@@ -16625,7 +16688,7 @@ void main() {
             ref.btn.classList.remove('unaffordable');
             ref.maintRow.classList.remove('show');
             ref.nameEl.textContent = p.name;
-            ref.subEl.textContent = `Needs a ${reqSz.name} · ${GL.fmtPop(reqSz.pop)} people`;
+            ref.subEl.textContent = `Needs a ${reqSz.name} · ${GL.fmtPop(reqSz.pop, true)} people`;
             ref.costEl.textContent = GL.fmtMoney(p.baseCost, true);
             ref.ownedEl.textContent = 'Locked';
             continue;
@@ -17100,21 +17163,21 @@ void main() {
               unlocked: hasRods,
               title: 'Lightning Rods',
               sub: 'Auto-captures valley & space Ball Lightning orbs for Peak Pricing & cash',
-              reqLabel: `${GL.CITY_SIZES[4].name} (${GL.fmtPop(GL.CITY_SIZES[4].pop)})`,
+              reqLabel: `${GL.CITY_SIZES[4].name} (${GL.fmtPop(GL.CITY_SIZES[4].pop, true)})`,
               prop: 'autoRodsEnabled'
             },
             {
               unlocked: hasGridOp,
               title: 'Grid Operator',
               sub: 'Auto-builds generators using your Dispatch Auto-Builder policy',
-              reqLabel: `${GL.CITY_SIZES[5].name} (${GL.fmtPop(GL.CITY_SIZES[5].pop)})`,
+              reqLabel: `${GL.CITY_SIZES[5].name} (${GL.fmtPop(GL.CITY_SIZES[5].pop, true)})`,
               prop: 'autoPlantEnabled'
             },
             {
               unlocked: hasPlanOff,
               title: 'Planning Office',
               sub: 'Auto-purchases affordable Dispatch upgrades in background',
-              reqLabel: `${GL.CITY_SIZES[6].name} (${GL.fmtPop(GL.CITY_SIZES[6].pop)})`,
+              reqLabel: `${GL.CITY_SIZES[6].name} (${GL.fmtPop(GL.CITY_SIZES[6].pop, true)})`,
               prop: 'autoUpgradeEnabled'
             }
           ];
@@ -17340,10 +17403,10 @@ void main() {
           if (els.btnSisterPhaseTune) {
             els.btnSisterPhaseTune.disabled = tCd > 0;
             els.btnSisterPhaseTune.textContent = tSec > 0
-              ? `⚡ Phase-Tuned +15% (${tSec}s)`
+              ? `⚡ Tuned +15% (${tSec}s)`
               : tCd > 0
-                ? `⚡ Rectennas Cooling (${tCd}s)`
-                : '⚡ Phase-Tune (+15% TW · 30s)';
+                ? `⚡ Cooling (${tCd}s)`
+                : '⚡ Phase-Tune (+15% · 30s)';
           }
         }
 
@@ -17491,7 +17554,7 @@ void main() {
               const pct = Math.max(0, Math.min(100, (((evDef.dur - (evSt.secLeft || 0)) / evDef.dur) * 100)));
               els.spaceEvStatus.textContent = `Active · ${secL}s left`;
               const accC = Number(evSt.accruedCash) || 0;
-              els.spaceEvTag.textContent = accC >= 1 ? `+${GL.fmtMoney(accC, true)}` : `${secL}s`;
+              els.spaceEvTag.textContent = accC >= 1 ? `+${GL.fmtMoney(accC)}` : `${secL}s`;
               els.spaceEvDesc.textContent = `${evSt.choice === 'a' ? evDef.aTitle : evDef.bTitle}: ${evSt.choice === 'a' ? evDef.aSub : evDef.bSub}`;
               els.spaceEvChoices.style.display = 'none';
               els.spaceEvBarRow.style.display = 'flex';
@@ -17570,7 +17633,7 @@ void main() {
               wr.btn.textContent = 'Locked';
             } else {
               wr.tagEl.textContent = `${hasLab ? '✓' : 'Need'} ${GL.fmtMoney(w.labCost, true)} Lab`;
-              wr.descEl.textContent = `${w.desc} · Banked Lab: ${GL.fmtMoney(st.labValue || 0, true)}`;
+              wr.descEl.textContent = `${w.desc} · Banked Lab: ${GL.fmtMoney(st.labValue || 0)}`;
               wr.btn.disabled = !canAfford;
               wr.btn.textContent = GL.fmtMoney(w.cashCost, true);
             }
@@ -17599,7 +17662,7 @@ void main() {
           els.swarmSectorTag.textContent = `Sector ${tel.sector.tier} · Won: ${sp.sectorsWon}`;
           els.swarmEnemyName.textContent = tel.sector.name;
           const estCash = Math.max(2500, (GL.live.avgIncomePerSec || 1.5) * 165 * (1 + (sp.sectorsWon + 1) * 0.20));
-          els.swarmRewardTag.textContent = `+15% Output & +${GL.fmtMoney(estCash, true)}`;
+          els.swarmRewardTag.textContent = `+15% Output & +${GL.fmtMoney(estCash)}`;
           els.swarmPlayerTw.textContent = `${tel.playerCombatTW.toFixed(1)} TW`;
           els.swarmRivalTw.textContent = `${tel.sector.rivalTW.toFixed(1)} TW`;
           const prog = sp.battle.active ? sp.battle.progress : 50;
