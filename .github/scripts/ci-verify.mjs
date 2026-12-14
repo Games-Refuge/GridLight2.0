@@ -318,8 +318,22 @@ async function runPlaywrightSuite() {
       if (!isAct) fail(`Planetary tab switch failed for ${tab}`);
     }
 
-    await page.click('#btn-cheat-toggle');
+    const cheatHiddenByDefault = await page.evaluate(() => {
+      const btn = document.getElementById('btn-cheat-toggle');
+      return btn ? getComputedStyle(btn).display === 'none' : false;
+    });
+    if (!cheatHiddenByDefault) {
+      fail('#btn-cheat-toggle should be hidden in primary header chrome until Shift+D / #playtest / #btn-system-cheat unlocks it');
+    }
+    await page.keyboard.press('Shift+D');
     await page.waitForSelector('#cheat-panel.open', { state: 'visible' });
+    const cheatVisibleAfterUnlock = await page.evaluate(() => {
+      const btn = document.getElementById('btn-cheat-toggle');
+      return btn ? getComputedStyle(btn).display !== 'none' : false;
+    });
+    if (!cheatVisibleAfterUnlock) {
+      fail('#btn-cheat-toggle did not appear after unlocking #cheat-panel via Shift+D');
+    }
 
     await page.click('[data-cheat="sim_offline_1h"]');
     await page.waitForSelector('#offline-modal.open', { state: 'visible' });
@@ -382,27 +396,88 @@ async function runPlaywrightSuite() {
       fail('Single-Win invariant violated: purchasing kw_matrioshka opened #victory-modal prematurely');
     }
 
-    for (const mode of ['2d', 'optA', 'optB']) {
-      await page.click(`#hud-render-bar [data-render-mode="${mode}"]`);
-      await page.waitForTimeout(180);
-      if (mode !== '2d') {
-        const glStatus = await page.evaluate(() => {
-          const c = document.querySelector('#gl-host canvas');
-          if (!c) return { ok: false, reason: 'missing #gl-host canvas' };
-          if (c.width <= 0 || c.height <= 0) return { ok: false, reason: `zero size ${c.width}x${c.height}` };
-          const gl = c.getContext('webgl2') || c.getContext('webgl');
-          if (!gl) return { ok: false, reason: 'no WebGL context' };
-          const err = gl.getError();
-          return { ok: err === 0, err, w: c.width, h: c.height };
-        });
-        if (!glStatus.ok) {
-          fail(`Render mode ${mode} WebGL check failed: ${JSON.stringify(glStatus)}`);
-        }
-      }
+    const hudBarDefault = await page.evaluate(() => {
+      const optABtn = document.querySelector('#hud-render-bar [data-render-mode="optA"]');
+      const b2d = document.querySelector('#hud-render-bar [data-render-mode="2d"]');
+      const b3d = document.querySelector('#hud-render-bar [data-render-mode="optB"]');
+      return {
+        optADisplay: optABtn ? getComputedStyle(optABtn).display : '',
+        b2dTxt: b2d?.textContent?.trim() || '',
+        b3dTxt: b3d?.textContent?.trim() || ''
+      };
+    });
+    if (hudBarDefault.optADisplay !== 'none' || hudBarDefault.b2dTxt !== '2D' || hudBarDefault.b3dTxt !== '3D') {
+      fail(`#hud-render-bar expected clean '2D | 3D' primary toggle by default, got ${JSON.stringify(hudBarDefault)}`);
+    }
+
+    await page.keyboard.press('v');
+    await page.waitForTimeout(180);
+    const optACheck = await page.evaluate(() => {
+      const optABtn = document.querySelector('#hud-render-bar [data-render-mode="optA"]');
+      const camHudTxt = document.getElementById('gl-cam-hud')?.textContent || '';
+      const c = document.querySelector('#gl-host canvas');
+      const gl = c ? (c.getContext('webgl2') || c.getContext('webgl')) : null;
+      return {
+        bodyMode: document.body.dataset.renderMode,
+        optAVis: optABtn ? getComputedStyle(optABtn).display !== 'none' : false,
+        camHudTxt,
+        glOk: Boolean(c && c.width > 0 && c.height > 0 && gl && gl.getError() === 0)
+      };
+    });
+    if (optACheck.bodyMode !== 'optA' || !optACheck.optAVis || !optACheck.glOk) {
+      fail(`V-key cycle to optA (Hybrid) failed: ${JSON.stringify(optACheck)}`);
+    }
+    if (/OPT\s*[AB]|\bms\b/i.test(optACheck.camHudTxt)) {
+      fail(`Raw debug text leaked into #gl-cam-hud in optA: ${optACheck.camHudTxt}`);
+    }
+
+    for (const spPreset of ['hub', 'frontline', 'overview']) {
+      await page.click(`#gl-cam-hud .cam-space-only[data-cam-preset="${spPreset}"]`);
+      await page.waitForTimeout(80);
+      const isPresetAct = await page.$eval(
+        `#gl-cam-hud .cam-space-only[data-cam-preset="${spPreset}"]`,
+        (el) => el.classList.contains('active')
+      );
+      if (!isPresetAct) fail(`Space 3D camera preset '${spPreset}' did not activate`);
+    }
+
+    await page.click('#hud-render-bar [data-render-mode="optB"]');
+    await page.waitForTimeout(420);
+    const optBSpaceCheck = await page.evaluate(() => {
+      const optABtn = document.querySelector('#hud-render-bar [data-render-mode="optA"]');
+      const camHudTxt = document.getElementById('gl-cam-hud')?.textContent || '';
+      const sysDiag = document.getElementById('sys-renderer-diag')?.textContent || '';
+      const c = document.querySelector('#gl-host canvas');
+      const gl = c ? (c.getContext('webgl2') || c.getContext('webgl')) : null;
+      return {
+        bodyMode: document.body.dataset.renderMode,
+        optAHidden: optABtn ? getComputedStyle(optABtn).display === 'none' : false,
+        camHudTxt,
+        sysDiag,
+        glOk: Boolean(c && c.width > 0 && c.height > 0 && gl && gl.getError() === 0)
+      };
+    });
+    if (optBSpaceCheck.bodyMode !== 'optB' || !optBSpaceCheck.optAHidden || !optBSpaceCheck.glOk) {
+      fail(`HUD '3D' toggle (optB) check failed: ${JSON.stringify(optBSpaceCheck)}`);
+    }
+    if (/OPT\s*[AB]|\bms\b/i.test(optBSpaceCheck.camHudTxt)) {
+      fail(`Raw debug text leaked into #gl-cam-hud in optB: ${optBSpaceCheck.camHudTxt}`);
+    }
+    if (!optBSpaceCheck.sysDiag.includes('Engine:') || !optBSpaceCheck.sysDiag.includes('ms')) {
+      fail(`#sys-renderer-diag missing live 3D engine frame-time readout: '${optBSpaceCheck.sysDiag}'`);
     }
 
     await page.click('#btn-view-planet');
     await page.waitForTimeout(180);
+    for (const valPreset of ['city', 'grid', 'overview']) {
+      await page.click(`#gl-cam-hud .cam-valley-only[data-cam-preset="${valPreset}"]`);
+      await page.waitForTimeout(80);
+      const isPresetAct = await page.$eval(
+        `#gl-cam-hud .cam-valley-only[data-cam-preset="${valPreset}"]`,
+        (el) => el.classList.contains('active')
+      );
+      if (!isPresetAct) fail(`Valley 3D camera preset '${valPreset}' did not activate`);
+    }
     const optBValleyGl = await page.evaluate(() => {
       const c = document.querySelector('#gl-host canvas');
       if (!c || c.width <= 0 || c.height <= 0) return { ok: false };
@@ -413,6 +488,13 @@ async function runPlaywrightSuite() {
 
     await page.click('#hud-render-bar [data-render-mode="2d"]');
     await page.click('.tab-btn[data-tab="system"]');
+    await page.click('#display-settings-section [data-render-mode="optA"]');
+    const sysOptACheck = await page.evaluate(() => document.body.dataset.renderMode);
+    if (sysOptACheck !== 'optA') fail(`#tab-system Hybrid (optA) button failed, got '${sysOptACheck}'`);
+    await page.click('#btn-view-planet');
+    await page.click('#hud-render-bar [data-render-mode="2d"]');
+    await page.click('.tab-btn[data-tab="system"]');
+
     const moneyBeforeExport = await page.textContent('#hud-money');
     await page.click('#btn-export-save');
     const exportedCode = await page.$eval('#save-code-box', (el) => el.value.trim());
@@ -472,7 +554,104 @@ async function runPlaywrightSuite() {
       fail(`Big Bang rebirth did not apply ×2 Photonic Constant: ${postBigBangStats}`);
     }
 
+    for (let eraExpected = 1; eraExpected <= 5; eraExpected++) {
+      await page.click('[data-cheat="cycle_era_theme"]');
+      const themeState = await page.evaluate(() => ({
+        theme: document.body.dataset.theme,
+        era: document.body.dataset.era
+      }));
+      if (themeState.theme !== 'dynamic' || themeState.era !== `era${eraExpected}`) {
+        fail(`Dynamic Era preview step ${eraExpected} mismatch: ${JSON.stringify(themeState)}`);
+      }
+    }
+    await page.click('[data-cheat="cycle_era_theme"]');
+
+    for (const manualTheme of ['classic', 'obsidian', 'cobalt', 'dynamic']) {
+      await page.click(`#display-settings-section [data-ui-theme="${manualTheme}"]`);
+      const appliedTheme = await page.evaluate(() => document.body.dataset.theme);
+      if (appliedTheme !== manualTheme) {
+        fail(`Manual theme button '${manualTheme}' did not apply, got '${appliedTheme}'`);
+      }
+      await measureViewportAndShake(page, `Theme ${manualTheme} 1440x900`);
+    }
+
+    const expectedWidths = [
+      { id: 'compact', px: 388 },
+      { id: 'wide', px: 516 },
+      { id: 'std', px: 448 }
+    ];
+    for (const wPreset of expectedWidths) {
+      await page.click(`#display-settings-section [data-console-size="${wPreset.id}"]`);
+      const actualW = await page.$eval('#console', (el) => Math.round(el.getBoundingClientRect().width));
+      if (Math.abs(actualW - wPreset.px) > 1) {
+        fail(`Console width preset '${wPreset.id}' expected ${wPreset.px}px, got ${actualW}px`);
+      }
+      await measureViewportAndShake(page, `Console Width ${wPreset.id} 1440x900`);
+    }
+    await page.click('#btn-console-width');
+    const afterQuickWidth = await page.$eval('#console', (el) => Math.round(el.getBoundingClientRect().width));
+    if (Math.abs(afterQuickWidth - 516) > 1) {
+      fail(`#btn-console-width quick cycle expected 516px, got ${afterQuickWidth}px`);
+    }
+    await page.click('#display-settings-section [data-console-size="std"]');
+
+    await page.click('#btn-desk-gauges');
+    const gaugesCollapsedState = await page.evaluate(() => ({
+      cls: document.body.classList.contains('desk-gauges-collapsed'),
+      batHidden: getComputedStyle(document.getElementById('battery-meter-group')).display === 'none',
+      mainHidden: getComputedStyle(document.getElementById('main-telemetry-strip')).display === 'none',
+      elecHidden: getComputedStyle(document.getElementById('elec-telemetry-strip')).display === 'none',
+      crankVis: getComputedStyle(document.getElementById('crank-btn')).display !== 'none'
+    }));
+    if (!gaugesCollapsedState.cls || !gaugesCollapsedState.batHidden || !gaugesCollapsedState.mainHidden || !gaugesCollapsedState.elecHidden || !gaugesCollapsedState.crankVis) {
+      fail(`Desktop #btn-desk-gauges collapse failed: ${JSON.stringify(gaugesCollapsedState)}`);
+    }
+    await page.click('#btn-desk-gauges');
+
+    await page.click('#btn-desk-log');
+    const logCollapsedState = await page.evaluate(() => {
+      const lines = Array.from(document.querySelectorAll('#dispatch-log .dispatch-line'));
+      const visLines = lines.filter((l) => getComputedStyle(l).display !== 'none').length;
+      return { cls: document.body.classList.contains('desk-log-collapsed'), visLines };
+    });
+    if (!logCollapsedState.cls || logCollapsedState.visLines !== 1) {
+      fail(`Desktop #btn-desk-log collapse expected 1 visible line, got ${JSON.stringify(logCollapsedState)}`);
+    }
+    await page.click('#btn-desk-log');
+
     await page.click('#cheat-close-btn');
+    await page.click('#btn-cheat-toggle');
+    await page.click('[data-cheat="preset_megacity"]');
+    await page.click('[data-cheat="spawn_crisis"]');
+    await page.click('#cheat-close-btn');
+    await page.click('.tab-btn[data-tab="grid"]');
+    await page.waitForTimeout(120);
+
+    const filterChecks = [
+      { id: 'plants', vis: ['crisis-section', 'plants-section'], hid: ['grid-tuning-section', 'intertie-section', 'megaprojects-section'] },
+      { id: 'tech', vis: ['crisis-section', 'upgrades-section', 'rd-tree-section'], hid: ['plants-section', 'grid-tuning-section', 'intertie-section'] },
+      { id: 'ops', vis: ['crisis-section', 'grid-tuning-section', 'grid-analytics-section'], hid: ['plants-section', 'intertie-section', 'megaprojects-section'] },
+      { id: 'projects', vis: ['crisis-section', 'intertie-section', 'megaprojects-section'], hid: ['plants-section', 'grid-tuning-section'] },
+      { id: 'all', vis: ['crisis-section', 'plants-section', 'grid-tuning-section', 'intertie-section', 'megaprojects-section', 'grid-analytics-section'], hid: [] }
+    ];
+    for (const fc of filterChecks) {
+      await page.click(`#dispatch-subnav [data-dispatch-filter="${fc.id}"]`);
+      const secState = await page.evaluate((check) => {
+        const isVis = (id) => {
+          const el = document.getElementById(id);
+          return Boolean(el && getComputedStyle(el).display !== 'none');
+        };
+        const missingVis = check.vis.filter((id) => !isVis(id));
+        const unexpectedVis = check.hid.filter((id) => isVis(id));
+        return { missingVis, unexpectedVis };
+      }, fc);
+      if (secState.missingVis.length > 0 || secState.unexpectedVis.length > 0) {
+        fail(`Dispatch sub-filter '${fc.id}' section visibility mismatch: ${JSON.stringify(secState)}`);
+      }
+      await measureViewportAndShake(page, `Dispatch Filter ${fc.id} 1440x900`);
+    }
+    await page.click('#crisis-btn-b');
+
     await page.click('#btn-cheat-toggle');
     await page.click('[data-cheat="preset_village"]');
     await page.click('[data-cheat="time_1m"]');
@@ -503,6 +682,15 @@ async function runPlaywrightSuite() {
       await measureViewportAndShake(page, `Mobile 390x844 (${splitMode})`);
     }
     await page.click('[data-mob-split="split"]');
+    await page.click('#btn-mob-gauges');
+    const mobGaugesToggled = await page.evaluate(() => ({
+      collapsed: document.body.classList.contains('mob-gauges-collapsed'),
+      batDisplay: getComputedStyle(document.getElementById('battery-meter-group')).display
+    }));
+    if (mobGaugesToggled.collapsed !== (mobGaugesToggled.batDisplay === 'none')) {
+      fail(`Mobile #btn-mob-gauges toggle mismatch: ${JSON.stringify(mobGaugesToggled)}`);
+    }
+    if (mobGaugesToggled.collapsed) await page.click('#btn-mob-gauges');
 
     await page.setViewportSize({ width: 360, height: 800 });
     await measureViewportAndShake(page, 'Small Mobile 360x800');
@@ -522,7 +710,7 @@ async function runPlaywrightSuite() {
       fail(`Console error(s):\n${consoleErrors.join('\n')}`);
     }
 
-    pass('Check C — Headless Playwright Offline Suite (0 errors, sealed IIFE, crank safety, ARIA keyboard tabs, 60s sparklines, Offline Shift Modal, Single-Win & Big Bang ×2 Photonic, WebGL2 2d/optA/optB, GLS2 round-trip + tamper rejection, 7-viewport zero-overflow/zero-overlap/0.00px zero-shake)');
+    pass('Check C — Headless Playwright Offline Suite (0 errors, sealed IIFE, crank safety, ARIA keyboard tabs, Dispatch 5-pill sub-views + pinned Crisis, Desktop Gauges/Log/Width controls, clean 2D|3D HUD + Hybrid optA + 3D Camera Presets, Dynamic 5-Era Theme, 60s sparklines, Offline Shift Modal, Single-Win & Big Bang ×2 Photonic, GLS2 round-trip + tamper rejection, 7-viewport zero-overflow/zero-overlap/0.00px zero-shake)');
     await context.close();
   } finally {
     await browser.close();
