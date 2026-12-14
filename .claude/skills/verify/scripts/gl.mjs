@@ -67,14 +67,8 @@ async function withPage(fn) {
   const logFile = join(out, 'log.txt');
   const log = (...m) => { const line = m.map((x) => (typeof x === 'string' ? x : JSON.stringify(x))).join(' '); console.log(line); appendFileSync(logFile, line + '\n'); };
   const browser = await chromium.launch({ headless: !flag('--headed') });
-  const context = await browser.newContext(flag('--mobile') ? { ...devices['iPhone 13'] } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
-  // The game only fetches Three.js r170 from the CDN when navigator.webdriver is false;
-  // otherwise it renders with its built-in offline shim. --cdn-three makes the run look like a real browser.
-  if (flag('--cdn-three')) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
-  const page = await context.newPage();
   const errors = [];
-  page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
+  let page = null;
   let n = 0;
   const shot = async (name) => { const p = join(out, `${String(++n).padStart(2, '0')}-${name}.png`); await page.screenshot({ path: p }); log(`screenshot ${p}`); return p; };
   const save = (name, data) => { const p = join(out, name); writeFileSync(p, typeof data === 'string' ? data : JSON.stringify(data, null, 2)); log(`wrote ${p}`); return p; };
@@ -83,22 +77,29 @@ async function withPage(fn) {
   // advances when a step calls advance(sec). The game simulates each frame's Date.now() delta directly when
   // it is <= 5 s, so advance() jumps 4 s per frame: real per-frame simulation, about 4 s of game time per render.
   const fastClock = flag('--fast-clock');
-  // Paused: game time moves only through advance(), never with wall time, so time spent clicking costs no game time.
-  if (fastClock) { const t0 = Date.now(); await page.clock.install({ time: t0 }); await page.clock.pauseAt(t0 + 1000); }
   const advance = async (sec, stepSec = 4) => {
     if (!fastClock) throw new Error('advance() needs --fast-clock');
-    for (let left = sec; left > 0; left -= stepSec) await page.clock.fastForward(Math.round(Math.min(stepSec, left) * 1000));
+    for (let left = sec; left > 1e-9; left -= stepSec) await page.clock.fastForward(Math.round(Math.min(stepSec, left) * 1000));
   };
-  await page.goto(pathToFileURL(INDEX).href);
-  await page.locator('#hud-money').waitFor({ state: 'visible', timeout: 15000 });
-  if (fastClock) await advance(0.1);
   let failed = false;
   try {
-    await fn({ page, context, shot, save, log, hud: () => hud(page), readSave: () => readSave(page), advance, out });
+    const context = await browser.newContext(flag('--mobile') ? { ...devices['iPhone 13'] } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    // The game only fetches Three.js r170 from the CDN when navigator.webdriver is false;
+    // otherwise it renders with its built-in offline shim. --cdn-three makes the run look like a real browser.
+    if (flag('--cdn-three')) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+    page = await context.newPage();
+    page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
+    // Paused: game time moves only through advance(), never with wall time, so time spent clicking costs no game time.
+    if (fastClock) { const t0 = Date.now(); await page.clock.install({ time: t0 }); await page.clock.pauseAt(t0 + 1000); }
+    await page.goto(pathToFileURL(INDEX).href);
+    await page.locator('#hud-money').waitFor({ state: 'visible', timeout: 15000 });
+    if (fastClock) await advance(0.1);
+    await fn({ page, context, shot, save, log, hud: () => hud(page), readSave: () => readSave(page), advance, out, errors });
   } catch (e) {
     failed = true;
     log(`STEP FAILED: ${e.stack || e}`);
-    try { await shot('failure'); } catch {}
+    if (page) try { await shot('failure'); } catch {}
   } finally {
     save('errors.json', errors);
     if (errors.length) log(`${errors.length} page error(s) captured, see errors.json`);

@@ -54,11 +54,18 @@ const probe = (wonderIds) => {
   };
 };
 
-export default async function ({ page, advance: rawAdvance, hud, log, shot, save, readSave, out }) {
-  if (!rawAdvance) throw new Error('run with --fast-clock');
+export default async function ({ page, advance: rawAdvance, hud, log, shot, save, readSave, out, errors = [] }) {
+  await rawAdvance(0); // fail fast if --fast-clock was omitted
   const profileName = process.env.WIN_PROFILE || 'standard';
   const P = PROFILES[profileName];
   if (!P) throw new Error(`unknown WIN_PROFILE ${profileName}; use ${Object.keys(PROFILES).join(' | ')}`);
+  let rev = 'unknown', dirty = false;
+  try {
+    rev = execSync('git rev-parse --short HEAD', { cwd: HERE }).toString().trim();
+    dirty = execSync('git status --porcelain -- :/index.html', { cwd: HERE }).toString().trim().length > 0;
+  } catch {}
+  if (dirty) rev += '-dirty';
+  if (process.env.WIN_RECORD === '1' && dirty) throw new Error('refusing WIN_RECORD=1: index.html has uncommitted changes');
   const MAX = Number(process.env.WIN_MAX_GAME_SEC || 21600);
   const STALL = Number(process.env.WIN_STALL_SEC || 3600);
   const SHOTS = process.env.WIN_SHOTS !== '0';
@@ -189,8 +196,6 @@ export default async function ({ page, advance: rawAdvance, hud, log, shot, save
 
   const wallSec = (performance.now() - wall0) / 1000;
   const splits = [...hit.entries()].sort((a, b) => a[1] - b[1]);
-  let rev = 'unknown';
-  try { rev = execSync('git rev-parse --short HEAD', { cwd: HERE }).toString().trim(); } catch {}
   const run = {
     date: new Date().toISOString(), rev, profile: profileName, bot: 'win-playthrough@2', config: P,
     gameSec: Math.round(hit.get('Ascension')), wallSec: Math.round(wallSec * 10) / 10,
@@ -215,6 +220,7 @@ export default async function ({ page, advance: rawAdvance, hud, log, shot, save
 
   // Record only fully verified runs.
   if (process.env.WIN_RECORD === '1') {
+    if (errors.length) throw new Error(`refusing WIN_RECORD=1: ${errors.length} page/console error(s) captured`);
     mkdirSync(dirname(RUNS_FILE), { recursive: true });
     appendFileSync(RUNS_FILE, JSON.stringify(run) + '\n');
     log(`recorded run in ${RUNS_FILE}`);

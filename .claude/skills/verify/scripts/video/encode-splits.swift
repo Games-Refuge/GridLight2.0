@@ -11,16 +11,27 @@ import CoreVideo
 
 let args = CommandLine.arguments
 guard args.count >= 4 else { print("usage: swift encode-splits.swift <frames.jsonl> <splits.json> <out.mp4> [fps] [holdSec]"); exit(2) }
-let fps = Int32(args.count > 4 ? Int(args[4])! : 30)
-let holdSec = args.count > 5 ? Double(args[5])! : 5.0
+guard let fpsInt = args.count > 4 ? Int(args[4]) : 30, fpsInt > 0 else { fputs("invalid fps\n", stderr); exit(2) }
+let fps = Int32(fpsInt)
+guard let holdSec = args.count > 5 ? Double(args[5]) : 5.0, holdSec >= 0 else { fputs("invalid holdSec\n", stderr); exit(2) }
 
 struct Row: Decodable { let file: String; let gameT: Double; let milestone: String; let size: String; let pop: String; let money: String; let sectors: String }
 struct Run: Decodable { let rev: String; let profile: String; let gameSec: Double; let splits: [String: Double] }
 struct Split { let name: String; let t: Double; let seg: Double }
 
 let rows = try String(contentsOfFile: args[1], encoding: .utf8).split(separator: "\n").map { try JSONDecoder().decode(Row.self, from: Data($0.utf8)) }
+guard !rows.isEmpty else { fatalError("frames file is empty: \(args[1])") }
 let run = try JSONDecoder().decode(Run.self, from: Data(contentsOf: URL(fileURLWithPath: args[2])))
-let ordered = run.splits.sorted { $0.value < $1.value }
+let routeOrder = [
+  "Village", "Town", "City", "Metro Area", "Metropolis", "Megacity", "Megacity Cluster",
+  "Megalopolis", "Continental City", "Ecumenopolis", "Colony Ark",
+  "Sector 1", "Sector 2", "Sector 3", "Sector 4",
+  "Starlifter Forge", "Relay Gate", "Penrose Tap", "Ascension",
+]
+let routeRank = Dictionary(uniqueKeysWithValues: routeOrder.enumerated().map { ($1, $0) })
+let ordered = run.splits.sorted {
+  $0.value != $1.value ? $0.value < $1.value : (routeRank[$0.key] ?? Int.max, $0.key) < (routeRank[$1.key] ?? Int.max, $1.key)
+}
 var splits: [Split] = []
 for (i, kv) in ordered.enumerated() { splits.append(Split(name: kv.key, t: kv.value, seg: kv.value - (i > 0 ? ordered[i - 1].value : 0))) }
 let arkIdx = splits.firstIndex { $0.name == "Colony Ark" } ?? splits.count
@@ -68,8 +79,8 @@ let perFrame: Double = { // median spacing between captured frames, in game-s
   return d.isEmpty ? 10 : d[d.count / 2]
 }()
 
-func panel(_ ctx: CGContext, gameT rawT: Double) {
-  let gameT = rawT + 1 // splits are rounded to whole game-s; frame times are not
+func panel(_ ctx: CGContext, gameT: Double) {
+  let splitT = gameT + 0.5 // splits are rounded to whole game-s; frame times are not
   ctx.setFillColor(bg.cgColor); ctx.fill(CGRect(x: 0, y: 0, width: PW, height: H))
   ctx.setFillColor(color(1, 1, 1, 0.08).cgColor); ctx.fill(CGRect(x: PW - 1, y: 0, width: 1, height: H))
   NSGraphicsContext.saveGraphicsState()
@@ -81,7 +92,7 @@ func panel(_ ctx: CGContext, gameT rawT: Double) {
   draw("SEGMENT", fGroup, dim, x: R - 92, y: Y(118), right: true)
   draw("SPLIT", fGroup, dim, x: R, y: Y(118), right: true)
 
-  let current = splits.firstIndex { $0.t > gameT }
+  let current = splits.firstIndex { $0.t > splitT }
   var top = 128.0
   let rowH = 29.0
   for (i, s) in splits.enumerated() {
@@ -92,7 +103,7 @@ func panel(_ ctx: CGContext, gameT rawT: Double) {
     let rect = CGRect(x: 8, y: Y(top + rowH), width: Double(PW) - 16, height: rowH)
     if i == current { ctx.setFillColor(blue.cgColor); ctx.addPath(CGPath(roundedRect: rect, cornerWidth: 5, cornerHeight: 5, transform: nil)); ctx.fillPath() }
     else if i % 2 == 1 { ctx.setFillColor(rowAlt.cgColor); ctx.fill(rect) }
-    let done = s.t <= gameT
+    let done = s.t <= splitT
     let baseY = Y(top + rowH - 6)
     draw(s.name, fRow, done || i == current ? text : dim, x: L, y: baseY)
     if done {
@@ -104,10 +115,10 @@ func panel(_ ctx: CGContext, gameT rawT: Double) {
     }
     top += rowH
   }
-  let finished = gameT >= finalT
+  let finished = splitT >= finalT
   let timerY = Double(H) - 150
   ctx.setFillColor(color(1, 1, 1, 0.08).cgColor); ctx.fill(CGRect(x: 16, y: Y(timerY - 8), width: Double(PW) - 32, height: 1))
-  draw(clock(min(gameT, finalT)), fTimer, finished ? gold : green, x: R, y: Y(timerY + 62), right: true)
+  draw(clock(finished ? finalT : gameT), fTimer, finished ? gold : green, x: R, y: Y(timerY + 62), right: true)
   draw(finished ? "FINAL · Kardashev Type-III Ascension" : "GAME TIME", fSub, finished ? gold : dim, x: R, y: Y(timerY + 86), right: true)
   if let c = current {
     draw("Next: \(splits[c].name)", fSub, dim, x: L, y: Y(timerY + 112))
@@ -130,10 +141,12 @@ func caption(_ ctx: CGContext, _ row: Row) {
   NSGraphicsContext.restoreGraphicsState()
 }
 
+guard let pool = adaptor.pixelBufferPool else { fatalError("pixelBufferPool unavailable: \(String(describing: writer.error))") }
+
 func render(_ row: Row) -> CVPixelBuffer {
   var pb: CVPixelBuffer?
-  CVPixelBufferPoolCreatePixelBuffer(nil, adaptor.pixelBufferPool!, &pb)
-  let buf = pb!
+  let status = CVPixelBufferPoolCreatePixelBuffer(nil, pool, &pb)
+  guard status == kCVReturnSuccess, let buf = pb else { fatalError("CVPixelBufferPoolCreatePixelBuffer failed: \(status)") }
   CVPixelBufferLockBaseAddress(buf, [])
   let ctx = CGContext(data: CVPixelBufferGetBaseAddress(buf), width: W, height: H, bitsPerComponent: 8, bytesPerRow: CVPixelBufferGetBytesPerRow(buf),
                       space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.noneSkipFirst.rawValue)!
@@ -148,13 +161,21 @@ func render(_ row: Row) -> CVPixelBuffer {
 
 var frameIdx: Int64 = 0
 func append(_ buf: CVPixelBuffer) {
-  while !input.isReadyForMoreMediaData { usleep(1000) }
-  adaptor.append(buf, withPresentationTime: CMTime(value: frameIdx, timescale: fps)); frameIdx += 1
+  while !input.isReadyForMoreMediaData {
+    if writer.status != .writing { fatalError("writer stopped (\(writer.status.rawValue)): \(String(describing: writer.error))") }
+    usleep(1000)
+  }
+  if !adaptor.append(buf, withPresentationTime: CMTime(value: frameIdx, timescale: fps)) {
+    fatalError("failed to append frame \(frameIdx): \(String(describing: writer.error))")
+  }
+  frameIdx += 1
 }
 for (i, row) in rows.enumerated() {
-  let buf = render(row)
-  append(buf)
-  if i == rows.count - 1 { for _ in 0..<Int(holdSec * Double(fps)) { append(buf) } }
+  autoreleasepool {
+    let buf = render(row)
+    append(buf)
+    if i == rows.count - 1 { for _ in 0..<Int(holdSec * Double(fps)) { append(buf) } }
+  }
 }
 input.markAsFinished()
 let done = DispatchSemaphore(value: 0)

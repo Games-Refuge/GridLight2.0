@@ -18,15 +18,22 @@ const opt = (n) => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : un
 const clock = (s) => { const t = Math.round(s); return `${Math.floor(t / 3600)}:${String(Math.floor(t / 60) % 60).padStart(2, '0')}:${String(t % 60).padStart(2, '0')}`; };
 const median = (xs) => { const a = [...xs].sort((x, y) => x - y); const m = a.length >> 1; return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2; };
 
+const write = args.includes('--write');
+if (write && (opt('--profile') || opt('--rev'))) {
+  console.error('error: --write cannot be combined with --profile or --rev (would overwrite speedrun/README.md with a subset)');
+  process.exit(2);
+}
+
 const runs = existsSync(RUNS) ? readFileSync(RUNS, 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)) : [];
 const picked = runs.filter((r) => (!opt('--profile') || r.profile === opt('--profile')) && (!opt('--rev') || r.rev === opt('--rev')));
 if (!picked.length) { console.error(`no runs in ${RUNS} match`); process.exit(1); }
 
 const groups = new Map();
-for (const r of picked) { const k = `${r.rev} · ${r.profile}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+for (const r of picked) { const k = `${r.rev}\0${r.profile}\0${r.bot}`; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
 
 const out = [];
-for (const [key, rs] of groups) {
+for (const rs of groups.values()) {
+  const { rev, profile, bot } = rs[0];
   const segs = Object.fromEntries(SPLITS.map((n) => [n, []]));
   for (const r of rs) {
     const order = Object.entries(r.splits).sort((a, b) => a[1] - b[1]);
@@ -35,7 +42,7 @@ for (const [key, rs] of groups) {
   const totals = rs.map((r) => r.gameSec);
   const w1 = rs.map((r) => r.splits['Colony Ark']);
   const w2 = rs.map((r) => r.gameSec - r.splits['Colony Ark']);
-  out.push(`### ${key} (${rs.length} run${rs.length > 1 ? 's' : ''}, ${rs[0].bot})`, '');
+  out.push(`### ${rev} · ${profile} (${rs.length} run${rs.length > 1 ? 's' : ''}, ${bot})`, '');
   out.push(`Fresh save to victory: median **${clock(median(totals))}** (min ${clock(Math.min(...totals))}, max ${clock(Math.max(...totals))}). World 1, to the Colony Ark: median ${clock(median(w1))}. World 2, Ark to Ascension: median ${clock(median(w2))}.`, '');
   out.push('| Split | Median split | Min | Max | Median segment |', '| --- | --- | --- | --- | --- |');
   for (const n of SPLITS) {
@@ -48,7 +55,7 @@ for (const [key, rs] of groups) {
 const md = out.join('\n');
 console.log(md);
 
-if (args.includes('--write')) {
+if (write) {
   const BEGIN = '<!-- speedrun-report:begin -->', END = '<!-- speedrun-report:end -->';
   const doc = readFileSync(README, 'utf8');
   const i = doc.indexOf(BEGIN), j = doc.indexOf(END);
