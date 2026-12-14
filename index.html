@@ -36,6 +36,7 @@
       --danger-soft: hsla(13, 68%, 56%, 0.18);
       --sky-accent: hsl(194, 52%, 62%);
       --sky-soft: hsla(194, 52%, 62%, 0.15);
+      --bg-log: hsl(44, 14%, 7.5%);
       --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
       --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --console-w: 448px;
@@ -48,6 +49,7 @@
       --bg-header-top: hsl(28, 14%, 15.5%);
       --bg-panel: hsl(28, 12%, 13.5%);
       --bg-well: hsl(26, 18%, 7.5%);
+      --bg-log: hsl(26, 20%, 6%);
       --bg-card-top: hsl(30, 12%, 17.5%);
       --bg-card-bot: hsl(28, 12%, 14%);
       --amber: hsl(43, 94%, 64%);
@@ -62,11 +64,118 @@
       --bg-header-top: hsl(218, 22%, 17.5%);
       --bg-panel: hsl(220, 20%, 15.5%);
       --bg-well: hsl(220, 26%, 9%);
+      --bg-log: hsl(222, 30%, 7.5%);
       --bg-card-top: hsl(218, 20%, 19.5%);
       --bg-card-bot: hsl(220, 20%, 16%);
       --amber: hsl(192, 86%, 66%);
       --amber-warm: hsl(196, 78%, 50%);
       --amber-soft: hsla(192, 86%, 66%, 0.16);
+    }
+
+    body[data-theme="dynamic"][data-era="era1"] {
+      --bg-deep: hsl(40, 14%, 8.5%);
+      --bg-console-top: hsl(41, 11%, 14.5%);
+      --bg-console: hsl(40, 12%, 11.2%);
+      --bg-header-top: hsl(41, 11%, 18%);
+      --bg-panel: hsl(41, 10%, 16%);
+      --bg-well: hsl(40, 14%, 9.5%);
+      --bg-log: hsl(40, 16%, 7.5%);
+      --bg-card-top: hsl(42, 10%, 20.5%);
+      --bg-card-bot: hsl(41, 10%, 17%);
+      --border-strong: hsla(40, 38%, 78%, 0.22);
+      --amber: hsl(38, 86%, 60%);
+      --amber-warm: hsl(36, 76%, 50%);
+      --amber-soft: hsla(38, 86%, 60%, 0.16);
+      --sage: hsl(98, 32%, 52%);
+      --sage-bright: hsl(100, 42%, 65%);
+    }
+
+    body[data-theme="dynamic"][data-era="era2"] {
+      --bg-deep: hsl(198, 24%, 8%);
+      --bg-console-top: hsl(198, 20%, 13.5%);
+      --bg-console: hsl(200, 22%, 10.5%);
+      --bg-header-top: hsl(197, 20%, 17%);
+      --bg-panel: hsl(199, 18%, 15%);
+      --bg-well: hsl(200, 24%, 8.8%);
+      --bg-log: hsl(202, 28%, 7%);
+      --bg-card-top: hsl(197, 18%, 19.5%);
+      --bg-card-bot: hsl(199, 18%, 15.8%);
+      --border-bevel: hsla(190, 50%, 82%, 0.13);
+      --border-strong: hsla(188, 56%, 76%, 0.24);
+      --amber: hsl(45, 94%, 64%);
+      --amber-warm: hsl(42, 86%, 53%);
+      --amber-soft: hsla(45, 94%, 64%, 0.16);
+      --sage: hsl(186, 56%, 46%);
+      --sage-bright: hsl(186, 78%, 68%);
+      --sage-soft: hsla(186, 62%, 52%, 0.18);
+      --sky-accent: hsl(188, 86%, 66%);
+    }
+
+    body[data-theme="dynamic"][data-era="era3"] {
+      --bg-deep: hsl(220, 30%, 8%);
+      --bg-console-top: hsl(220, 26%, 13.5%);
+      --bg-console: hsl(222, 28%, 10.2%);
+      --bg-header-top: hsl(219, 24%, 17.5%);
+      --bg-panel: hsl(220, 22%, 15.2%);
+      --bg-well: hsl(222, 28%, 8.8%);
+      --bg-log: hsl(224, 32%, 7%);
+      --bg-card-top: hsl(219, 22%, 19.5%);
+      --bg-card-bot: hsl(221, 22%, 15.8%);
+      --border-bevel: hsla(204, 62%, 84%, 0.14);
+      --border-strong: hsla(200, 68%, 78%, 0.26);
+      --amber: hsl(195, 92%, 68%);
+      --amber-warm: hsl(198, 82%, 53%);
+      --amber-soft: hsla(195, 92%, 68%, 0.17);
+      --sage: hsl(164, 50%, 46%);
+      --sage-bright: hsl(164, 72%, 66%);
+      --sage-soft: hsla(164, 56%, 50%, 0.18);
+    }
+
+    body[data-theme="dynamic"][data-era="era4"] {
+      --bg-deep: hsl(266, 30%, 7.8%);
+      --bg-console-top: hsl(266, 24%, 13.5%);
+      --bg-console: hsl(268, 26%, 10.2%);
+      --bg-header-top: hsl(265, 23%, 17.2%);
+      --bg-panel: hsl(266, 20%, 15%);
+      --bg-well: hsl(268, 28%, 8.5%);
+      --bg-log: hsl(270, 32%, 6.8%);
+      --bg-card-top: hsl(264, 21%, 19.5%);
+      --bg-card-bot: hsl(266, 21%, 15.6%);
+      --border-bevel: hsla(286, 60%, 84%, 0.14);
+      --border-strong: hsla(290, 66%, 78%, 0.27);
+      --amber: hsl(304, 88%, 76%);
+      --amber-warm: hsl(298, 76%, 64%);
+      --amber-soft: hsla(304, 88%, 76%, 0.17);
+      --sage: hsl(38, 82%, 54%);
+      --sage-bright: hsl(43, 95%, 68%);
+      --sage-soft: hsla(42, 88%, 58%, 0.18);
+    }
+
+    body[data-theme="dynamic"][data-era="era5"] {
+      --bg-deep: hsl(42, 22%, 8.8%);
+      --bg-console-top: hsl(44, 20%, 15.2%);
+      --bg-console: hsl(43, 20%, 11.8%);
+      --bg-header-top: hsl(45, 22%, 19.2%);
+      --bg-panel: hsl(44, 18%, 16.8%);
+      --bg-well: hsl(42, 22%, 9.4%);
+      --bg-log: hsl(42, 24%, 7.4%);
+      --bg-card-top: hsl(45, 22%, 21.8%);
+      --bg-card-bot: hsl(44, 18%, 17.4%);
+      --border-bevel: hsla(46, 82%, 88%, 0.17);
+      --border-strong: hsla(46, 90%, 84%, 0.32);
+      --text-primary: hsl(45, 48%, 94%);
+      --amber: hsl(48, 100%, 78%);
+      --amber-warm: hsl(45, 94%, 62%);
+      --amber-soft: hsla(48, 100%, 78%, 0.19);
+      --sage: hsl(172, 54%, 48%);
+      --sage-bright: hsl(170, 78%, 72%);
+      --sage-soft: hsla(172, 62%, 54%, 0.19);
+    }
+
+    @media (min-width: 1180px) and (min-height: 521px) {
+      body[data-console-size="compact"] { --console-w: 388px; }
+      body[data-console-size="std"] { --console-w: 448px; }
+      body[data-console-size="wide"] { --console-w: 516px; }
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -83,7 +192,10 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .mono, .telemetry-val, .upg-cost, .tut-prog, .swarm-side-val, .rd-node-cost, .diplo-btn-sub, .gov-approval-fx {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
 
     #app {
       display: grid;
@@ -110,26 +222,34 @@
     #scene-canvas { position: relative; z-index: 1; display: block; width: 100%; height: 100%; }
     #gl-cam-hud {
       position: absolute; right: 16px; bottom: 14px; z-index: 3;
-      display: none; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(16, 18, 24, 0.84); border: 1px solid hsla(39, 76%, 60%, 0.42);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.42); backdrop-filter: blur(6px);
+      display: none; align-items: center; gap: 4px;
+      padding: 4px 8px; border-radius: 999px;
+      background: rgba(16, 18, 24, 0.86); border: 1px solid hsla(39, 76%, 60%, 0.42);
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.44); backdrop-filter: blur(6px);
       font-family: var(--font-mono); font-size: 10.5px; color: rgba(242, 234, 216, 0.9);
-      pointer-events: auto;
+      white-space: nowrap; max-width: calc(100% - 16px); pointer-events: auto;
     }
     #gl-cam-hud.show { display: inline-flex; }
-    #gl-cam-ms { display: inline-block; min-width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
-    .gl-cam-reset-btn, .gl-cam-zoom-btn {
-      background: rgba(242, 182, 74, 0.16); border: 1px solid hsla(39, 78%, 62%, 0.5);
-      color: var(--amber); border-radius: 999px; padding: 1px 8px;
+    .gl-cam-preset-btn, .gl-cam-reset-btn, .gl-cam-zoom-btn {
+      background: rgba(242, 182, 74, 0.12); border: 1px solid hsla(39, 78%, 62%, 0.36);
+      color: rgba(242, 234, 216, 0.88); border-radius: 999px; padding: 2px 7px;
       font-family: var(--font-mono); font-size: 10px; font-weight: 600; cursor: pointer;
-      line-height: 1.3;
+      line-height: 1.3; white-space: nowrap; transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .gl-cam-preset-btn.active {
+      background: var(--amber-warm); border-color: var(--amber); color: #151006;
+    }
+    .gl-cam-reset-btn, .gl-cam-zoom-btn {
+      background: rgba(242, 182, 74, 0.16); border-color: hsla(39, 78%, 62%, 0.5); color: var(--amber);
     }
     .gl-cam-zoom-btn {
       padding: 1px 6px; font-size: 12px; font-weight: 700; min-width: 22px;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .gl-cam-reset-btn:hover, .gl-cam-zoom-btn:hover { background: var(--amber); color: #151006; }
+    .gl-cam-preset-btn:hover, .gl-cam-reset-btn:hover, .gl-cam-zoom-btn:hover { background: var(--amber); color: #151006; }
+    .cam-space-only { display: none; }
+    body.space-mode .cam-valley-only { display: none; }
+    body.space-mode .cam-space-only { display: inline-flex; }
 
     #sky-hud {
       position: absolute; top: 0; left: 0; right: 0; z-index: 4;
@@ -241,6 +361,7 @@
       padding: 4px 11px; border-radius: 5px; backdrop-filter: blur(4px);
       transition: opacity 0.4s ease;
     }
+    #scene-pane.gl-3d-active #scene-hint { bottom: 46px; }
     #event-toast {
       position: absolute; bottom: 48px; left: 50%; z-index: 5;
       transform: translateX(-50%) translateY(10px);
@@ -405,7 +526,7 @@
 
     #dispatch-log {
       margin: 8px 12px 0; padding: 7px 10px;
-      background: hsl(44, 14%, 7.5%);
+      background: var(--bg-log);
       border: 1px solid rgba(255, 240, 210, 0.11);
       box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.75);
       border-radius: 6px;
@@ -417,11 +538,31 @@
       color: hsla(42, 16%, 62%, 0.58);
     }
     .dispatch-line.latest {
-      color: hsl(40, 52%, 86%); font-weight: 500;
+      color: var(--text-primary); font-weight: 500;
     }
     .horizon-note {
       text-align: center; font-size: 11px; color: var(--text-muted);
       padding: 6px 8px; border: 1px dashed rgba(255, 240, 210, 0.08); border-radius: 5px;
+    }
+    .dispatch-subnav {
+      position: sticky; top: 0; z-index: 3;
+      display: flex; align-items: center; gap: 3px; flex-wrap: nowrap;
+      padding: 3px; background: var(--bg-well);
+      border: 1px solid var(--border-strong); border-radius: 6px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+    }
+    .dispatch-pill {
+      flex: 1 1 auto; min-width: 0;
+      background: transparent; border: 1px solid transparent; border-radius: 4px;
+      color: var(--text-secondary); font-family: var(--font-sans);
+      font-size: 10.5px; font-weight: 600; line-height: 1.25;
+      padding: 4px 4px; cursor: pointer; text-align: center;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+    }
+    .dispatch-pill:hover { color: var(--text-primary); }
+    .dispatch-pill.active {
+      background: var(--amber-warm); border-color: var(--amber); color: #151006; font-weight: 700;
     }
 
     .tuning-panel {
@@ -648,6 +789,12 @@
       display: flex; align-items: center; justify-content: space-between;
       background: var(--bg-panel); border: 1px solid var(--border-bevel);
       border-radius: 5px; padding: 8px 10px; font-size: 12.5px;
+    }
+    .toggle-row.seg-setting {
+      flex-direction: column; align-items: stretch; gap: 6px;
+    }
+    .toggle-row.seg-setting .seg-group {
+      align-self: flex-start; max-width: 100%; flex-wrap: wrap;
     }
     .toggle-row input[type="checkbox"] { accent-color: var(--amber); width: 16px; height: 16px; cursor: pointer; }
     .save-textarea {
@@ -1003,6 +1150,8 @@
       border-color: hsla(42, 90%, 68%, 0.72); color: #fffaf0;
       box-shadow: 0 1px 4px rgba(0, 0, 0, 0.42);
     }
+    #hud-render-bar .hud-render-btn.hybrid-only { display: none; }
+    body[data-render-mode="optA"] #hud-render-bar .hud-render-btn.hybrid-only { display: inline-flex; }
     #hud-space-bar {
       display: none; pointer-events: auto; align-self: center;
       background: rgba(20, 22, 26, 0.88); border: 1px solid hsla(39, 78%, 62%, 0.45);
@@ -1158,15 +1307,23 @@
     }
     .mini-ticker-row:hover { border-color: hsla(39, 76%, 60%, 0.42); }
 
-    .header-right-group { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .header-right-group { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .cheat-toggle-pill {
-      background: rgba(232, 170, 55, 0.10); border: 1px solid rgba(232, 170, 55, 0.34);
-      color: var(--amber); border-radius: 4px; padding: 2px 7px;
-      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
-      letter-spacing: 0.03em; cursor: pointer; transition: background 0.14s, border-color 0.14s;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--amber-soft); border: 1px solid var(--border-strong);
+      color: var(--amber); border-radius: 4px; padding: 2px 6px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.02em; white-space: nowrap; cursor: pointer;
+      transition: background 0.14s, border-color 0.14s, color 0.14s;
     }
     .cheat-toggle-pill:hover, .cheat-toggle-pill.active {
-      background: rgba(232, 170, 55, 0.24); border-color: var(--amber); color: #fff6e0;
+      background: var(--amber-warm); border-color: var(--amber); color: #151006;
+    }
+    #btn-cheat-toggle { display: none; }
+    body.cheat-unlocked #btn-cheat-toggle { display: inline-flex; }
+    .wide-desk-pill { display: none; }
+    @media (min-width: 1180px) and (min-height: 521px) {
+      .wide-desk-pill { display: inline-flex; }
     }
     #cheat-panel {
       display: none; flex-direction: column; gap: 6px; flex-shrink: 0;
@@ -1358,7 +1515,26 @@
     }
     .active-chal-pill.show { display: inline-flex; }
 
+    @media (min-width: 901px) and (min-height: 521px), (min-width: 961px) {
+      body.desk-gauges-collapsed #battery-meter-group,
+      body.desk-gauges-collapsed #main-telemetry-strip,
+      body.desk-gauges-collapsed #elec-telemetry-strip,
+      body.desk-gauges-collapsed #space-gauges-wrap .telemetry-strip,
+      body.desk-gauges-collapsed #sister-gauges-wrap .colony-tune-panel { display: none !important; }
+      body.desk-log-collapsed #dispatch-log {
+        padding: 5px 24px 5px 10px; position: relative; cursor: pointer;
+      }
+      body.desk-log-collapsed #dispatch-log .dispatch-line:not(.latest) { display: none; }
+      body.desk-log-collapsed #dispatch-log::after {
+        content: "▸"; position: absolute; right: 8px; top: 5px;
+        font-size: 10px; color: var(--text-muted); pointer-events: none;
+      }
+    }
+
     @media (max-width: 900px), (max-width: 960px) and (max-height: 520px) {
+      .desk-only-pill, .wide-desk-pill { display: none !important; }
+      .dispatch-subnav { gap: 2px; padding: 2.5px; }
+      .dispatch-pill { font-size: 9.8px; padding: 4px 3px; }
       .rd-branches-grid { grid-template-columns: 1fr; }
       .diplo-grid { grid-template-columns: 1fr; }
       #app {
@@ -1470,9 +1646,10 @@
       body:not(.watch-mode) .hud-progress-wrap { display: none; }
       body:not(.watch-mode) .hud-watch-btn { font-size: 10px; padding: 2px 6px; }
       .hud-mode-btn, .hud-render-btn { padding: 2.5px 5.5px; font-size: 9.5px; }
-      #gl-cam-hud { right: 8px; bottom: 6px; padding: 2px 6px; font-size: 9px; gap: 4px; white-space: nowrap; max-width: calc(100% - 16px); }
-      .gl-cam-zoom-btn { min-width: 24px; min-height: 20px; padding: 1px 6px; font-size: 12px; }
-      .gl-cam-reset-btn { min-height: 20px; padding: 1px 7px; font-size: 9.5px; }
+      #gl-cam-hud { right: 8px; bottom: 6px; padding: 2px 5px; font-size: 9px; gap: 3px; white-space: nowrap; max-width: calc(100% - 16px); }
+      .gl-cam-preset-btn { min-height: 20px; padding: 1px 5px; font-size: 9px; }
+      .gl-cam-zoom-btn { min-width: 22px; min-height: 20px; padding: 1px 5px; font-size: 11.5px; }
+      .gl-cam-reset-btn { min-height: 20px; padding: 1px 6px; font-size: 9px; }
     }
     @media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
       #app,
@@ -1547,10 +1724,10 @@
           </div>
 
           <div class="hud-center-bars">
-            <div id="hud-render-bar" role="group" aria-label="Viewport Renderer Comparison (V)">
-              <button type="button" class="hud-render-btn active" data-render-mode="2d" title="Classic 2D Painterly Canvas Baseline (V)">2D</button>
-              <button type="button" class="hud-render-btn" data-render-mode="optA" title="Option A: 2D Valley + Three.js 3D Space Orrery (V)">A · 3D Space</button>
-              <button type="button" class="hud-render-btn" data-render-mode="optB" title="Option B: Full Three.js 3D Valley + Space World (V)">B · Full 3D</button>
+            <div id="hud-render-bar" role="group" aria-label="Viewport Mode (V)">
+              <button type="button" class="hud-render-btn active" data-render-mode="2d" title="2D Schematic Canvas View (V)">2D</button>
+              <button type="button" class="hud-render-btn hybrid-only" data-render-mode="optA" title="Hybrid: 2D Valley + 3D Space Orrery (V)">Hybrid</button>
+              <button type="button" class="hud-render-btn" data-render-mode="optB" title="3D Diorama World View (V)">3D</button>
             </div>
             <div id="hud-space-bar" role="group" aria-label="Space Empire View Toggle">
               <button id="btn-view-space" type="button" class="hud-mode-btn" data-view-mode="space" title="Zoom out to Sector Map (M)">Sector Map</button>
@@ -1575,9 +1752,13 @@
         </div>
       </div>
 
-      <div id="gl-cam-hud" aria-label="3D Viewport Controls">
-        <span id="gl-cam-mode">3D · Drag Orbit · Wheel Zoom</span>
-        <span id="gl-cam-ms" class="mono" style="color:var(--amber);">-- ms</span>
+      <div id="gl-cam-hud" aria-label="3D Camera Controls">
+        <button type="button" class="gl-cam-preset-btn cam-valley-only active" data-cam-preset="overview" title="Valley Overview Camera">Overview</button>
+        <button type="button" class="gl-cam-preset-btn cam-valley-only" data-cam-preset="city" title="Focus City Skyline">City</button>
+        <button type="button" class="gl-cam-preset-btn cam-valley-only" data-cam-preset="grid" title="Focus Generation Grid &amp; Dam">Grid</button>
+        <button type="button" class="gl-cam-preset-btn cam-space-only active" data-cam-preset="overview" title="Sector Overview Camera">Overview</button>
+        <button type="button" class="gl-cam-preset-btn cam-space-only" data-cam-preset="hub" title="Focus Home Star &amp; Colony Hub">Hub</button>
+        <button type="button" class="gl-cam-preset-btn cam-space-only" data-cam-preset="frontline" title="Focus Swarm Arena &amp; Rival Frontline">Frontline</button>
         <button id="gl-cam-zout" type="button" class="gl-cam-zoom-btn" aria-label="Zoom Out 3D Camera" title="Zoom Out">−</button>
         <button id="gl-cam-zin" type="button" class="gl-cam-zoom-btn" aria-label="Zoom In 3D Camera" title="Zoom In">+</button>
         <button id="gl-cam-reset" type="button" class="gl-cam-reset-btn" title="Reset 3D Camera Angle &amp; Zoom (Double-Click)">Reset</button>
@@ -1597,6 +1778,9 @@
           <span id="console-world-tag" class="console-subtitle">Utility Dispatch</span>
         </div>
         <div class="header-right-group">
+          <button id="btn-desk-gauges" type="button" class="cheat-toggle-pill desk-only-pill" aria-pressed="false" title="Collapse or expand console telemetry gauges">Gauges ▾</button>
+          <button id="btn-desk-log" type="button" class="cheat-toggle-pill desk-only-pill" aria-pressed="false" title="Collapse or expand dispatch log">Log ▾</button>
+          <button id="btn-console-width" type="button" class="cheat-toggle-pill wide-desk-pill" title="Cycle Console Width (Compact / Std / Wide)">Std ⇄</button>
           <button id="btn-header-system" type="button" class="cheat-toggle-pill" title="Open System Settings, Display, Automation &amp; Saves">⚙️ Sys</button>
           <button id="btn-cheat-toggle" type="button" class="cheat-toggle-pill" aria-expanded="false" aria-controls="cheat-panel" title="Toggle Playtest / Cheat Panel (Shift+D)">🛠️ Test</button>
           <span id="autosave-indicator" class="console-subtitle mono">Saved</span>
@@ -1619,11 +1803,13 @@
         </div>
 
         <div class="cheat-group">
-          <span class="cheat-group-label">Three.js Renderer A / B Comparison (V)</span>
+          <span class="cheat-group-label">Viewport Renderer (V), Cosmic Era Theme &amp; Console Drawer</span>
           <div class="cheat-btn-grid">
-            <button type="button" class="cheat-btn active" data-render-mode="2d" title="Baseline 2D Painterly Canvas">2D Baseline</button>
-            <button type="button" class="cheat-btn space" data-render-mode="optA" title="Option A: 2D Valley + 3D Space Orrery">Opt A · 3D Space</button>
-            <button type="button" class="cheat-btn preset" data-render-mode="optB" title="Option B: Full 3D Valley + 3D Space World">Opt B · Full 3D</button>
+            <button type="button" class="cheat-btn active" data-render-mode="2d" title="Baseline 2D Painterly Canvas">2D Schematic</button>
+            <button type="button" class="cheat-btn space" data-render-mode="optA" title="Hybrid: 2D Valley + 3D Space Orrery">Hybrid · 3D Space</button>
+            <button type="button" class="cheat-btn preset" data-render-mode="optB" title="Full 3D Valley + 3D Space World">3D Diorama</button>
+            <button type="button" class="cheat-btn preset" data-cheat="cycle_era_theme" title="Preview all 5 Dynamic Cosmic Era console palettes">🎨 Cycle Era Theme</button>
+            <button type="button" class="cheat-btn" data-cheat="cycle_console_width" title="Cycle Operator Console Width (Compact / Std / Wide)">⇄ Cycle Width</button>
           </div>
         </div>
 
@@ -1913,6 +2099,32 @@
             </div>
           </section>
 
+          <section id="contract-section" style="display: none;">
+            <div class="section-head">
+              <h2 class="section-title">Industrial Contract</h2>
+              <span id="contract-status-tag" class="console-subtitle mono">45s surge</span>
+            </div>
+            <div id="contract-card" class="contract-card">
+              <div class="contract-top">
+                <span id="contract-name" class="contract-name">Sawmill Batch Run</span>
+                <span id="contract-reward" class="contract-reward">+$0</span>
+              </div>
+              <div id="contract-sub" class="contract-sub">Adds +25% civic load for 45s. Avoid brownouts to collect payout.</div>
+              <div class="contract-bar-row">
+                <div class="tut-track"><div id="contract-fill" class="tut-fill"></div></div>
+                <button id="contract-action-btn" type="button" class="contract-btn">Accept</button>
+              </div>
+            </div>
+          </section>
+
+          <nav id="dispatch-subnav" class="dispatch-subnav" role="group" aria-label="Dispatch Sub-View Filter">
+            <button type="button" class="dispatch-pill active" data-dispatch-filter="all" aria-pressed="true" title="Show all Dispatch sections">All</button>
+            <button type="button" class="dispatch-pill" data-dispatch-filter="plants" aria-pressed="false" title="Generation Sources &amp; Maintenance">Generators</button>
+            <button type="button" class="dispatch-pill" data-dispatch-filter="tech" aria-pressed="false" title="Available Upgrades &amp; R&amp;D Lab Tech Tree">R&amp;D &amp; Tech</button>
+            <button type="button" class="dispatch-pill" data-dispatch-filter="ops" aria-pressed="false" title="Grid Tuning, Industrial Contracts &amp; Telemetry Trends">Grid Ops</button>
+            <button type="button" class="dispatch-pill" data-dispatch-filter="projects" aria-pressed="false" title="Regional Interties &amp; Skyline Mega-Projects">Projects</button>
+          </nav>
+
           <section id="grid-tuning-section" style="display: none;">
             <div class="section-head">
               <button id="btn-toggle-tuning" type="button" class="tuning-toggle-btn" aria-expanded="true" title="Collapse or expand Grid Tuning controls">
@@ -2005,24 +2217,6 @@
                   <button type="button" class="seg-btn" data-op="steady" title="Steady Baseload: only auto-build steady 24/7 plants (skips wind & solar)">Steady</button>
                   <button type="button" class="seg-btn" data-op="reserve50" title="Keep 50%: only spend up to half your bank so you can save for upgrades">Keep 50%</button>
                 </div>
-              </div>
-            </div>
-          </section>
-
-          <section id="contract-section" style="display: none;">
-            <div class="section-head">
-              <h2 class="section-title">Industrial Contract</h2>
-              <span id="contract-status-tag" class="console-subtitle mono">45s surge</span>
-            </div>
-            <div id="contract-card" class="contract-card">
-              <div class="contract-top">
-                <span id="contract-name" class="contract-name">Sawmill Batch Run</span>
-                <span id="contract-reward" class="contract-reward">+$0</span>
-              </div>
-              <div id="contract-sub" class="contract-sub">Adds +25% civic load for 45s. Avoid brownouts to collect payout.</div>
-              <div class="contract-bar-row">
-                <div class="tut-track"><div id="contract-fill" class="tut-fill"></div></div>
-                <button id="contract-action-btn" type="button" class="contract-btn">Accept</button>
               </div>
             </div>
           </section>
@@ -2125,6 +2319,7 @@
               </div>
             </div>
           </section>
+          <div id="dispatch-filter-empty" class="horizon-note" style="display: none;"></div>
         </div>
 
         <div id="tab-policy" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-policy">
@@ -2594,26 +2789,39 @@
               <span class="console-subtitle mono">Shortcuts: V · W · Shift+D</span>
             </div>
             <div class="upgrades-list">
-              <div class="toggle-row" style="gap: 8px;">
+              <div class="toggle-row seg-setting">
                 <div class="setting-item-col">
                   <span class="setting-item-title">Viewport Renderer (V key)</span>
-                  <span id="sys-render-desc" class="setting-item-sub">2D: Classic painterly canvas for Planet Valley &amp; Sector Map</span>
+                  <span id="sys-render-desc" class="setting-item-sub">2D Schematic: Classic painterly canvas for Planet Valley &amp; Sector Map</span>
+                  <span id="sys-renderer-diag" class="setting-item-sub mono" style="color: var(--amber); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Engine: 2D Canvas Schematic</span>
                 </div>
                 <div class="seg-group" role="group" aria-label="Viewport Renderer Mode">
-                  <button type="button" class="seg-btn active" data-render-mode="2d" title="Classic 2D Painterly Canvas for both Planet Valley and Space Sector Map">2D</button>
-                  <button type="button" class="seg-btn" data-render-mode="optA" title="Hybrid Option A: 2D Painterly Planet Valley + Three.js 3D Space Orrery">3D Space</button>
-                  <button type="button" class="seg-btn" data-render-mode="optB" title="Full 3D Option B: Three.js 3D Diorama Valley + 3D Space Orrery">Full 3D</button>
+                  <button type="button" class="seg-btn active" data-render-mode="2d" title="2D Schematic Canvas for both Planet Valley and Space Sector Map">2D Schematic</button>
+                  <button type="button" class="seg-btn" data-render-mode="optA" title="Hybrid: 2D Painterly Planet Valley + Three.js 3D Space Orrery">Hybrid · 3D Space</button>
+                  <button type="button" class="seg-btn" data-render-mode="optB" title="3D Diorama: Three.js 3D Valley + 3D Space Orrery">3D Diorama</button>
                 </div>
               </div>
-              <div class="toggle-row" style="gap: 8px;">
+              <div class="toggle-row seg-setting">
                 <div class="setting-item-col">
                   <span class="setting-item-title">Console Color Theme</span>
-                  <span id="sys-theme-desc" class="setting-item-sub">Classic: Warm utility brass &amp; dark slate control room</span>
+                  <span id="sys-theme-desc" class="setting-item-sub">Dynamic Era: Evolves palette automatically across 5 Cosmic Eras</span>
                 </div>
                 <div class="seg-group" role="group" aria-label="Console Theme">
-                  <button type="button" class="seg-btn active" data-ui-theme="classic" title="Warm utility brass &amp; dark slate control room">Classic</button>
+                  <button type="button" class="seg-btn active" data-ui-theme="dynamic" title="Automatically evolves console accents across 5 Cosmic Eras">Dynamic Era</button>
+                  <button type="button" class="seg-btn" data-ui-theme="classic" title="Warm utility brass &amp; dark slate control room">Classic</button>
                   <button type="button" class="seg-btn" data-ui-theme="obsidian" title="High-contrast pitch obsidian &amp; amber night shift">Obsidian</button>
                   <button type="button" class="seg-btn" data-ui-theme="cobalt" title="Deep substation cobalt blue &amp; crisp telemetry">Cobalt</button>
+                </div>
+              </div>
+              <div class="toggle-row seg-setting">
+                <div class="setting-item-col">
+                  <span class="setting-item-title">Operator Console Width</span>
+                  <span id="sys-width-desc" class="setting-item-sub">Standard (448px): Balanced diorama &amp; dispatch layout on wide displays (≥1180px)</span>
+                </div>
+                <div class="seg-group" role="group" aria-label="Operator Console Width">
+                  <button type="button" class="seg-btn" data-console-size="compact" title="Compact 388px console on wide desktop displays">Compact</button>
+                  <button type="button" class="seg-btn active" data-console-size="std" title="Standard 448px console width">Std</button>
+                  <button type="button" class="seg-btn" data-console-size="wide" title="Wide 516px console on wide desktop displays">Wide</button>
                 </div>
               </div>
               <label class="toggle-row" style="gap: 10px; cursor: pointer;">
@@ -3740,7 +3948,7 @@
         medals: {},
         activeChallenge: '',
         challengesWon: {},
-        uiTheme: 'classic',
+        uiTheme: 'dynamic',
         megaBuilt: {},
         megaOnline: {},
         megaCd: {},
@@ -3854,13 +4062,29 @@
         reducedMotionUser: false,
         showOfflineModal: true,
         renderMode: '2d',
+        dispatchFilter: 'all',
+        consoleSize: 'std',
+        deskGaugesCollapsed: false,
+        deskLogCollapsed: false,
         buyMode: '1',
         savedAt: Date.now()
       };
     }
 
+    const UI_THEMES = ['dynamic', 'classic', 'obsidian', 'cobalt'];
+    const DISPATCH_FILTERS = ['all', 'plants', 'tech', 'ops', 'projects'];
+    const CONSOLE_SIZES = ['compact', 'std', 'wide'];
+    const ERA_THEME_NAMES = [
+      '',
+      'Era I · Pioneer Brass',
+      'Era II · Orbital Solar & Ion Cyan',
+      'Era III · Stellar Cluster Cobalt',
+      'Era IV · Galactic Singularity Violet',
+      'Era V · Photonic Radiant Gold'
+    ];
     let state = createFreshState();
     let inspectedColonyIdx = -1;
+    let eraThemePreview = 0;
 
     function isSpaceUnlocked() {
       return (Number(state.worldsSeeded) || 0) >= 1;
@@ -4160,8 +4384,30 @@
       return n;
     }
 
+    function getComputedCosmicEra() {
+      const spaceOn = isSpaceUnlocked();
+      const sp = state.space;
+      if (spaceOn && sp) {
+        const effScale = sp.viewMode === 'space' ? sp.cosmicScale : sp.lastSpaceScale;
+        if (sp.universeWon || effScale === 'universe') return 5;
+        if (effScale === 'galaxy') return 4;
+        if (sp.ascended || effScale === 'cluster') return 3;
+        return 2;
+      }
+      return (Number(state.highestSize) || 0) >= 8 ? 2 : 1;
+    }
+
+    function getActiveCosmicEra() {
+      return (eraThemePreview >= 1 && eraThemePreview <= 5) ? eraThemePreview : getComputedCosmicEra();
+    }
+
+    function getEraThemePreview() {
+      return eraThemePreview;
+    }
+
     function setUiTheme(themeId) {
-      if (themeId !== 'classic' && themeId !== 'obsidian' && themeId !== 'cobalt') return false;
+      if (!UI_THEMES.includes(themeId)) return false;
+      eraThemePreview = 0;
       state.uiTheme = themeId;
       saveGame(false);
       return true;
@@ -4172,6 +4418,32 @@
       state.renderMode = mode;
       saveGame(false);
       return true;
+    }
+
+    function setDispatchFilter(filterId) {
+      if (!DISPATCH_FILTERS.includes(filterId)) return false;
+      state.dispatchFilter = filterId;
+      saveGame(false);
+      return true;
+    }
+
+    function setConsoleSize(sizeId) {
+      if (!CONSOLE_SIZES.includes(sizeId)) return false;
+      state.consoleSize = sizeId;
+      saveGame(false);
+      return true;
+    }
+
+    function setDeskGaugesCollapsed(on) {
+      state.deskGaugesCollapsed = Boolean(on);
+      saveGame(false);
+      return state.deskGaugesCollapsed;
+    }
+
+    function setDeskLogCollapsed(on) {
+      state.deskLogCollapsed = Boolean(on);
+      saveGame(false);
+      return state.deskLogCollapsed;
     }
 
     function checkChallengeCompletion() {
@@ -4219,8 +4491,12 @@
       const keptPerks = Object.assign({}, state.perks || {});
       const keptMedals = Object.assign({}, state.medals || {});
       const keptChals = Object.assign({}, state.challengesWon || {});
-      const keptTheme = state.uiTheme || 'classic';
+      const keptTheme = UI_THEMES.includes(state.uiTheme) ? state.uiTheme : 'dynamic';
       const keptRenderMode = ['2d', 'optA', 'optB'].includes(state.renderMode) ? state.renderMode : '2d';
+      const keptDispatchFilter = DISPATCH_FILTERS.includes(state.dispatchFilter) ? state.dispatchFilter : 'all';
+      const keptConsoleSize = CONSOLE_SIZES.includes(state.consoleSize) ? state.consoleSize : 'std';
+      const keptDeskGauges = Boolean(state.deskGaugesCollapsed);
+      const keptDeskLog = Boolean(state.deskLogCollapsed);
       const keptWorlds = state.worldsSeeded || 0;
       const keptSeeds = state.earnedSeeds || 0;
       const keptBiome = state.worldBiome || 'valley';
@@ -4259,6 +4535,10 @@
       state.challengesWon = keptChals;
       state.uiTheme = keptTheme;
       state.renderMode = keptRenderMode;
+      state.dispatchFilter = keptDispatchFilter;
+      state.consoleSize = keptConsoleSize;
+      state.deskGaugesCollapsed = keptDeskGauges;
+      state.deskLogCollapsed = keptDeskLog;
       state.worldsSeeded = keptWorlds;
       state.earnedSeeds = keptSeeds;
       state.worldBiome = keptBiome;
@@ -7913,8 +8193,12 @@
       const keptPerks = Object.assign({}, state.perks || {});
       const keptMedals = Object.assign({}, state.medals || {});
       const keptChallengesWon = Object.assign({}, state.challengesWon || {});
-      const keptTheme = ['classic', 'obsidian', 'cobalt'].includes(state.uiTheme) ? state.uiTheme : 'classic';
+      const keptTheme = UI_THEMES.includes(state.uiTheme) ? state.uiTheme : 'dynamic';
       const keptRenderMode = ['2d', 'optA', 'optB'].includes(state.renderMode) ? state.renderMode : '2d';
+      const keptDispatchFilter = DISPATCH_FILTERS.includes(state.dispatchFilter) ? state.dispatchFilter : 'all';
+      const keptConsoleSize = CONSOLE_SIZES.includes(state.consoleSize) ? state.consoleSize : 'std';
+      const keptDeskGauges = Boolean(state.deskGaugesCollapsed);
+      const keptDeskLog = Boolean(state.deskLogCollapsed);
       const keptContractsDone = Number(state.contractsDone) || 0;
       const keptCrisesResolved = Number(state.crisesResolved) || 0;
       const keepLab = !!keptPerks['perk_lab'];
@@ -8008,6 +8292,10 @@
       state.challengesWon = keptChallengesWon;
       state.uiTheme = keptTheme;
       state.renderMode = keptRenderMode;
+      state.dispatchFilter = keptDispatchFilter;
+      state.consoleSize = keptConsoleSize;
+      state.deskGaugesCollapsed = keptDeskGauges;
+      state.deskLogCollapsed = keptDeskLog;
       state.contractsDone = keptContractsDone;
       state.crisesResolved = keptCrisesResolved;
       state.space = keptSpace;
@@ -8057,8 +8345,12 @@
       const nextPhotonic = Math.pow(2, nextUniv);
       const keptMedals = Object.assign({}, state.medals || {});
       const keptChallengesWon = Object.assign({}, state.challengesWon || {});
-      const keptTheme = ['classic', 'obsidian', 'cobalt'].includes(state.uiTheme) ? state.uiTheme : 'classic';
+      const keptTheme = UI_THEMES.includes(state.uiTheme) ? state.uiTheme : 'dynamic';
       const keptRenderMode = ['2d', 'optA', 'optB'].includes(state.renderMode) ? state.renderMode : '2d';
+      const keptDispatchFilter = DISPATCH_FILTERS.includes(state.dispatchFilter) ? state.dispatchFilter : 'all';
+      const keptConsoleSize = CONSOLE_SIZES.includes(state.consoleSize) ? state.consoleSize : 'std';
+      const keptDeskGauges = Boolean(state.deskGaugesCollapsed);
+      const keptDeskLog = Boolean(state.deskLogCollapsed);
       const keptReducedMotion = Boolean(state.reducedMotionUser);
       const keptOfflineModal = state.showOfflineModal !== false;
       const keptTotalElapsed = Number(state.totalElapsedSec) || 0;
@@ -8069,6 +8361,10 @@
       state.challengesWon = keptChallengesWon;
       state.uiTheme = keptTheme;
       state.renderMode = keptRenderMode;
+      state.dispatchFilter = keptDispatchFilter;
+      state.consoleSize = keptConsoleSize;
+      state.deskGaugesCollapsed = keptDeskGauges;
+      state.deskLogCollapsed = keptDeskLog;
       state.reducedMotionUser = keptReducedMotion;
       state.showOfflineModal = keptOfflineModal;
       state.totalElapsedSec = keptTotalElapsed;
@@ -8186,6 +8482,7 @@
     }
 
     function wipeSave() {
+      eraThemePreview = 0;
       try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
       writeMonotonicClock(Date.now());
       applyLoadedObject(createFreshState(), false);
@@ -8361,8 +8658,12 @@
         }
       }
       base.activeChallenge = (typeof obj.activeChallenge === 'string' && CHALLENGE_MAP[obj.activeChallenge]) ? obj.activeChallenge : '';
-      base.uiTheme = ['classic', 'obsidian', 'cobalt'].includes(obj.uiTheme) ? obj.uiTheme : 'classic';
+      base.uiTheme = UI_THEMES.includes(obj.uiTheme) ? obj.uiTheme : 'dynamic';
       base.renderMode = ['2d', 'optA', 'optB'].includes(obj.renderMode) ? obj.renderMode : '2d';
+      base.dispatchFilter = DISPATCH_FILTERS.includes(obj.dispatchFilter) ? obj.dispatchFilter : 'all';
+      base.consoleSize = CONSOLE_SIZES.includes(obj.consoleSize) ? obj.consoleSize : 'std';
+      if (obj.deskGaugesCollapsed !== undefined) base.deskGaugesCollapsed = Boolean(obj.deskGaugesCollapsed);
+      if (obj.deskLogCollapsed !== undefined) base.deskLogCollapsed = Boolean(obj.deskLogCollapsed);
 
       const baseRdUnlocked = base.highestSize >= 1 || base.plants.reduce((a, b) => a + b, 0) >= 5;
       base.techTree = {};
@@ -8644,6 +8945,7 @@
 
       state = base;
       inspectedColonyIdx = -1;
+      eraThemePreview = 0;
       ensureSpaceState();
       recomputeDerived();
       const loadMesa = getWorldBiome().id === 'mesa' ? 1.08 : 1.0;
@@ -9467,6 +9769,32 @@
           announceAlert('Universal Gridlight achieved! All observable baryonic matter transmuted into pure photonic radiance.');
           return finalizeCheat('Universal Gridlight Finale triggered (1.50e+53 kg converted to light)!');
         }
+        case 'cycle_era_theme': {
+          if (state.uiTheme !== 'dynamic') {
+            state.uiTheme = 'dynamic';
+            eraThemePreview = 1;
+          } else {
+            eraThemePreview = (eraThemePreview + 1) % 6;
+          }
+          const activeEra = getActiveCosmicEra();
+          const label = eraThemePreview === 0
+            ? `Dynamic Era Auto (${ERA_THEME_NAMES[activeEra]})`
+            : `Preview ${ERA_THEME_NAMES[eraThemePreview]}`;
+          saveGame(false);
+          logDispatch(`CHEAT: Console palette set to ${label}.`);
+          showToast(`🎨 ${label}`);
+          return true;
+        }
+        case 'cycle_console_width': {
+          const curSz = CONSOLE_SIZES.includes(state.consoleSize) ? state.consoleSize : 'std';
+          const nextSz = curSz === 'std' ? 'wide' : (curSz === 'wide' ? 'compact' : 'std');
+          state.consoleSize = nextSz;
+          saveGame(false);
+          const szLabel = nextSz === 'compact' ? 'Compact (388px)' : (nextSz === 'wide' ? 'Wide (516px)' : 'Standard (448px)');
+          logDispatch(`CHEAT: Console width preset switched to ${szLabel}.`);
+          showToast(`⇄ Console Width: ${szLabel}`);
+          return true;
+        }
         default:
           return false;
       }
@@ -9483,6 +9811,7 @@
       RD_BRANCHES, RD_TECH_NODES, RD_TECH_MAP, KARDASHEV_WONDERS, WONDER_MAP, CHALLENGE_MODES, CHALLENGE_MAP,
       COSMIC_SCALES, SPACE_COSMIC_SCALES, SOLAR_LUMINOSITY_W, EARTH_MASS_KG, SOLAR_MASS_KG, SPEED_OF_LIGHT_SQ,
       UNIVERSE_TOTAL_MATTER_KG, ANALYTICS_HIST_LEN,
+      UI_THEMES, DISPATCH_FILTERS, CONSOLE_SIZES, ERA_THEME_NAMES,
       getState: () => state,
       derived, live, visualEffects,
       calcSunlight, fmtMoney, fmtPower, fmtEnergy, fmtSpacePower, fmtSpaceEnergy, fmtMassKg, fmtPop, fmtDuration, fmtShares,
@@ -9493,7 +9822,9 @@
       isRdUnlocked, hasTech, getWorldKeystone, getOwnedTechCount, canBuyTechNode, buyTechNode,
       isWonderBuilt, getWonderCount, canUnlockWonder, buyKardashevWonder,
       togglePowerTreaty, runRivalSabotage, getEnvoyCost, sendSectorEnvoy, calcTreatyRevenuePerSec,
-      hasChallengeWon, getChallengesWonCount, startOrAbortChallenge, setUiTheme, setRenderMode,
+      hasChallengeWon, getChallengesWonCount, startOrAbortChallenge,
+      getActiveCosmicEra, getEraThemePreview, setUiTheme, setRenderMode,
+      setDispatchFilter, setConsoleSize, setDeskGaugesCollapsed, setDeskLogCollapsed,
       getEffectiveStockFee, sampleTelemetryPoint, sampleAnalyticsPoint,
       isMegaBuilt, isMegaActive, getMegaCost,
       isIntertieBuilt, isIntertieActive, getActiveIntertieCount, getIntertieMinSupplyKW, canEnergizeIntertie,
@@ -13012,8 +13343,8 @@ void main() {
     gl3dController = (() => {
       const hostEl = document.getElementById('gl-host');
       const camHudEl = document.getElementById('gl-cam-hud');
-      const camModeEl = document.getElementById('gl-cam-mode');
-      const camMsEl = document.getElementById('gl-cam-ms');
+      const sysDiagEl = document.getElementById('sys-renderer-diag');
+      const camPresetBtns = Array.from(document.querySelectorAll('[data-cam-preset]'));
       const camZOutBtn = document.getElementById('gl-cam-zout');
       const camZInBtn = document.getElementById('gl-cam-zin');
       const camResetBtn = document.getElementById('gl-cam-reset');
@@ -13034,6 +13365,8 @@ void main() {
         space:  { az: 0.0,  el: 0.44, dist: 44, tAz: 0.0,  tEl: 0.44, tDist: 44, minD: 20, maxD: 82, minEl: -0.35, maxEl: 1.25 },
         valley: { az: 0.04, el: 0.34, dist: 38, tAz: 0.04, tEl: 0.34, tDist: 38, minD: 20, maxD: 68, minEl: 0.10,  maxEl: 1.12 }
       };
+      let activePresetSpace = 'overview';
+      let activePresetValley = 'overview';
       let lastInSpace = null;
       let lastInspectedCol = -1;
       let altFly = 0;
@@ -13133,16 +13466,61 @@ void main() {
       }
       setTimeout(tryUpgradeToOfficialThree, 40);
 
-      function resetCamera() {
+      function syncCamPresetButtons() {
+        for (let i = 0; i < camPresetBtns.length; i++) {
+          const btn = camPresetBtns[i];
+          const isSpaceBtn = btn.classList.contains('cam-space-only');
+          const actId = isSpaceBtn ? activePresetSpace : activePresetValley;
+          btn.classList.toggle('active', btn.dataset.camPreset === actId);
+        }
+      }
+
+      function applyCamPreset(presetId) {
         const st = GL.getState();
         const inSp = GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space';
-        const cs = inSp ? camState.space : camState.valley;
-        cs.tAz = inSp ? 0.0 : 0.04;
-        cs.tEl = inSp ? 0.44 : 0.34;
-        cs.tDist = inSp ? 44 : 38;
+        const allowed = inSp ? ['overview', 'hub', 'frontline'] : ['overview', 'city', 'grid'];
+        if (!allowed.includes(presetId)) return false;
+        if (inSp) {
+          const cs = camState.space;
+          if (presetId === 'hub') {
+            cs.tAz = -0.28; cs.tEl = 0.32; cs.tDist = 28;
+            activePresetSpace = 'hub';
+          } else if (presetId === 'frontline') {
+            cs.tAz = 0.32; cs.tEl = 0.26; cs.tDist = 30;
+            activePresetSpace = 'frontline';
+          } else {
+            cs.tAz = 0.0; cs.tEl = 0.44; cs.tDist = 44;
+            activePresetSpace = 'overview';
+          }
+        } else {
+          const cs = camState.valley;
+          if (presetId === 'city') {
+            cs.tAz = 0.24; cs.tEl = 0.24; cs.tDist = 27;
+            activePresetValley = 'city';
+          } else if (presetId === 'grid') {
+            cs.tAz = -0.34; cs.tEl = 0.42; cs.tDist = 31;
+            activePresetValley = 'grid';
+          } else {
+            cs.tAz = 0.04; cs.tEl = 0.34; cs.tDist = 38;
+            activePresetValley = 'overview';
+          }
+        }
+        softFrameAccum = 99;
+        syncCamPresetButtons();
+        return true;
+      }
+
+      function resetCamera() {
+        applyCamPreset('overview');
       }
       resetCamera3DFn = resetCamera;
       if (camResetBtn) camResetBtn.addEventListener('click', (e) => { e.stopPropagation(); resetCamera(); });
+      for (let i = 0; i < camPresetBtns.length; i++) {
+        camPresetBtns[i].addEventListener('click', (e) => {
+          e.stopPropagation();
+          applyCamPreset(camPresetBtns[i].dataset.camPreset);
+        });
+      }
 
       function setVisible(on) {
         if (isVisible === on) return;
@@ -13150,6 +13528,12 @@ void main() {
         if (hostEl) hostEl.classList.toggle('active', on);
         if (camHudEl) camHudEl.classList.toggle('show', on);
         if (paneEl) paneEl.classList.toggle('gl-3d-active', on);
+        if (!on && sysDiagEl) {
+          const curM = GL.getState().renderMode || '2d';
+          sysDiagEl.textContent = curM === 'optA'
+            ? `Engine: Hybrid (2D Valley · ${backendName} standby)`
+            : 'Engine: 2D Canvas Schematic';
+        }
       }
 
       gl3dResizeHook = (w, h, ratio) => {
@@ -14344,15 +14728,10 @@ void main() {
         hudUpdateAccum += stepDt;
         if (hudUpdateAccum >= 0.35) {
           hudUpdateAccum = 0;
-          if (camModeEl) {
-            if (cw < 540) {
-              camModeEl.textContent = rMode === 'optA' ? 'OPT A · 3D' : 'OPT B · 3D';
-            } else {
-              const tag = rMode === 'optA' ? 'OPT A · 3D ORRERY' : (inSpaceView ? 'OPT B · 3D SPACE' : 'OPT B · 3D VALLEY');
-              camModeEl.textContent = `${tag} (${backendName}) · Drag / Zoom`;
-            }
+          if (sysDiagEl) {
+            const viewLabel = inSpaceView ? '3D Space Orrery' : '3D Valley Diorama';
+            sysDiagEl.textContent = `Engine: ${backendName} (${viewLabel}) · ${smoothFrameMs.toFixed(1)} ms`;
           }
-          if (camMsEl) camMsEl.textContent = `${smoothFrameMs.toFixed(1)} ms`;
         }
       }
 
@@ -14362,6 +14741,10 @@ void main() {
         const cs = inSp ? camState.space : camState.valley;
         cs.tAz -= dx * 0.0065;
         cs.tEl = Math.max(cs.minEl, Math.min(cs.maxEl, cs.tEl + dy * 0.0055));
+        if (inSp) activePresetSpace = '';
+        else activePresetValley = '';
+        softFrameAccum = 99;
+        syncCamPresetButtons();
       }
 
       function zoomBy(deltaY) {
@@ -14370,6 +14753,10 @@ void main() {
         const cs = inSp ? camState.space : camState.valley;
         const factor = deltaY > 0 ? 1.09 : 0.91;
         cs.tDist = Math.max(cs.minD, Math.min(cs.maxD, cs.tDist * factor));
+        if (inSp) activePresetSpace = '';
+        else activePresetValley = '';
+        softFrameAccum = 99;
+        syncCamPresetButtons();
       }
 
       function zoomByScale(scaleFactor) {
@@ -14378,6 +14765,10 @@ void main() {
         const inSp = GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space';
         const cs = inSp ? camState.space : camState.valley;
         cs.tDist = Math.max(cs.minD, Math.min(cs.maxD, cs.tDist * scaleFactor));
+        if (inSp) activePresetSpace = '';
+        else activePresetValley = '';
+        softFrameAccum = 99;
+        syncCamPresetButtons();
       }
 
       if (camZOutBtn) camZOutBtn.addEventListener('click', (e) => { e.stopPropagation(); zoomBy(120); });
@@ -14391,6 +14782,7 @@ void main() {
         orbitBy,
         zoomBy,
         zoomByScale,
+        applyCamPreset,
         resetCamera,
         getBackendName: () => backendName
       };
@@ -15044,8 +15436,17 @@ void main() {
       planetsTabSwitcher: document.getElementById('planets-tab-switcher'),
       planetsLabBonusTag: document.getElementById('planets-lab-bonus-tag'),
       btnTuneAllColonies: document.getElementById('btn-tune-all-colonies'),
+      plantsSection: document.getElementById('plants-section'),
+      gridAnalyticsSection: document.getElementById('grid-analytics-section'),
+      dispatchSubnav: document.getElementById('dispatch-subnav'),
+      dispatchFilterEmpty: document.getElementById('dispatch-filter-empty'),
       sysRenderDesc: document.getElementById('sys-render-desc'),
+      sysRendererDiag: document.getElementById('sys-renderer-diag'),
       sysThemeDesc: document.getElementById('sys-theme-desc'),
+      sysWidthDesc: document.getElementById('sys-width-desc'),
+      btnDeskGauges: document.getElementById('btn-desk-gauges'),
+      btnDeskLog: document.getElementById('btn-desk-log'),
+      btnConsoleWidth: document.getElementById('btn-console-width'),
       autoStatusBadge: document.getElementById('auto-status-badge')
     };
 
@@ -15866,8 +16267,12 @@ void main() {
     }
     if (dispatchLogEl) {
       dispatchLogEl.addEventListener('click', () => {
-        if (window.innerWidth <= 960) {
+        const isMob = window.innerWidth <= 900 || (window.innerWidth <= 960 && window.innerHeight <= 520);
+        if (isMob) {
           dispatchLogEl.classList.toggle('mob-expanded');
+        } else if (GL.getState().deskLogCollapsed) {
+          GL.setDeskLogCollapsed(false);
+          syncConsoleLayoutUI();
         }
       });
     }
@@ -16624,40 +17029,162 @@ void main() {
       cobalt: 'Cobalt: Deep substation navy-blue & crisp telemetry accents'
     });
     let lastAppliedTheme = '';
+    let lastAppliedEra = 0;
+    let lastAppliedPreview = -1;
     function syncThemeUI() {
-      const cur = GL.getState().uiTheme || 'classic';
-      if (cur !== lastAppliedTheme) {
+      const rawTheme = GL.getState().uiTheme;
+      const previewEra = GL.getEraThemePreview();
+      const cur = previewEra > 0 ? 'dynamic' : (GL.UI_THEMES.includes(rawTheme) ? rawTheme : 'dynamic');
+      const eraNum = GL.getActiveCosmicEra();
+      const eraAttr = 'era' + eraNum;
+      if (
+        cur !== lastAppliedTheme ||
+        eraNum !== lastAppliedEra ||
+        document.body.dataset.theme !== cur ||
+        document.body.dataset.era !== eraAttr
+      ) {
         lastAppliedTheme = cur;
+        lastAppliedEra = eraNum;
         document.body.dataset.theme = cur;
+        document.body.dataset.era = eraAttr;
         document.querySelectorAll('[data-ui-theme]').forEach((b) => b.classList.toggle('active', b.dataset.uiTheme === cur));
       }
-      if (els.sysThemeDesc) {
+      if (els.sysThemeDesc && (previewEra !== lastAppliedPreview || cur === 'dynamic')) {
+        lastAppliedPreview = previewEra;
+        if (cur === 'dynamic') {
+          const eraTitle = GL.ERA_THEME_NAMES[eraNum] || GL.ERA_THEME_NAMES[1];
+          els.sysThemeDesc.textContent = previewEra > 0
+            ? `Dynamic Era (Preview: ${eraTitle})`
+            : `Dynamic Era (${eraTitle})`;
+        } else {
+          els.sysThemeDesc.textContent = THEME_DESCS[cur] || THEME_DESCS.classic;
+        }
+      } else if (els.sysThemeDesc && cur !== 'dynamic') {
         els.sysThemeDesc.textContent = THEME_DESCS[cur] || THEME_DESCS.classic;
       }
     }
     document.querySelectorAll('[data-ui-theme]').forEach((btn) => {
       btn.addEventListener('click', () => {
         if (GL.setUiTheme(btn.dataset.uiTheme)) {
+          lastAppliedTheme = '';
           syncThemeUI();
           updateConsoleDOM(true);
         }
       });
     });
 
+    const WIDTH_DESCS = Object.assign(Object.create(null), {
+      compact: 'Compact (388px): Maximizes 2D/3D diorama canvas on wide displays (≥1180px)',
+      std: 'Standard (448px): Balanced diorama & dispatch layout on wide displays (≥1180px)',
+      wide: 'Wide (516px): Expanded operator cards & telemetry on wide displays (≥1180px)'
+    });
+    const WIDTH_SHORT = Object.assign(Object.create(null), {
+      compact: 'Cmp ⇄',
+      std: 'Std ⇄',
+      wide: 'Wide ⇄'
+    });
+    let lastConsoleSize = '';
+    let lastDeskGauges = null;
+    let lastDeskLog = null;
+    function syncConsoleLayoutUI() {
+      const st = GL.getState();
+      const sz = GL.CONSOLE_SIZES.includes(st.consoleSize) ? st.consoleSize : 'std';
+      if (sz !== lastConsoleSize || document.body.dataset.consoleSize !== sz) {
+        const hadPrev = lastConsoleSize !== '';
+        const szChanged = sz !== lastConsoleSize;
+        lastConsoleSize = sz;
+        document.body.dataset.consoleSize = sz;
+        document.querySelectorAll('[data-console-size]').forEach((b) => b.classList.toggle('active', b.dataset.consoleSize === sz));
+        if (els.btnConsoleWidth) els.btnConsoleWidth.textContent = WIDTH_SHORT[sz] || 'Std ⇄';
+        if (els.sysWidthDesc) els.sysWidthDesc.textContent = WIDTH_DESCS[sz] || WIDTH_DESCS.std;
+        if (hadPrev && szChanged) window.dispatchEvent(new Event('resize'));
+      }
+      const gCol = Boolean(st.deskGaugesCollapsed);
+      if (gCol !== lastDeskGauges || document.body.classList.contains('desk-gauges-collapsed') !== gCol) {
+        lastDeskGauges = gCol;
+        document.body.classList.toggle('desk-gauges-collapsed', gCol);
+        if (els.btnDeskGauges) {
+          els.btnDeskGauges.classList.toggle('active', gCol);
+          els.btnDeskGauges.setAttribute('aria-pressed', gCol ? 'true' : 'false');
+          els.btnDeskGauges.textContent = gCol ? 'Gauges ▸' : 'Gauges ▾';
+        }
+      }
+      const lCol = Boolean(st.deskLogCollapsed);
+      if (lCol !== lastDeskLog || document.body.classList.contains('desk-log-collapsed') !== lCol) {
+        lastDeskLog = lCol;
+        document.body.classList.toggle('desk-log-collapsed', lCol);
+        if (els.btnDeskLog) {
+          els.btnDeskLog.classList.toggle('active', lCol);
+          els.btnDeskLog.setAttribute('aria-pressed', lCol ? 'true' : 'false');
+          els.btnDeskLog.textContent = lCol ? 'Log ▸' : 'Log ▾';
+        }
+      }
+    }
+
+    if (els.btnDeskGauges) {
+      els.btnDeskGauges.addEventListener('click', () => {
+        GL.setDeskGaugesCollapsed(!GL.getState().deskGaugesCollapsed);
+        syncConsoleLayoutUI();
+      });
+    }
+    if (els.btnDeskLog) {
+      els.btnDeskLog.addEventListener('click', () => {
+        GL.setDeskLogCollapsed(!GL.getState().deskLogCollapsed);
+        syncConsoleLayoutUI();
+      });
+    }
+    if (els.btnConsoleWidth) {
+      els.btnConsoleWidth.addEventListener('click', () => {
+        const curSz = GL.CONSOLE_SIZES.includes(GL.getState().consoleSize) ? GL.getState().consoleSize : 'std';
+        const nextSz = curSz === 'std' ? 'wide' : (curSz === 'wide' ? 'compact' : 'std');
+        if (GL.setConsoleSize(nextSz)) {
+          syncConsoleLayoutUI();
+          updateConsoleDOM(true);
+        }
+      });
+    }
+    document.querySelectorAll('[data-console-size]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (GL.setConsoleSize(btn.dataset.consoleSize)) {
+          syncConsoleLayoutUI();
+          updateConsoleDOM(true);
+        }
+      });
+    });
+    document.querySelectorAll('[data-dispatch-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const fid = btn.dataset.dispatchFilter;
+        if (!GL.DISPATCH_FILTERS.includes(fid)) return;
+        const st = GL.getState();
+        if (!st.tutorialDone) return;
+        if (GL.setDispatchFilter(fid)) {
+          const cBody = document.querySelector('.console-body');
+          if (cBody) cBody.scrollTop = 0;
+          updateConsoleDOM(true);
+        }
+      });
+    });
+
     const RENDER_MODE_DESCS = Object.assign(Object.create(null), {
-      '2d': '2D: Classic painterly canvas for Planet Valley & Sector Map',
-      optA: '3D Space (Opt A): 2D Painterly Planet Valley + Three.js 3D Space Orrery',
-      optB: 'Full 3D (Opt B): Three.js 3D Diorama Valley + 3D Space Orrery'
+      '2d': '2D Schematic: Classic painterly canvas for Planet Valley & Sector Map',
+      optA: 'Hybrid (2D Valley + 3D Space): 2D Painterly Valley + Three.js 3D Space Orrery',
+      optB: '3D Diorama: Full Three.js 3D Valley Diorama + 3D Space Orrery'
     });
     let lastAppliedRenderMode = '';
     function syncRenderModeUI() {
       const cur = GL.getState().renderMode || '2d';
-      if (cur !== lastAppliedRenderMode) {
+      if (cur !== lastAppliedRenderMode || document.body.dataset.renderMode !== cur) {
         lastAppliedRenderMode = cur;
         document.body.dataset.renderMode = cur;
         document.querySelectorAll('[data-render-mode]').forEach((b) => {
           b.classList.toggle('active', b.dataset.renderMode === cur);
         });
+        const glHost = document.getElementById('gl-host');
+        if (els.sysRendererDiag && (!glHost || !glHost.classList.contains('active'))) {
+          els.sysRendererDiag.textContent = cur === 'optA'
+            ? 'Engine: Hybrid (2D Valley · 3D Space standby)'
+            : 'Engine: 2D Canvas Schematic';
+        }
       }
       if (els.sysRenderDesc) {
         els.sysRenderDesc.textContent = RENDER_MODE_DESCS[cur] || RENDER_MODE_DESCS['2d'];
@@ -16677,14 +17204,14 @@ void main() {
       if (mode === 'optA') {
         if (GL.isSpaceUnlocked()) {
           if (GL.ensureSpaceState().viewMode !== 'space') setViewModeUI('space');
-          if (showFeedback) GL.showToast('Option A: 3D Space Orrery active (Zoom to Planet keeps 2D Valley).');
+          if (showFeedback) GL.showToast('Hybrid Mode: 3D Space Orrery active (Zoom to Planet uses 2D Valley).');
         } else if (showFeedback) {
-          GL.showToast('Option A (3D Space + 2D Valley) set — use 🛠️ Test → 🚀 Space Empire to preview Space, or try B · Full 3D!');
+          GL.showToast('Hybrid Mode (2D Valley + 3D Space) active — switch to 3D for 3D Valley Diorama!');
         }
       } else if (mode === 'optB') {
-        if (showFeedback) GL.showToast('Option B: Full 3D Valley + Space active — drag to orbit, wheel to zoom!');
+        if (showFeedback) GL.showToast('3D Diorama active — drag to orbit, wheel to zoom, or pick a camera preset!');
       } else if (showFeedback) {
-        GL.showToast('Classic 2D Painterly Canvas active.');
+        GL.showToast('2D Schematic Canvas active.');
       }
       updateHUD();
       updateConsoleDOM(true);
@@ -16889,6 +17416,7 @@ void main() {
       const isSpace = spaceUnlocked && st.space && st.space.viewMode === 'space';
 
       syncThemeUI();
+      syncConsoleLayoutUI();
       syncRenderModeUI();
       syncSpaceModeUI();
 
@@ -17312,6 +17840,18 @@ void main() {
           }
         }
 
+        const rawDispatchFilter = GL.DISPATCH_FILTERS.includes(st.dispatchFilter) ? st.dispatchFilter : 'all';
+        const effFilter = !st.tutorialDone ? 'all' : rawDispatchFilter;
+        if (els.dispatchSubnav) {
+          els.dispatchSubnav.style.display = st.tutorialDone ? 'flex' : 'none';
+          const pills = els.dispatchSubnav.querySelectorAll('[data-dispatch-filter]');
+          for (let i = 0; i < pills.length; i++) {
+            const isAct = pills[i].dataset.dispatchFilter === effFilter;
+            pills[i].classList.toggle('active', isAct);
+            pills[i].setAttribute('aria-pressed', isAct ? 'true' : 'false');
+          }
+        }
+
         const ownedPlantsTotal = st.plants.reduce((a, b) => a + b, 0);
         const showVolt = st.highestSize >= 1 || ownedPlantsTotal >= 1;
         const showCap = st.highestSize >= 2;
@@ -17320,8 +17860,10 @@ void main() {
         const showExp = st.highestSize >= 2;
         const showMaint = st.highestSize >= 1 || ownedPlantsTotal >= 2;
         const showOp = !!st.upgrades['auto_plants'];
+        const canShowTuning = showVolt || showCap || showBatMode || showLab || showExp || showMaint || showOp;
+        const visTuning = canShowTuning && (effFilter === 'all' || effFilter === 'ops');
 
-        els.gridTuningSection.style.display = (showVolt || showCap || showBatMode || showLab || showExp || showMaint || showOp) ? 'block' : 'none';
+        els.gridTuningSection.style.display = visTuning ? 'block' : 'none';
         els.tuneVoltageRow.style.display = showVolt ? 'flex' : 'none';
         els.tuneCapRow.style.display = showCap ? 'flex' : 'none';
         els.tuneBatteryRow.style.display = showBatMode ? 'flex' : 'none';
@@ -17433,8 +17975,9 @@ void main() {
 
         const cObj = st.contract || { active: false, cooldownSec: 0, secLeft: 0, brownoutSec: 0 };
         const showContract = st.tutorialDone && st.highestSize >= 1 && (derived.avgSupplyKW >= 1.5 || cObj.active || (st.contractsDone || 0) > 0);
-        els.contractSection.style.display = showContract ? 'block' : 'none';
-        if (showContract) {
+        const visContract = showContract && (effFilter === 'all' || effFilter === 'ops' || Boolean(cObj.active));
+        els.contractSection.style.display = visContract ? 'block' : 'none';
+        if (visContract) {
           const offer = GL.getContractOffer();
           const surgePct = Math.round(offer.tier.surge * 100);
           els.contractName.textContent = offer.tier.name;
@@ -17480,8 +18023,9 @@ void main() {
 
         const anyTieBuilt = GL.INTERTIE_TOWNS.some((t) => GL.isIntertieBuilt(t.id));
         const showInterties = st.highestSize >= 2 || anyTieBuilt;
-        els.intertieSection.style.display = showInterties ? 'block' : 'none';
-        if (showInterties) {
+        const visInterties = showInterties && (effFilter === 'all' || effFilter === 'projects');
+        els.intertieSection.style.display = visInterties ? 'block' : 'none';
+        if (visInterties) {
           els.intertieLoadTag.textContent = derived.intertieLoadKW > 0
             ? `Export: ${GL.fmtPower(derived.intertieLoadKW)}`
             : '0 W export';
@@ -17543,8 +18087,9 @@ void main() {
 
         const anyMegaBuilt = GL.MEGA_PROJECTS.some((m) => GL.isMegaBuilt(m.id));
         const showMega = st.highestSize >= 2 || anyMegaBuilt;
-        els.megaSection.style.display = showMega ? 'block' : 'none';
-        if (showMega) {
+        const visMega = showMega && (effFilter === 'all' || effFilter === 'projects');
+        els.megaSection.style.display = visMega ? 'block' : 'none';
+        if (visMega) {
           els.megaLoadTag.textContent = derived.megaLoadKW > 0
             ? `Draw: ${GL.fmtPower(derived.megaLoadKW, true)}`
             : '0 W draw';
@@ -17593,10 +18138,11 @@ void main() {
           }
         }
 
+        const showRd = GL.isRdUnlocked() || GL.getOwnedTechCount() > 0;
+        const visRd = showRd && (effFilter === 'all' || effFilter === 'tech');
         if (els.rdTreeSection) {
-          const showRd = GL.isRdUnlocked() || GL.getOwnedTechCount() > 0;
-          els.rdTreeSection.style.display = showRd ? 'block' : 'none';
-          if (showRd) {
+          els.rdTreeSection.style.display = visRd ? 'block' : 'none';
+          if (visRd) {
             const labBank = Number(st.labValue) || 0;
             if (els.rdBankTag) els.rdBankTag.textContent = `${GL.fmtMoney(labBank)} Lab`;
             const ownedCnt = GL.getOwnedTechCount();
@@ -17632,7 +18178,8 @@ void main() {
         }
 
         const top10 = availUpgrades.slice(0, 10);
-        els.upgradesSection.style.display = top10.length > 0 ? 'block' : 'none';
+        const visUpgrades = top10.length > 0 && (effFilter === 'all' || effFilter === 'tech');
+        els.upgradesSection.style.display = visUpgrades ? 'block' : 'none';
         els.upgradesSubcount.textContent = availUpgrades.length > 10
           ? `Showing 10 of ${availUpgrades.length}`
           : `${top10.length} available`;
@@ -17807,7 +18354,22 @@ void main() {
         } else {
           els.plantsHorizonNote.style.display = 'none';
         }
-        updateGridAnalyticsUI();
+        const visPlants = effFilter === 'all' || effFilter === 'plants';
+        if (els.plantsSection) els.plantsSection.style.display = visPlants ? 'block' : 'none';
+        const visAnalytics = effFilter === 'all' || effFilter === 'ops';
+        if (els.gridAnalyticsSection) els.gridAnalyticsSection.style.display = visAnalytics ? 'block' : 'none';
+        if (visAnalytics) updateGridAnalyticsUI();
+
+        if (els.dispatchFilterEmpty) {
+          let emptyNote = '';
+          if (effFilter === 'tech' && !visUpgrades && !visRd) {
+            emptyNote = 'All currently unlocked Upgrades & R&D Lab nodes have been acquired.';
+          } else if (effFilter === 'projects' && !visInterties && !visMega) {
+            emptyNote = 'Regional Interties & Skyline Mega-Projects unlock at Town (250 people).';
+          }
+          els.dispatchFilterEmpty.textContent = emptyNote;
+          els.dispatchFilterEmpty.style.display = emptyNote ? 'block' : 'none';
+        }
       }
 
       if (activeTab === 'policy' || force) {
@@ -19164,7 +19726,10 @@ void main() {
 
     function setCheatPanelOpen(on) {
       cheatPanelOpen = !!on;
-      if (cheatPanelOpen && watchMode) setWatchMode(false);
+      if (cheatPanelOpen) {
+        document.body.classList.add('cheat-unlocked');
+        if (watchMode) setWatchMode(false);
+      }
       if (cheatPanelEl) cheatPanelEl.classList.toggle('open', cheatPanelOpen);
       if (btnCheatToggle) {
         btnCheatToggle.classList.toggle('active', cheatPanelOpen);
@@ -19261,6 +19826,8 @@ void main() {
     });
 
     GL.loadGame();
+    syncThemeUI();
+    syncConsoleLayoutUI();
     syncRenderModeUI();
     syncBuyModeButtons();
     syncSpaceModeUI();
