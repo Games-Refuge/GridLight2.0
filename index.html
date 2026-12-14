@@ -8482,6 +8482,7 @@
     }
 
     function wipeSave() {
+      eraThemePreview = 0;
       try { localStorage.removeItem(SAVE_KEY); } catch (_) {}
       writeMonotonicClock(Date.now());
       applyLoadedObject(createFreshState(), false);
@@ -8944,6 +8945,7 @@
 
       state = base;
       inspectedColonyIdx = -1;
+      eraThemePreview = 0;
       ensureSpaceState();
       recomputeDerived();
       const loadMesa = getWorldBiome().id === 'mesa' ? 1.08 : 1.0;
@@ -13476,6 +13478,8 @@ void main() {
       function applyCamPreset(presetId) {
         const st = GL.getState();
         const inSp = GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space';
+        const allowed = inSp ? ['overview', 'hub', 'frontline'] : ['overview', 'city', 'grid'];
+        if (!allowed.includes(presetId)) return false;
         if (inSp) {
           const cs = camState.space;
           if (presetId === 'hub') {
@@ -13503,6 +13507,7 @@ void main() {
         }
         softFrameAccum = 99;
         syncCamPresetButtons();
+        return true;
       }
 
       function resetCamera() {
@@ -17031,11 +17036,17 @@ void main() {
       const previewEra = GL.getEraThemePreview();
       const cur = previewEra > 0 ? 'dynamic' : (GL.UI_THEMES.includes(rawTheme) ? rawTheme : 'dynamic');
       const eraNum = GL.getActiveCosmicEra();
-      if (cur !== lastAppliedTheme || eraNum !== lastAppliedEra) {
+      const eraAttr = 'era' + eraNum;
+      if (
+        cur !== lastAppliedTheme ||
+        eraNum !== lastAppliedEra ||
+        document.body.dataset.theme !== cur ||
+        document.body.dataset.era !== eraAttr
+      ) {
         lastAppliedTheme = cur;
         lastAppliedEra = eraNum;
         document.body.dataset.theme = cur;
-        document.body.dataset.era = 'era' + eraNum;
+        document.body.dataset.era = eraAttr;
         document.querySelectorAll('[data-ui-theme]').forEach((b) => b.classList.toggle('active', b.dataset.uiTheme === cur));
       }
       if (els.sysThemeDesc && (previewEra !== lastAppliedPreview || cur === 'dynamic')) {
@@ -17078,17 +17089,18 @@ void main() {
     function syncConsoleLayoutUI() {
       const st = GL.getState();
       const sz = GL.CONSOLE_SIZES.includes(st.consoleSize) ? st.consoleSize : 'std';
-      if (sz !== lastConsoleSize) {
+      if (sz !== lastConsoleSize || document.body.dataset.consoleSize !== sz) {
         const hadPrev = lastConsoleSize !== '';
+        const szChanged = sz !== lastConsoleSize;
         lastConsoleSize = sz;
         document.body.dataset.consoleSize = sz;
         document.querySelectorAll('[data-console-size]').forEach((b) => b.classList.toggle('active', b.dataset.consoleSize === sz));
         if (els.btnConsoleWidth) els.btnConsoleWidth.textContent = WIDTH_SHORT[sz] || 'Std ⇄';
         if (els.sysWidthDesc) els.sysWidthDesc.textContent = WIDTH_DESCS[sz] || WIDTH_DESCS.std;
-        if (hadPrev) window.dispatchEvent(new Event('resize'));
+        if (hadPrev && szChanged) window.dispatchEvent(new Event('resize'));
       }
       const gCol = Boolean(st.deskGaugesCollapsed);
-      if (gCol !== lastDeskGauges) {
+      if (gCol !== lastDeskGauges || document.body.classList.contains('desk-gauges-collapsed') !== gCol) {
         lastDeskGauges = gCol;
         document.body.classList.toggle('desk-gauges-collapsed', gCol);
         if (els.btnDeskGauges) {
@@ -17098,7 +17110,7 @@ void main() {
         }
       }
       const lCol = Boolean(st.deskLogCollapsed);
-      if (lCol !== lastDeskLog) {
+      if (lCol !== lastDeskLog || document.body.classList.contains('desk-log-collapsed') !== lCol) {
         lastDeskLog = lCol;
         document.body.classList.toggle('desk-log-collapsed', lCol);
         if (els.btnDeskLog) {
@@ -17142,11 +17154,9 @@ void main() {
     document.querySelectorAll('[data-dispatch-filter]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const fid = btn.dataset.dispatchFilter;
+        if (!GL.DISPATCH_FILTERS.includes(fid)) return;
         const st = GL.getState();
-        if (!st.tutorialDone && fid !== 'all') {
-          st.tutorialDone = true;
-          setTutorialFocus(null);
-        }
+        if (!st.tutorialDone) return;
         if (GL.setDispatchFilter(fid)) {
           const cBody = document.querySelector('.console-body');
           if (cBody) cBody.scrollTop = 0;
@@ -17163,7 +17173,7 @@ void main() {
     let lastAppliedRenderMode = '';
     function syncRenderModeUI() {
       const cur = GL.getState().renderMode || '2d';
-      if (cur !== lastAppliedRenderMode) {
+      if (cur !== lastAppliedRenderMode || document.body.dataset.renderMode !== cur) {
         lastAppliedRenderMode = cur;
         document.body.dataset.renderMode = cur;
         document.querySelectorAll('[data-render-mode]').forEach((b) => {
@@ -17833,6 +17843,7 @@ void main() {
         const rawDispatchFilter = GL.DISPATCH_FILTERS.includes(st.dispatchFilter) ? st.dispatchFilter : 'all';
         const effFilter = !st.tutorialDone ? 'all' : rawDispatchFilter;
         if (els.dispatchSubnav) {
+          els.dispatchSubnav.style.display = st.tutorialDone ? 'flex' : 'none';
           const pills = els.dispatchSubnav.querySelectorAll('[data-dispatch-filter]');
           for (let i = 0; i < pills.length; i++) {
             const isAct = pills[i].dataset.dispatchFilter === effFilter;
