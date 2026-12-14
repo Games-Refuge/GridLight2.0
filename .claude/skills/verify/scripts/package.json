@@ -1,0 +1,9 @@
+{
+  "name": "gridlight-verify-harness",
+  "private": true,
+  "type": "module",
+  "description": "Playwright harness for the verify skill. Pinned to 1.61.0 because its Chromium (revision 1228) is already in ~/Library/Caches/ms-playwright.",
+  "dependencies": {
+    "playwright": "1.61.0"
+  }
+}
