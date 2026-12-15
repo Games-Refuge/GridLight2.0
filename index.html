@@ -1307,6 +1307,37 @@
       display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-mono); font-size: 10px; color: var(--text-secondary);
     }
     .tel-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+    }
+    .analytics-panel {
+      background: var(--bg-panel); border: 1px solid var(--border-bevel);
+      border-radius: 6px; padding: 8px 10px; display: flex; flex-direction: column; gap: 7px;
+    }
+    .spark-block { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .spark-head-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      height: 15px; line-height: 15px; font-family: var(--font-mono); font-size: 10px;
+      color: var(--text-secondary); font-variant-numeric: tabular-nums;
+      white-space: nowrap; overflow: hidden;
+    }
+    .spark-legend-pair {
+      display: inline-flex; align-items: center; gap: 7px; min-width: 0;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .spark-swatch-solid {
+      display: inline-block; width: 10px; height: 2.5px; border-radius: 1px;
+      margin-right: 3px; vertical-align: middle;
+    }
+    .spark-swatch-dash {
+      display: inline-block; width: 10px; height: 0;
+      border-top: 2.5px dashed currentColor; margin-right: 3px; vertical-align: middle;
+    }
+    .spark-canvas {
+      display: block; width: 100%; height: 46px;
+      background: var(--bg-well); border: 1px solid rgba(255, 245, 220, 0.08); border-radius: 4px;
+    }
     .challenge-card {
       background: var(--bg-panel); border: 1px solid var(--border-bevel);
       border-radius: 6px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -1553,6 +1584,7 @@
       </div>
       <div id="scene-hint">Click or hold the valley or city to crank the dynamo (+1 kWh)</div>
       <div id="event-toast" role="status" aria-live="polite"></div>
+      <div id="sr-alert-region" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
     </main>
 
     <aside id="console" aria-label="Grid Operator Console">
@@ -1615,6 +1647,7 @@
             <button type="button" class="cheat-btn" data-cheat="fill_bat">Fill Bat &amp; Tune</button>
             <button type="button" class="cheat-btn" data-cheat="time_1m">+1m</button>
             <button type="button" class="cheat-btn" data-cheat="time_15m">+15m</button>
+            <button type="button" class="cheat-btn" data-cheat="sim_offline_1h" title="Simulate a 1-hour offline shift and open the Welcome-Back Shift Report modal">⏱️ +1h Shift Modal</button>
             <button type="button" class="cheat-btn" data-cheat="toggle_day">Noon/Night</button>
             <button type="button" class="cheat-btn" data-cheat="spawn_orb">⚡ Ball Orb</button>
             <button type="button" class="cheat-btn" data-cheat="spawn_crisis">⚠️ Crisis</button>
@@ -1635,6 +1668,7 @@
             <button type="button" class="cheat-btn space" data-cheat="space_win">⚔️ Win Sector</button>
             <button type="button" class="cheat-btn space" data-cheat="wonders_ready">🌌 Wonders Ready</button>
             <button type="button" class="cheat-btn preset" data-cheat="win_challenge">🏆 Win Challenge</button>
+            <button type="button" class="cheat-btn space" data-cheat="test_universe_win" title="Transmute 100% of observable universal matter into light to test Universal Gridlight Finale">🌌 Test Finale</button>
           </div>
         </div>
       </section>
@@ -1822,35 +1856,35 @@
         </div>
       </section>
 
-      <nav class="console-tabs" aria-label="Console Sections">
-        <button class="tab-btn planet-only active" type="button" data-tab="grid">
+      <nav class="console-tabs" role="tablist" aria-label="Console Sections">
+        <button id="tabbtn-grid" class="tab-btn planet-only active" type="button" role="tab" aria-selected="true" aria-controls="tab-grid" tabindex="0" data-tab="grid">
           Dispatch <span id="upg-count-badge" class="tab-badge">0</span>
         </button>
-        <button class="tab-btn space-only" type="button" data-tab="space-sector">
+        <button id="tabbtn-space-sector" class="tab-btn space-only" type="button" role="tab" aria-selected="false" aria-controls="tab-space-sector" tabindex="-1" data-tab="space-sector">
           Sector <span id="space-event-badge" class="tab-badge">!</span>
         </button>
-        <button class="tab-btn space-only" type="button" data-tab="space-swarm">
+        <button id="tabbtn-space-swarm" class="tab-btn space-only" type="button" role="tab" aria-selected="false" aria-controls="tab-space-swarm" tabindex="-1" data-tab="space-swarm">
           Swarm <span id="space-swarm-badge" class="tab-badge">Go</span>
         </button>
-        <button class="tab-btn" type="button" data-tab="policy">
+        <button id="tabbtn-policy" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-policy" tabindex="-1" data-tab="policy">
           Policy <span id="policy-open-badge" class="tab-badge">1</span>
         </button>
-        <button class="tab-btn" type="button" data-tab="market">
+        <button id="tabbtn-market" class="tab-btn" type="button" role="tab" aria-selected="false" aria-controls="tab-market" tabindex="-1" data-tab="market">
           Market <span id="market-tab-badge" class="tab-badge">+0%</span>
         </button>
-        <button class="tab-btn planet-only" type="button" data-tab="ladder">
+        <button id="tabbtn-ladder" class="tab-btn planet-only" type="button" role="tab" aria-selected="false" aria-controls="tab-ladder" tabindex="-1" data-tab="ladder">
           Ladder <span id="prestige-ready-badge" class="tab-badge">Ready</span>
         </button>
-        <button class="tab-btn planet-only" type="button" data-tab="system">
+        <button id="tabbtn-system" class="tab-btn planet-only" type="button" role="tab" aria-selected="false" aria-controls="tab-system" tabindex="-1" data-tab="system">
           System
         </button>
-        <button class="tab-btn space-only" type="button" data-tab="space-planets">
+        <button id="tabbtn-space-planets" class="tab-btn space-only" type="button" role="tab" aria-selected="false" aria-controls="tab-space-planets" tabindex="-1" data-tab="space-planets">
           Planets
         </button>
       </nav>
 
       <div class="console-body">
-        <div id="tab-grid" class="tab-pane active">
+        <div id="tab-grid" class="tab-pane active" role="tabpanel" aria-labelledby="tabbtn-grid">
           <section id="crisis-section" style="display: none;">
             <div class="section-head">
               <h2 class="section-title" style="color: hsl(24, 90%, 68%);">Valley Incident</h2>
@@ -2049,9 +2083,51 @@
             <div id="plants-list" class="plants-list"></div>
             <div id="plants-horizon-note" class="horizon-note" style="margin-top: 6px;"></div>
           </section>
+
+          <section id="grid-analytics-section" aria-label="Grid Telemetry Trends">
+            <div class="section-head">
+              <button id="btn-toggle-analytics" type="button" class="tuning-toggle-btn" aria-expanded="true" aria-controls="grid-analytics-body" title="Collapse or expand 60-second Grid Telemetry Sparklines">
+                <span id="analytics-chevron">▾</span>
+                <span>Grid Telemetry Trends</span>
+              </button>
+              <span id="analytics-window-tag" class="console-subtitle mono">60s Live</span>
+            </div>
+            <div id="grid-analytics-body" class="analytics-panel">
+              <div class="spark-block">
+                <div class="spark-head-row">
+                  <span class="spark-legend-pair">
+                    <span style="color: #f2b249;"><i class="spark-swatch-solid" style="background: #f2b249;"></i>Supply</span>
+                    <span style="color: #ff9c7a;"><i class="spark-swatch-dash"></i>Demand</span>
+                  </span>
+                  <span id="spark-lbl-power">0 W / 800.0 W</span>
+                </div>
+                <canvas id="spark-canvas-power" class="spark-canvas" height="46" aria-label="60-second Power Supply versus Demand sparkline"></canvas>
+              </div>
+              <div class="spark-block">
+                <div class="spark-head-row">
+                  <span class="spark-legend-pair">
+                    <span style="color: #6ec6e6;"><i class="spark-swatch-solid" style="background: #6ec6e6;"></i>Freq Hz</span>
+                    <span style="color: #9fd483;"><i class="spark-swatch-dash"></i>PF</span>
+                  </span>
+                  <span id="spark-lbl-quality">0.00 Hz · 1.00 PF</span>
+                </div>
+                <canvas id="spark-canvas-quality" class="spark-canvas" height="46" aria-label="60-second AC Frequency and Power Factor sparkline"></canvas>
+              </div>
+              <div class="spark-block">
+                <div class="spark-head-row">
+                  <span class="spark-legend-pair">
+                    <span style="color: #ffd166;"><i class="spark-swatch-solid" style="background: #ffd166;"></i>Net $/s</span>
+                    <span style="color: #c9a6ff;"><i class="spark-swatch-dash"></i>Lab/s</span>
+                  </span>
+                  <span id="spark-lbl-econ">+$0.00/s · +$0.00 Lab/s</span>
+                </div>
+                <canvas id="spark-canvas-econ" class="spark-canvas" height="46" aria-label="60-second Net Revenue and Lab R&D accrual sparkline"></canvas>
+              </div>
+            </div>
+          </section>
         </div>
 
-        <div id="tab-policy" class="tab-pane">
+        <div id="tab-policy" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-policy">
           <section id="gov-locked-box" class="gov-box">
             <h2 class="gov-charter-title">Unincorporated Hamlet</h2>
             <p class="prestige-desc">
@@ -2156,7 +2232,7 @@
           </section>
         </div>
 
-        <div id="tab-space-sector" class="tab-pane">
+        <div id="tab-space-sector" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-space-sector">
           <section id="space-event-section" style="display: none;">
             <div class="section-head">
               <h2 class="section-title" style="color: hsl(22, 92%, 68%);">Deep-Space Event</h2>
@@ -2226,6 +2302,28 @@
             </div>
           </section>
 
+          <section id="space-analytics-section" aria-label="Orbital Relay Telemetry Trends">
+            <div class="section-head">
+              <button id="btn-toggle-space-analytics" type="button" class="tuning-toggle-btn" aria-expanded="true" aria-controls="space-analytics-body" title="Collapse or expand 60-second Orbital Relay &amp; Swarm sparkline">
+                <span id="space-analytics-chevron">▾</span>
+                <span>Orbital Relay Trends</span>
+              </button>
+              <span class="console-subtitle mono">60s Live</span>
+            </div>
+            <div id="space-analytics-body" class="analytics-panel">
+              <div class="spark-block">
+                <div class="spark-head-row">
+                  <span class="spark-legend-pair">
+                    <span style="color: #f2b249;"><i class="spark-swatch-solid" style="background: #f2b249;"></i>Relay Bus</span>
+                    <span style="color: #6ec6e6;"><i class="spark-swatch-dash"></i>Swarm</span>
+                  </span>
+                  <span id="spark-lbl-space">0 W / 0 W</span>
+                </div>
+                <canvas id="spark-canvas-space" class="spark-canvas" height="46" aria-label="60-second Orbital Laser Relay Bus and Swarm Power sparkline"></canvas>
+              </div>
+            </div>
+          </section>
+
           <section>
             <div class="section-head">
               <h2 class="section-title">Orbital Space Stations</h2>
@@ -2237,9 +2335,10 @@
           <section id="space-wonders-section">
             <div class="section-head">
               <h2 class="section-title" style="color: var(--amber);">Kardashev Stellar Wonders</h2>
-              <span id="space-wonders-sub" class="console-subtitle mono">0 / 4 Tier-III</span>
+              <span id="space-wonders-sub" class="console-subtitle mono">0 / 4 Wonders</span>
             </div>
             <div class="setting-item-sub" style="margin-bottom: 6px;">Permanent megastructures requiring liberated Sectors, Cash, and Utility Lab R&amp;D credit.</div>
+            <button id="btn-space-reopen-victory" type="button" class="action-btn primary" style="display: none; width: 100%; margin-bottom: 8px;">🌌 Universal Gridlight Finale &amp; Big Bang</button>
             <div id="space-wonders-list" class="upgrades-list"></div>
           </section>
 
@@ -2252,7 +2351,7 @@
           </section>
         </div>
 
-        <div id="tab-space-swarm" class="tab-pane">
+        <div id="tab-space-swarm" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-space-swarm">
           <section>
             <div class="section-head">
               <h2 class="section-title">Frontline Swarm Engagement</h2>
@@ -2336,7 +2435,7 @@
           </section>
         </div>
 
-        <div id="tab-space-planets" class="tab-pane">
+        <div id="tab-space-planets" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-space-planets">
           <section aria-label="Empire Multi-Planet Switcher">
             <div class="section-head">
               <h2 class="section-title">Empire Worlds Directory</h2>
@@ -2377,7 +2476,7 @@
           </section>
         </div>
 
-        <div id="tab-market" class="tab-pane">
+        <div id="tab-market" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-market">
           <section id="market-locked-box" class="gov-box">
             <h2 class="gov-charter-title">Exchange Unchartered</h2>
             <p class="prestige-desc">
@@ -2438,7 +2537,7 @@
           </div>
         </div>
 
-        <div id="tab-ladder" class="tab-pane">
+        <div id="tab-ladder" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-ladder">
           <section class="prestige-box">
             <div class="gov-head-row">
               <h2 class="prestige-title">Seed a New World</h2>
@@ -2478,7 +2577,7 @@
           </section>
         </div>
 
-        <div id="tab-system" class="tab-pane">
+        <div id="tab-system" class="tab-pane" role="tabpanel" aria-labelledby="tabbtn-system">
           <nav id="system-submenu-nav" class="submenu-nav-bar" aria-label="Settings Submenu Directory">
             <button type="button" class="submenu-jump-btn" data-sys-jump="display-settings-section">Display &amp; 3D</button>
             <button type="button" class="submenu-jump-btn" data-sys-jump="automation-controls-section">Automation</button>
@@ -2487,6 +2586,7 @@
             <button type="button" class="submenu-jump-btn" data-sys-jump="stats-settings-section">Stats</button>
             <button type="button" class="submenu-jump-btn" data-sys-jump="save-settings-section">Save &amp; Data</button>
           </nav>
+          <button id="btn-reopen-victory" type="button" class="action-btn primary" style="display: none;">🌌 Universal Gridlight Finale &amp; Big Bang</button>
 
           <section id="display-settings-section">
             <div class="section-head">
@@ -2529,6 +2629,13 @@
                   <span class="setting-item-sub">Softens lightning flashes, laser beam pulses, camera fly-ins &amp; particle motion</span>
                 </div>
                 <input id="opt-reduced-motion" type="checkbox" />
+              </label>
+              <label class="toggle-row" style="gap: 10px; cursor: pointer;">
+                <div class="setting-item-col">
+                  <span class="setting-item-title">Show Welcome-Back Offline Shift Modal</span>
+                  <span class="setting-item-sub">Displays the Operator Shift Report summary after away sessions of 10s or longer</span>
+                </div>
+                <input id="opt-offline-modal" type="checkbox" checked />
               </label>
               <button id="btn-system-cheat" type="button" class="action-btn">🛠️ Toggle Playtest Cheat Deck (Shift+D)</button>
             </div>
@@ -2612,54 +2719,73 @@
   </div>
 
   <div id="offline-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="offline-title">
-    <div class="modal-card">
-      <h2 id="offline-title">While You Were Away</h2>
-      <p id="offline-time-text">Your utility ran autonomously for 0m.</p>
+    <div class="modal-card" style="max-width: 424px;">
+      <h2 id="offline-title">⚡ Operator Shift Report</h2>
+      <p id="offline-time-text">Your utility ran autonomously for 0m (0 kWh delivered).</p>
       <div class="stats-grid">
         <div class="stat-box">
-          <span class="stat-label">Offline Rate</span>
-          <span id="offline-rate-val" class="stat-value">25%</span>
+          <span class="stat-label">Away &amp; Offline Rate</span>
+          <span id="offline-rate-val" class="stat-value">0m · 25%</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Energy Delivered</span>
+          <span class="stat-label">Cash Earned</span>
+          <span id="offline-money-val" class="stat-value" style="color: var(--amber);">+$0.00</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">R&amp;D Lab Accrued</span>
+          <span id="offline-lab-val" class="stat-value" style="color: var(--sage-bright);">+$0.00 Lab</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Population &amp; Tier</span>
+          <span id="offline-pop-val" class="stat-value">+0 · Hamlet</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Grid Condition</span>
+          <span id="offline-cond-val" class="stat-value">100% Ready</span>
+        </div>
+        <div class="stat-box">
+          <span id="offline-extra-lbl" class="stat-label">Energy Delivered</span>
           <span id="offline-energy-val" class="stat-value">0 kWh</span>
         </div>
       </div>
-      <div class="stat-box">
-        <span class="stat-label">Revenue Earned</span>
-        <span id="offline-money-val" class="stat-value" style="color: var(--amber); font-size: 18px;">+$0.00</span>
+      <div id="offline-space-box" class="stat-box" style="display: none;">
+        <span class="stat-label">Orbital &amp; Space Shift</span>
+        <span id="offline-space-val" class="stat-value" style="color: #9be7f8;">+0 TWh Bastion · +0 Drones · Standby</span>
       </div>
       <button id="offline-close-btn" type="button" class="action-btn primary">Collect &amp; Resume</button>
     </div>
   </div>
 
   <div id="victory-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="victory-title">
-    <div class="modal-card" style="border-color: hsla(44, 96%, 64%, 0.72); max-width: 420px;">
-      <h2 id="victory-title">🌌 Kardashev Type-III Ascension!</h2>
-      <p>From an 8-person dark valley hamlet cranking a hand dynamo, your Matrioshka Stellar Brain now illuminates an entire galactic sector.</p>
+    <div class="modal-card" style="border-color: hsla(44, 96%, 64%, 0.72); max-width: 440px;">
+      <h2 id="victory-title">🌌 Universal Gridlight — All Matter Become Light</h2>
+      <p id="victory-desc">100.000% of observable baryonic matter (1.50×10⁵³ kg) has been transmuted into pure photonic radiance (1.35×10⁷⁰ J).</p>
       <div class="stats-grid">
         <div class="stat-box">
-          <span class="stat-label">Worlds Illuminated</span>
-          <span id="vic-worlds-val" class="stat-value">2 Worlds</span>
+          <span class="stat-label">Mass → Light Liberated</span>
+          <span id="vic-matter-val" class="stat-value">1.50e+53 kg · 1.35e+70 J</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Sectors Liberated</span>
-          <span id="vic-sectors-val" class="stat-value">4 Sectors</span>
+          <span class="stat-label">Worlds &amp; Sectors Lit</span>
+          <span id="vic-worlds-val" class="stat-value">2 Worlds · 4 Sectors</span>
         </div>
         <div class="stat-box">
           <span class="stat-label">Challenges &amp; Medals</span>
           <span id="vic-badges-val" class="stat-value">0 / 3 · 0 / 24</span>
         </div>
         <div class="stat-box">
-          <span class="stat-label">Total Play Time</span>
-          <span id="vic-time-val" class="stat-value">0m</span>
+          <span class="stat-label">Play Time &amp; Universes</span>
+          <span id="vic-time-val" class="stat-value">0m · Univ #1</span>
         </div>
       </div>
       <div class="stat-box">
-        <span class="stat-label">Ascension Blessing Unlocked</span>
-        <span class="stat-value" style="color: var(--amber);">All Output ×2.5 · Lab R&amp;D ×2 · 100% Colony Condition</span>
+        <span class="stat-label">Photonic Horizon Reached</span>
+        <span id="vic-blessing-val" class="stat-value" style="color: var(--amber);">Current Photonic Constant ×1 · Next Big Bang ×2</span>
       </div>
-      <button id="victory-close-btn" type="button" class="action-btn primary">Continue in Endless Transcendence</button>
+      <div class="btn-row" style="flex-direction: column;">
+        <button id="victory-close-btn" type="button" class="action-btn primary">Continue in Illuminated Universe</button>
+        <button id="victory-bigbang-btn" type="button" class="action-btn">Big Bang: Seed New Universe (×2 Photonic Constant)</button>
+      </div>
     </div>
   </div>
   <script>
@@ -3081,8 +3207,18 @@
     }
 
     const MONEY_SUFFIXES = ['', 'K', 'M', 'B', 'T', 'Qa', 'Qi', 'Sx', 'Sp', 'Oc', 'No', 'Dc'];
-    const POWER_UNITS = ['W', 'kW', 'MW', 'GW', 'TW', 'PW', 'EW', 'ZW', 'YW'];
-    const ENERGY_UNITS = ['Wh', 'kWh', 'MWh', 'GWh', 'TWh', 'PWh', 'EWh', 'ZWh', 'YWh'];
+    const POWER_UNITS = ['W', 'kW', 'MW', 'GW', 'TW', 'PW', 'EW', 'ZW', 'YW', 'RW', 'QW'];
+    const ENERGY_UNITS = ['Wh', 'kWh', 'MWh', 'GWh', 'TWh', 'PWh', 'EWh', 'ZWh', 'YWh', 'RWh', 'QWh'];
+    const MASS_TON_UNITS = ['t', 'kt', 'Mt', 'Gt', 'Tt', 'Pt', 'Et'];
+    const SOLAR_MASS_UNITS = ['M☉', 'kM☉', 'MM☉', 'GM☉'];
+    const COSMIC_SCALES = ['planet', 'system', 'cluster', 'galaxy', 'universe'];
+    const SPACE_COSMIC_SCALES = ['system', 'cluster', 'galaxy', 'universe'];
+    const SOLAR_LUMINOSITY_W = 3.828e26;
+    const EARTH_MASS_KG = 5.972e24;
+    const SOLAR_MASS_KG = 1.989e30;
+    const SPEED_OF_LIGHT_SQ = 8.987551787368176e16;
+    const UNIVERSE_TOTAL_MATTER_KG = 1.5e53;
+    const ANALYTICS_HIST_LEN = 60;
 
     function fmtMoney(val, cleanWhole = false) {
       if (!Number.isFinite(val)) return '$0';
@@ -3112,31 +3248,108 @@
     function fmtPower(kw, cleanWhole = false) {
       if (!Number.isFinite(kw) || Math.abs(kw) < 1e-7) return '0 W';
       const sign = kw < 0 ? '-' : '';
-      const watts = Math.abs(kw) * 1000;
+      const absKW = Math.abs(kw);
+      if (absKW >= 1e30) {
+        if (absKW < 1e305) {
+          return sign + (absKW * 1000).toExponential(2) + ' W';
+        }
+        const logW = Math.log10(absKW) + 3;
+        const exp = Math.floor(logW);
+        const mant = Math.pow(10, logW - exp);
+        return sign + mant.toFixed(2) + 'e+' + exp + ' W';
+      }
+      const watts = absKW * 1000;
       let tier = Math.max(0, Math.floor(Math.log10(watts) / 3));
       if (tier >= POWER_UNITS.length) tier = POWER_UNITS.length - 1;
       const scaled = watts / Math.pow(1000, tier);
-      let str;
-      if (scaled >= 100) str = scaled.toFixed(0);
-      else if (scaled >= 10) str = scaled.toFixed(1);
-      else str = scaled.toFixed(2);
-      if (cleanWhole) str = str.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1').replace(/\.0$/, '');
+      const decimals = scaled >= 100 ? 1 : 2;
+      let str = scaled.toFixed(decimals);
+      if (cleanWhole) str = str.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1');
       return sign + str + ' ' + POWER_UNITS[tier];
     }
 
     function fmtEnergy(kwh, minKWhUnit = false) {
       if (!Number.isFinite(kwh) || Math.abs(kwh) < 1e-7) return minKWhUnit ? '0 kWh' : '0 Wh';
       const sign = kwh < 0 ? '-' : '';
-      const wh = Math.abs(kwh) * 1000;
+      const absKWh = Math.abs(kwh);
+      if (absKWh >= 1e30) {
+        if (absKWh < 1e301) {
+          return sign + (absKWh * 3.6e6).toExponential(2) + ' J';
+        }
+        const logJ = Math.log10(absKWh) + Math.log10(3.6e6);
+        const exp = Math.floor(logJ);
+        const mant = Math.pow(10, logJ - exp);
+        return sign + mant.toFixed(2) + 'e+' + exp + ' J';
+      }
+      const wh = absKWh * 1000;
       let tier = Math.max(minKWhUnit ? 1 : 0, Math.floor(Math.log10(wh) / 3));
       if (tier >= ENERGY_UNITS.length) tier = ENERGY_UNITS.length - 1;
       const scaled = wh / Math.pow(1000, tier);
-      let str;
-      if (scaled >= 100) str = scaled.toFixed(0);
-      else if (scaled >= 10) str = scaled.toFixed(1);
-      else str = scaled.toFixed(2);
+      const decimals = scaled >= 100 ? 1 : 2;
+      let str = scaled.toFixed(decimals);
       if (minKWhUnit) str = str.replace(/\.0+$/, '').replace(/(\.\d*[1-9])0+$/, '$1');
       return sign + str + ' ' + ENERGY_UNITS[tier];
+    }
+
+    function fmtSpacePower(tw, cleanWhole = false) {
+      const v = Number(tw) || 0;
+      if (!Number.isFinite(v) || Math.abs(v) < 1e-16) return '0 W';
+      if (Math.abs(v) >= 1e295) {
+        const sign = v < 0 ? '-' : '';
+        const logW = Math.log10(Math.abs(v)) + 12;
+        const exp = Math.floor(logW);
+        const mant = Math.pow(10, logW - exp);
+        return sign + mant.toFixed(2) + 'e+' + exp + ' W';
+      }
+      return fmtPower(v * 1e9, cleanWhole);
+    }
+
+    function fmtSpaceEnergy(twh, cleanWhole = true) {
+      const v = Number(twh) || 0;
+      if (!Number.isFinite(v) || Math.abs(v) < 1e-16) return cleanWhole ? '0 TWh' : '0.00 TWh';
+      if (Math.abs(v) >= 1e295) {
+        const sign = v < 0 ? '-' : '';
+        const logJ = Math.log10(Math.abs(v)) + 12 + Math.log10(3600);
+        const exp = Math.floor(logJ);
+        const mant = Math.pow(10, logJ - exp);
+        return sign + mant.toFixed(2) + 'e+' + exp + ' J';
+      }
+      return fmtEnergy(v * 1e9, cleanWhole);
+    }
+
+    function fmtMassKg(kg) {
+      if (!Number.isFinite(kg) || Math.abs(kg) < 1e-9) return '0 kg';
+      const sign = kg < 0 ? '-' : '';
+      const abs = Math.abs(kg);
+      if (abs < 1000) {
+        return sign + (abs >= 100 ? abs.toFixed(1) : abs.toFixed(2)) + ' kg';
+      }
+      if (abs < EARTH_MASS_KG * 0.1) {
+        const tVal = abs / 1000;
+        const tier = Math.min(MASS_TON_UNITS.length - 1, Math.max(0, Math.floor(Math.log10(tVal) / 3)));
+        const sc = tVal / Math.pow(1000, tier);
+        return sign + (sc >= 100 ? sc.toFixed(1) : sc.toFixed(2)) + ' ' + MASS_TON_UNITS[tier];
+      }
+      if (abs < SOLAR_MASS_KG * 0.1) {
+        const me = abs / EARTH_MASS_KG;
+        if (me < 1000) {
+          return sign + (me >= 100 ? me.toFixed(1) : me.toFixed(2)) + ' M⊕';
+        }
+        return sign + (me / 1000).toFixed(2) + 'k M⊕';
+      }
+      if (abs < SOLAR_MASS_KG * 1e12) {
+        const ms = abs / SOLAR_MASS_KG;
+        const sTier = Math.min(SOLAR_MASS_UNITS.length - 1, Math.max(0, Math.floor(Math.log10(Math.max(1, ms)) / 3)));
+        const sc = ms / Math.pow(1000, sTier);
+        return sign + (sc >= 100 ? sc.toFixed(1) : sc.toFixed(2)) + ' ' + SOLAR_MASS_UNITS[sTier];
+      }
+      return sign + abs.toExponential(2) + ' kg';
+    }
+
+    function calcKardashevIndex(watts) {
+      const w = Number(watts) || 0;
+      if (!Number.isFinite(w) || w <= 1) return 0;
+      return Math.max(0, (Math.log10(w) - 6) / 10);
     }
 
     function fmtPop(pop, cleanWhole = false) {
@@ -3480,8 +3693,8 @@
       },
       {
         id: 'kw_matrioshka', name: 'Matrioshka Stellar Brain', reqSectors: 4, cashCost: 1e12, labCost: 100e9, ascension: true,
-        desc: 'Kardashev Ascension: All Output ×2.5, Lab ×2 & 100% Colony Cond',
-        log: 'MATRIOSHKA STELLAR BRAIN ONLINE. Kardashev Type-III Ascension achieved!'
+        desc: 'Type-II Home-Star Completion · ×2.5 Output, ×2 Lab, 100% Auto-Condition & Interstellar Gate Ready',
+        log: 'MATRIOSHKA STELLAR BRAIN ONLINE. Home-Star Type-II Completion achieved — Interstellar Relay Gate ready!'
       }
     ];
     const WONDER_MAP = nullMap(Object.fromEntries(KARDASHEV_WONDERS.map((w) => [w.id, w])));
@@ -3595,6 +3808,14 @@
         stockDividendsEarned: 0,
         space: {
           viewMode: 'planet',
+          cosmicScale: 'planet',
+          lastSpaceScale: 'system',
+          universeMatterRemainingKg: UNIVERSE_TOTAL_MATTER_KG,
+          universeMatterConvertedKg: 0,
+          universeWon: false,
+          universeVictoryShown: false,
+          universesLit: 0,
+          photonicMult: 1,
           selectedNode: 'frontier',
           relaySwarmPct: 60,
           doctrine: 'doc_balanced',
@@ -3631,6 +3852,7 @@
         autoUpgradeEnabled: true,
         autoRodsEnabled: true,
         reducedMotionUser: false,
+        showOfflineModal: true,
         renderMode: '2d',
         buyMode: '1',
         savedAt: Date.now()
@@ -3724,14 +3946,41 @@
         state.space = createFreshState().space;
       }
       const sp = state.space;
+      sp.universesLit = Math.max(0, Math.min(30, Math.floor(Number(sp.universesLit) || 0)));
+      sp.photonicMult = Math.pow(2, sp.universesLit);
       if (sp.viewMode !== 'planet' && sp.viewMode !== 'space') sp.viewMode = 'planet';
       if (!isSpaceUnlocked()) {
         sp.viewMode = 'planet';
+        sp.cosmicScale = 'planet';
+        sp.lastSpaceScale = 'system';
+        sp.universeMatterConvertedKg = 0;
+        sp.universeMatterRemainingKg = UNIVERSE_TOTAL_MATTER_KG;
+        sp.universeWon = false;
+        sp.universeVictoryShown = false;
         sp.selectedNode = 'frontier';
         sp.colonies = [];
         inspectedColonyIdx = -1;
         return sp;
       }
+      if (!SPACE_COSMIC_SCALES.includes(sp.lastSpaceScale)) sp.lastSpaceScale = 'system';
+      if (sp.viewMode === 'planet') {
+        sp.cosmicScale = 'planet';
+      } else if (!SPACE_COSMIC_SCALES.includes(sp.cosmicScale)) {
+        sp.cosmicScale = sp.lastSpaceScale;
+      } else {
+        sp.lastSpaceScale = sp.cosmicScale;
+      }
+      if (!Number.isFinite(sp.universeMatterRemainingKg)) {
+        sp.universeMatterRemainingKg = UNIVERSE_TOTAL_MATTER_KG;
+      }
+      sp.universeMatterRemainingKg = Math.max(0, Math.min(UNIVERSE_TOTAL_MATTER_KG, sp.universeMatterRemainingKg));
+      sp.universeMatterConvertedKg = Math.max(0, Math.min(UNIVERSE_TOTAL_MATTER_KG, UNIVERSE_TOTAL_MATTER_KG - sp.universeMatterRemainingKg));
+      sp.universeWon = Boolean(sp.universeWon || sp.universeMatterRemainingKg <= 0);
+      if (sp.universeWon) {
+        sp.universeMatterRemainingKg = 0;
+        sp.universeMatterConvertedKg = UNIVERSE_TOTAL_MATTER_KG;
+      }
+      sp.universeVictoryShown = Boolean(sp.universeVictoryShown && sp.universeWon);
       if (![20, 60, 90].includes(Number(sp.relaySwarmPct))) sp.relaySwarmPct = 60;
       if (!SPACE_DOCTRINES[sp.doctrine]) sp.doctrine = 'doc_balanced';
       if (!sp.stations || typeof sp.stations !== 'object') {
@@ -3750,6 +3999,14 @@
       }
       sp.ascended = Boolean(sp.wonders.kw_matrioshka);
       sp.ascensionShown = Boolean(sp.ascensionShown && sp.ascended);
+      if (!sp.ascended) {
+        sp.lastSpaceScale = 'system';
+        sp.cosmicScale = sp.viewMode === 'space' ? 'system' : 'planet';
+        sp.universeMatterRemainingKg = UNIVERSE_TOTAL_MATTER_KG;
+        sp.universeMatterConvertedKg = 0;
+        sp.universeWon = false;
+        sp.universeVictoryShown = false;
+      }
       sp.treatyActive = Boolean(sp.treatyActive);
       sp.treatyCd = Math.max(0, Number(sp.treatyCd) || 0);
       sp.sabotageStacks = Math.max(0, Math.min(2, Math.floor(Number(sp.sabotageStacks) || 0)));
@@ -3971,9 +4228,10 @@
       const keptBiomesComp = Object.assign({}, state.biomesCompleted || {});
       const keptContracts = Number(state.contractsDone) || 0;
       const keptCrises = Number(state.crisesResolved) || 0;
-      const keptSpace = isSpaceUnlocked() ? JSON.parse(JSON.stringify(ensureSpaceState())) : createFreshState().space;
+      const keptSpace = state.space ? JSON.parse(JSON.stringify(ensureSpaceState())) : createFreshState().space;
       if (keptSpace) {
         keptSpace.viewMode = 'planet';
+        keptSpace.cosmicScale = 'planet';
         keptSpace.overchargeSec = 0;
         keptSpace.overchargeCd = 0;
         keptSpace.battle = { active: false, progress: 50, cooldownSec: 0 };
@@ -3990,6 +4248,7 @@
       const totEn = state.totalEnergyKWh || 0;
       const totMo = state.totalMoneyEarned || 0;
       const redMot = state.reducedMotionUser;
+      const showOff = state.showOfflineModal !== false;
       const autoP = state.autoPlantEnabled;
       const autoU = state.autoUpgradeEnabled;
       const autoR = state.autoRodsEnabled;
@@ -4022,6 +4281,7 @@
       state.totalEnergyKWh = totEn;
       state.totalMoneyEarned = totMo + (hasStarterKit ? 250 : 0);
       state.reducedMotionUser = redMot;
+      state.showOfflineModal = showOff;
       state.autoPlantEnabled = autoP;
       state.autoUpgradeEnabled = autoU;
       state.autoRodsEnabled = autoR;
@@ -4435,6 +4695,9 @@
       }
 
       allMult *= (1 + getMedalCount() * 0.02);
+      if (state.space && Number.isFinite(state.space.photonicMult) && state.space.photonicMult > 1) {
+        allMult *= state.space.photonicMult;
+      }
 
       if (isSpaceUnlocked()) {
         const sp = ensureSpaceState();
@@ -4686,6 +4949,17 @@
     let resetCamera3DFn = null;
     let onSpaceNodeSelectFn = null;
     let cancelSceneHoldFn = null;
+    let stopAllCrankHoldsFn = null;
+
+    let srAlertTimer = null;
+    function announceAlert(msg) {
+      if (!msg) return;
+      const el = document.getElementById('sr-alert-region');
+      if (!el) return;
+      el.textContent = '';
+      clearTimeout(srAlertTimer);
+      srAlertTimer = setTimeout(() => { el.textContent = msg; }, 25);
+    }
 
     const live = {
       sunlight: 0,
@@ -4707,13 +4981,74 @@
       treatyRevPerSec: 0,
       incomePerSec: 0,
       avgIncomePerSec: 0,
+      labPerSec: 0,
       telemetryHist: [],
+      analyticsHist: [],
       sampled: false,
       ball: null
     };
 
+    function calcSteadyLabPerSec() {
+      const labFrac = Math.max(0, Math.min(1, (Number(state.labSplit) || 0) / 100));
+      if (labFrac <= 0) return 0;
+      const mesaAvgMult = getWorldBiome().id === 'mesa' ? 1.08 : 1.0;
+      const demKW = state.population * derived.powerPerPersonKW * mesaAvgMult + derived.fixedLoadKW;
+      const surKW = Math.max(0, derived.avgSupplyKW - demKW);
+      return surKW * labFrac * derived.priceBase * getLabRateMult();
+    }
+
+    function calcCivilizationWatts() {
+      let w = Math.max(0, (live.sampled ? live.supplyKW : derived.avgSupplyKW) * 1000);
+      if (isSpaceUnlocked()) {
+        const sp = ensureSpaceState();
+        const tel = calcSpaceTelemetry();
+        let localColTW = 0;
+        for (let i = 0; i < tel.colonyOutputs.length; i++) {
+          localColTW += tel.colonyOutputs[i].localTW || 0;
+        }
+        w += Math.max(0, (tel.totalRelayTW + tel.exportedTreatyTW + localColTW) * 1e12);
+        if (sp.wonders && sp.wonders.kw_matrioshka) {
+          w = Math.max(w, SOLAR_LUMINOSITY_W * (sp.photonicMult || 1));
+        }
+        if (sp.universeWon) {
+          w = Math.max(w, 1.35e53);
+        }
+      }
+      return w;
+    }
+
     let telemetrySampleAccum = 0;
+    let analyticsSampleAccum = 0;
+
+    function sampleAnalyticsPoint(reset = false) {
+      const supplyKW = Math.max(0, live.sampled ? live.supplyKW : derived.avgSupplyKW);
+      const demandKW = Math.max(0, live.sampled ? live.demandKW : (state.population * derived.powerPerPersonKW + derived.fixedLoadKW));
+      const freqHz = live.sampled && live.freqHz > 1 ? live.freqHz : (supplyKW > 1e-5 ? 60.0 : 0);
+      const pf = derived.powerFactor;
+      const incomePerSec = Math.max(0, live.sampled ? live.incomePerSec : calcSteadyNetRevenuePerSec());
+      const labPerSec = Math.max(0, live.sampled ? live.labPerSec : calcSteadyLabPerSec());
+      let totalRelayTW = 0;
+      let playerCombatTW = 0;
+      if (isSpaceUnlocked()) {
+        const tel = calcSpaceTelemetry();
+        totalRelayTW = Math.max(0, tel.totalRelayTW);
+        playerCombatTW = Math.max(0, tel.playerCombatTW);
+      }
+      const pt = { supplyKW, demandKW, freqHz, pf, incomePerSec, labPerSec, totalRelayTW, playerCombatTW };
+      if (reset || !Array.isArray(live.analyticsHist) || live.analyticsHist.length === 0) {
+        live.analyticsHist = [Object.assign({}, pt), pt];
+        return;
+      }
+      live.analyticsHist.push(pt);
+      if (live.analyticsHist.length > ANALYTICS_HIST_LEN) {
+        live.analyticsHist = live.analyticsHist.slice(-ANALYTICS_HIST_LEN);
+      }
+    }
+
     function sampleTelemetryPoint(reset = false) {
+      if (reset || !Array.isArray(live.analyticsHist) || live.analyticsHist.length === 0) {
+        sampleAnalyticsPoint(true);
+      }
       const sup = Math.max(0, live.sampled ? live.supplyKW : derived.avgSupplyKW);
       const inc = Math.max(0, live.sampled ? live.incomePerSec : calcSteadyNetRevenuePerSec());
       const app = Math.max(5, Math.min(100, Number(state.approval) || 75));
@@ -4756,7 +5091,10 @@
       live.treatyRevPerSec = 0;
       live.incomePerSec = 0;
       live.avgIncomePerSec = 0;
+      live.labPerSec = 0;
       live.telemetryHist = [];
+      live.analyticsHist = [];
+      analyticsSampleAccum = 0;
       live.sampled = false;
       live.ball = null;
       visualEffects.bolts.length = 0;
@@ -4804,6 +5142,7 @@
         const szName = CITY_SIZES[idx].name;
         const art = /^[aeiou]/i.test(szName) ? 'an' : 'a';
         showToast(`Settlement grew into ${art} ${szName}!`);
+        announceAlert(`Settlement tier unlocked: ${szName}.`);
       }
       checkChallengeCompletion();
     }
@@ -4875,6 +5214,9 @@
     function calcMaxHardwareRevPerSec() {
       const pMults = Array(PLANTS.length).fill(1);
       let allM = (1 + state.worldsSeeded * 1.0) * (1 + getMedalCount() * 0.02);
+      if (state.space && Number.isFinite(state.space.photonicMult) && state.space.photonicMult > 1) {
+        allM *= state.space.photonicMult;
+      }
       if (isSpaceUnlocked()) {
         const sp = ensureSpaceState();
         allM *= (1 + (sp.sectorsWon || 0) * 0.15);
@@ -5338,7 +5680,12 @@
       }
       recomputeDerived();
       logDispatch(def.log);
-      showToast(def.ascension ? '🌌 KARDASHEV TYPE-III ASCENSION ACHIEVED!' : `🌌 Stellar Wonder Built: ${def.name}!`);
+      if (def.ascension) {
+        showToast('☀️ HOME-STAR TYPE-II COMPLETION ACHIEVED — INTERSTELLAR RELAY READY!');
+        announceAlert('Home-Star Type-II Completion achieved! Interstellar Relay Gate ready.');
+      } else {
+        showToast(`🌌 Stellar Wonder Built: ${def.name}!`);
+      }
       saveGame(false);
       return true;
     }
@@ -5455,6 +5802,7 @@
         };
       }
 
+      const photonicMult = Math.max(1, Number(sp.photonicMult) || 1);
       const starliftMult = (sp.wonders && sp.wonders.kw_starlifter) ? 1.35 : 1.0;
       const matrioshkaOn = !!(sp.wonders && sp.wonders.kw_matrioshka);
       const maintSupport = (sp.stations.st_relay || 0) + (sp.stations.st_defense || 0);
@@ -5465,7 +5813,7 @@
         const trimMult = c.trim === 'over' ? 1.28 : c.trim === 'eco' ? 0.85 : 1.0;
         const condMult = matrioshkaOn ? 1.0 : Math.max(0.72, Math.min(1.0, Number(c.cond) || 1.0));
         const tuneMult = (c.tuneSec || 0) > 0 ? 1.15 : 1.0;
-        const totTW = c.baseTW * starliftMult * trimMult * condMult * tuneMult;
+        const totTW = c.baseTW * starliftMult * trimMult * condMult * tuneMult * photonicMult;
         const rPct = [30, 60, 90].includes(Number(c.relayPct)) ? Number(c.relayPct) : 60;
         const beamedTW = totTW * (rPct / 100);
         const localTW = Math.max(0, totTW - beamedTW);
@@ -5539,7 +5887,26 @@
       const sp = ensureSpaceState();
       if (mode === 'space' && !isSpaceUnlocked()) return false;
       if (mode !== 'planet' && mode !== 'space') return false;
-      sp.viewMode = mode;
+      if (mode === 'planet') {
+        if (SPACE_COSMIC_SCALES.includes(sp.cosmicScale)) sp.lastSpaceScale = sp.cosmicScale;
+        sp.viewMode = 'planet';
+        sp.cosmicScale = 'planet';
+      } else {
+        sp.viewMode = 'space';
+        sp.cosmicScale = SPACE_COSMIC_SCALES.includes(sp.lastSpaceScale) ? sp.lastSpaceScale : 'system';
+      }
+      return true;
+    }
+
+    function setCosmicScale(scale) {
+      if (!COSMIC_SCALES.includes(scale)) return false;
+      if (scale === 'planet') return setSpaceViewMode('planet');
+      if (!isSpaceUnlocked()) return false;
+      const sp = ensureSpaceState();
+      if (scale !== 'system' && !sp.ascended) return false;
+      sp.lastSpaceScale = scale;
+      sp.cosmicScale = scale;
+      sp.viewMode = 'space';
       return true;
     }
 
@@ -5649,7 +6016,7 @@
       sp.battle.active = true;
       sp.battle.progress = 50;
       const sec = getRivalSectorInfo(sp.sectorTier);
-      logDispatch(`Drone Swarm engaged ${sec.name} (Sector ${sec.tier} · ${sec.rivalTW.toFixed(1)} TW)!`);
+      logDispatch(`Drone Swarm engaged ${sec.name} (Sector ${sec.tier} · ${fmtSpacePower(sec.rivalTW)})!`);
       return true;
     }
 
@@ -5665,7 +6032,7 @@
       sp.orbitalBatTWh = Math.max(0, sp.orbitalBatTWh - spent);
       sp.overchargeSec = 10.0;
       sp.overchargeCd = 22.0;
-      logDispatch(`Bastion Overcharge fired (-${spent.toFixed(1)} TWh · +Surge TW for 10s)!`);
+      logDispatch(`Bastion Overcharge fired (-${fmtSpaceEnergy(spent, false)} · +Surge TW for 10s)!`);
       return true;
     }
 
@@ -5696,7 +6063,7 @@
         if (ev.id === 'ev_flare' || ev.id === 'ev_derelict') {
           const reqTWh = sp.doctrine === 'doc_aegis' ? 5.0 : 10.0;
           if ((sp.orbitalBatTWh || 0) < reqTWh) {
-            if (!silent) showToast(`Need ${reqTWh.toFixed(0)} TWh in Orbital Bastion for ${ev.aTitle}.`);
+            if (!silent) showToast(`Need ${fmtSpaceEnergy(reqTWh, true)} in Orbital Bastion for ${ev.aTitle}.`);
             return false;
           }
           const drainFrac = sp.doctrine === 'doc_aegis' ? 0.10 : 0.20;
@@ -5899,6 +6266,7 @@
           evState.nextSec = 90 + Math.random() * 45;
           logDispatch(`Deep-Space Alert: ${pick.name} detected on Astrolabe sensors!`);
           showToast(`Space Event: ${pick.name}!`);
+          announceAlert(`Deep-Space Event: ${pick.name}. ${pick.desc}`);
         }
       }
     }
@@ -6033,6 +6401,11 @@
         state.tieBrownoutSec = 0;
       }
 
+      const prePopDemKW = state.population * derived.powerPerPersonKW * mesaAvgMult + derived.fixedLoadKW;
+      const preGapBrown = derived.avgSupplyKW + 1e-6 < prePopDemKW;
+      relaxSteadyApproval(dt, preGapBrown);
+      recomputeDerived();
+
       const loadCeil = state.batteryMode === 'prep' ? 0.90 : 0.97;
       const civicSupplyKW = Math.max(0, derived.avgSupplyKW - derived.fixedLoadKW);
       const reliableGapKW = civicSupplyKW * loadCeil * getDemandPullFactor();
@@ -6066,6 +6439,11 @@
 
       const baseDemandKW = state.population * derived.powerPerPersonKW * mesaAvgMult;
       const demandKW = baseDemandKW + derived.fixedLoadKW;
+      const isGapBrown = derived.avgSupplyKW + 1e-6 < demandKW;
+      if (isGapBrown !== preGapBrown) {
+        relaxSteadyApproval(dt, isGapBrown);
+        recomputeDerived();
+      }
       const directKW = Math.min(derived.avgSupplyKW, demandKW);
       const overflowKW = Math.max(0, derived.avgSupplyKW - demandKW);
       const deliveredKWh = directKW * dt;
@@ -6074,7 +6452,9 @@
       const labFrac = Math.max(0, Math.min(1, (Number(state.labSplit) || 0) / 100));
       const labKWh = overflowKWh * labFrac;
       const cashExportKWh = overflowKWh - labKWh;
-      state.labValue = (state.labValue || 0) + labKWh * derived.priceBase * getLabRateMult();
+      const gapLabAdd = labKWh * derived.priceBase * getLabRateMult();
+      state.labValue = Math.min(MAX_ECON_VAL, (state.labValue || 0) + gapLabAdd);
+      live.labPerSec = dt > 0 ? gapLabAdd / dt : 0;
 
       const avgExpRate = getExportRate(SOLAR_AVG_FACTOR);
       const avgBondMult = 1 - 0.15 * bondActiveFrac;
@@ -6082,20 +6462,18 @@
       const omDeduct = Math.min(grossEarned * 0.35, derived.omBasePerSec * dt);
       const earned = Math.max(0, grossEarned - omDeduct);
       const steadyNow = calcSteadyNetRevenuePerSec();
-      const isGapBrown = derived.avgSupplyKW + 1e-6 < demandKW;
       const divEarned = calcStockDividendPerSec(steadyNow, isGapBrown) * dt;
       const totalEarned = earned + divEarned;
       state.money = Math.min(MAX_ECON_VAL, state.money + totalEarned);
       state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + totalEarned);
       state.stockDividendsEarned = Math.min(MAX_ECON_VAL, (state.stockDividendsEarned || 0) + divEarned);
-      state.totalEnergyKWh += (deliveredKWh + overflowKWh);
+      state.totalEnergyKWh = Math.min(MAX_ECON_VAL, state.totalEnergyKWh + deliveredKWh + overflowKWh);
       if (state.money > state.highestMoney) state.highestMoney = state.money;
       state.batteryKWh = Math.min(demandKW * derived.batterySeconds, state.batteryKWh);
 
       live.avgIncomePerSec = steadyNow;
       const prevRoll = Number.isFinite(state.rollingIncomePerSec) ? Math.max(0, state.rollingIncomePerSec) : 1.5;
       state.rollingIncomePerSec = prevRoll + (steadyNow - prevRoll) * (1 - Math.exp(-dt / 20.0));
-      relaxSteadyApproval(dt, isGapBrown);
       updateMarket(dt, steadyNow, true, isGapBrown);
 
       if (state.contract && typeof state.contract === 'object') {
@@ -6123,10 +6501,10 @@
             if (state.contract.secLeft <= 0) {
               const cash = Math.max(10, Number(state.contract.accruedCash) || 0);
               const lab = Math.max(0, Number(state.contract.accruedLab) || 0);
-              state.money += cash;
-              state.totalMoneyEarned += cash;
+              state.money = Math.min(MAX_ECON_VAL, state.money + cash);
+              state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + cash);
               if (state.money > state.highestMoney) state.highestMoney = state.money;
-              state.labValue = (state.labValue || 0) + lab;
+              state.labValue = Math.min(MAX_ECON_VAL, (state.labValue || 0) + lab);
               state.contractsDone = (state.contractsDone || 0) + 1;
               state.contract.active = false;
               state.contract.secLeft = 0;
@@ -6176,11 +6554,11 @@
             const cash = Math.max(0, Number(state.crisis.accruedCash) || 0);
             const lab = Math.max(0, Number(state.crisis.accruedLab) || 0);
             if (cash > 0) {
-              state.money += cash;
-              state.totalMoneyEarned += cash;
+              state.money = Math.min(MAX_ECON_VAL, state.money + cash);
+              state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + cash);
               if (state.money > state.highestMoney) state.highestMoney = state.money;
             }
-            if (lab > 0) state.labValue = (state.labValue || 0) + lab;
+            if (lab > 0) state.labValue = Math.min(MAX_ECON_VAL, (state.labValue || 0) + lab);
             if (state.crisis.choice === 'a') {
               state.approval = Math.max(5, Math.min(100, (Number(state.approval) || 75) + (cr.aApp || 0)));
               state.crisesResolved = (state.crisesResolved || 0) + 1;
@@ -6245,6 +6623,7 @@
       }
       checkMedals();
       if (state.activeChallenge) checkChallengeCompletion();
+      sampleAnalyticsPoint(false);
       sampleTelemetryPoint(false);
     }
 
@@ -6643,10 +7022,10 @@
             const cName = contractTier ? contractTier.name : 'Contract';
             const cash = Math.max(10, Number(state.contract.accruedCash) || 0);
             const lab = Math.max(0, Number(state.contract.accruedLab) || 0);
-            state.money += cash;
-            state.totalMoneyEarned += cash;
+            state.money = Math.min(MAX_ECON_VAL, state.money + cash);
+            state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + cash);
             if (state.money > state.highestMoney) state.highestMoney = state.money;
-            state.labValue = (state.labValue || 0) + lab;
+            state.labValue = Math.min(MAX_ECON_VAL, (state.labValue || 0) + lab);
             state.contractsDone = (state.contractsDone || 0) + 1;
             state.contract.active = false;
             state.contract.secLeft = 0;
@@ -6710,9 +7089,12 @@
       const labFrac = Math.max(0, Math.min(1, (Number(state.labSplit) || 0) / 100));
       const labKWh = exportedKWh * labFrac;
       const cashExportKWh = exportedKWh - labKWh;
-      if (labKWh > 0) {
-        state.labValue = (state.labValue || 0) + labKWh * derived.priceBase * getLabRateMult();
+      const tickLabAdd = labKWh > 0 ? labKWh * derived.priceBase * getLabRateMult() : 0;
+      if (tickLabAdd > 0) {
+        state.labValue = Math.min(MAX_ECON_VAL, (state.labValue || 0) + tickLabAdd);
       }
+      const instLab = dt > 0 ? tickLabAdd / dt : 0;
+      live.labPerSec += (instLab - live.labPerSec) * (1 - Math.exp(-dt * 3.5));
 
       const basisPrice = Math.max(0.01, Number.isFinite(state.batteryBasisPrice) ? state.batteryBasisPrice : BASE_PRICE * 0.25);
       const arbUnitPrice = state.peakPricingSec > 0
@@ -6732,7 +7114,7 @@
       state.money = Math.min(MAX_ECON_VAL, state.money + totalTickEarned);
       state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + totalTickEarned);
       state.stockDividendsEarned = Math.min(MAX_ECON_VAL, (state.stockDividendsEarned || 0) + divCash);
-      state.totalEnergyKWh += (deliveredCityKWh + crankDirectKWh + arbSoldKWh + exportedKWh);
+      state.totalEnergyKWh = Math.min(MAX_ECON_VAL, state.totalEnergyKWh + (deliveredCityKWh + crankDirectKWh + arbSoldKWh + exportedKWh));
       if (state.money > state.highestMoney) state.highestMoney = state.money;
 
       updateMarket(dt, steadyNetPerSec, false, null);
@@ -6762,6 +7144,12 @@
       if (state.activeChallenge) checkChallengeCompletion();
 
       updateBallLightning(dt);
+
+      analyticsSampleAccum += dt;
+      if (analyticsSampleAccum >= 1.0) {
+        analyticsSampleAccum = 0;
+        sampleAnalyticsPoint(false);
+      }
 
       telemetrySampleAccum += dt;
       if (telemetrySampleAccum >= 2.5) {
@@ -6829,11 +7217,11 @@
           const cash = Math.max(0, Number(c.accruedCash) || 0);
           const lab = Math.max(0, Number(c.accruedLab) || 0);
           if (cash > 0) {
-            state.money += cash;
-            state.totalMoneyEarned += cash;
+            state.money = Math.min(MAX_ECON_VAL, state.money + cash);
+            state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + cash);
             if (state.money > state.highestMoney) state.highestMoney = state.money;
           }
-          if (lab > 0) state.labValue = (state.labValue || 0) + lab;
+          if (lab > 0) state.labValue = Math.min(MAX_ECON_VAL, (state.labValue || 0) + lab);
           const wasA = c.choice === 'a';
           if (wasA) {
             state.approval = Math.max(5, Math.min(100, (Number(state.approval) || 75) + (cr.aApp || 0)));
@@ -6881,6 +7269,7 @@
         };
         logDispatch(`ALERT: ${pick.name} — choose dispatch response (25s)!`);
         showToast(`⚡ Valley Incident: ${pick.name}!`);
+        announceAlert(`Valley Incident: ${pick.name}. ${pick.desc}`);
       }
     }
 
@@ -7071,8 +7460,8 @@
         state.peakPricingSec = pDur;
         showToast((autoCaught ? 'Lightning Rod captured orb: ' : 'Ball Lightning caught: ') + `Peak Pricing ×${pMult} for ${pDur}s!`);
       } else {
-        state.money += lumpCap;
-        state.totalMoneyEarned += lumpCap;
+        state.money = Math.min(MAX_ECON_VAL, state.money + lumpCap);
+        state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + lumpCap);
         if (state.money > state.highestMoney) state.highestMoney = state.money;
         showToast((autoCaught ? 'Lightning Rod captured orb: +' : 'Ball Lightning surge: +') + fmtMoney(lumpCap) + '!');
       }
@@ -7087,7 +7476,7 @@
       if (perkId === 'perk_kit' && state.money < 250) {
         const diff = 250 - state.money;
         state.money = 250;
-        state.totalMoneyEarned += diff;
+        state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + diff);
         if (state.money > state.highestMoney) state.highestMoney = state.money;
       }
       recomputeDerived();
@@ -7417,8 +7806,8 @@
     function issueGridBonds() {
       if (!isGovChartered() || (state.govBondCd || 0) > 0) return false;
       const grant = getBondGrantAmount();
-      state.money += grant;
-      state.totalMoneyEarned += grant;
+      state.money = Math.min(MAX_ECON_VAL, state.money + grant);
+      state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + grant);
       if (state.money > state.highestMoney) state.highestMoney = state.money;
       state.govBondDebtSec = 45.0;
       state.govBondCd = 90.0;
@@ -7556,6 +7945,8 @@
       }
       const keptSpace = {
         viewMode: 'planet',
+        cosmicScale: 'planet',
+        lastSpaceScale: SPACE_COSMIC_SCALES.includes(curSp.lastSpaceScale) ? curSp.lastSpaceScale : 'system',
         selectedNode: 'frontier',
         relaySwarmPct: [20, 60, 90].includes(Number(curSp.relaySwarmPct)) ? Number(curSp.relaySwarmPct) : 60,
         doctrine: SPACE_DOCTRINES[curSp.doctrine] ? curSp.doctrine : 'doc_balanced',
@@ -7566,6 +7957,16 @@
         wonders: Object.assign({ kw_starlifter: false, kw_wormhole: false, kw_penrose: false, kw_matrioshka: false }, curSp.wonders || {}),
         ascended: Boolean(curSp.wonders && curSp.wonders.kw_matrioshka),
         ascensionShown: Boolean(curSp.ascensionShown && curSp.wonders && curSp.wonders.kw_matrioshka),
+        universeMatterRemainingKg: Number.isFinite(curSp.universeMatterRemainingKg)
+          ? Math.max(0, Math.min(UNIVERSE_TOTAL_MATTER_KG, curSp.universeMatterRemainingKg))
+          : UNIVERSE_TOTAL_MATTER_KG,
+        universeMatterConvertedKg: Number.isFinite(curSp.universeMatterConvertedKg)
+          ? Math.max(0, Math.min(UNIVERSE_TOTAL_MATTER_KG, curSp.universeMatterConvertedKg))
+          : 0,
+        universeWon: Boolean(curSp.universeWon),
+        universeVictoryShown: Boolean(curSp.universeVictoryShown),
+        universesLit: Math.max(0, Math.min(30, Math.floor(Number(curSp.universesLit) || 0))),
+        photonicMult: Math.pow(2, Math.max(0, Math.min(30, Math.floor(Number(curSp.universesLit) || 0)))),
         treatyActive: Boolean(curSp.treatyActive),
         treatyCd: Math.max(0, Number(curSp.treatyCd) || 0),
         sabotageStacks: Math.max(0, Math.min(2, Math.floor(Number(curSp.sabotageStacks) || 0))),
@@ -7588,6 +7989,7 @@
       const totalEnergy = state.totalEnergyKWh;
       const totalMoney = state.totalMoneyEarned;
       const reducedMotion = state.reducedMotionUser;
+      const showOfflineModal = state.showOfflineModal !== false;
       const autoPlant = state.autoPlantEnabled;
       const autoUpg = state.autoUpgradeEnabled;
       const autoRods = state.autoRodsEnabled;
@@ -7619,9 +8021,10 @@
       }
       state.totalElapsedSec = totalElapsed;
       state.totalClicks = totalClicks;
-      state.totalEnergyKWh = totalEnergy;
-      state.totalMoneyEarned = totalMoney + (hasStarterKit ? 250 : 0);
+      state.totalEnergyKWh = Math.min(MAX_ECON_VAL, totalEnergy);
+      state.totalMoneyEarned = Math.min(MAX_ECON_VAL, totalMoney + (hasStarterKit ? 250 : 0));
       state.reducedMotionUser = reducedMotion;
+      state.showOfflineModal = showOfflineModal;
       state.autoPlantEnabled = autoPlant;
       state.autoUpgradeEnabled = autoUpg;
       state.autoRodsEnabled = autoRods;
@@ -7642,6 +8045,57 @@
       saveGame();
       logDispatch(`Colony Ark landed on ${destBiome.name}! +${seedsAwarded} World ${seedsAwarded === 1 ? 'Seed' : 'Seeds'} earned.`);
       showToast(`World #${nextWorlds + 1} (${destBiome.name})! +${seedsAwarded} ${seedsAwarded === 1 ? 'Seed' : 'Seeds'} & +${nextWorlds * 100}% output.`);
+    }
+
+    function triggerBigBangRebirth() {
+      const curSp = ensureSpaceState();
+      if (!curSp.universeWon && (curSp.universeMatterRemainingKg === undefined || curSp.universeMatterRemainingKg > 0)) {
+        return false;
+      }
+      if (typeof cancelSceneHoldFn === 'function') cancelSceneHoldFn();
+      const nextUniv = Math.min(30, Math.max(0, Math.floor(Number(curSp.universesLit) || 0)) + 1);
+      const nextPhotonic = Math.pow(2, nextUniv);
+      const keptMedals = Object.assign({}, state.medals || {});
+      const keptChallengesWon = Object.assign({}, state.challengesWon || {});
+      const keptTheme = ['classic', 'obsidian', 'cobalt'].includes(state.uiTheme) ? state.uiTheme : 'classic';
+      const keptRenderMode = ['2d', 'optA', 'optB'].includes(state.renderMode) ? state.renderMode : '2d';
+      const keptReducedMotion = Boolean(state.reducedMotionUser);
+      const keptOfflineModal = state.showOfflineModal !== false;
+      const keptTotalElapsed = Number(state.totalElapsedSec) || 0;
+      const keptTotalClicks = Number(state.totalClicks) || 0;
+
+      state = createFreshState();
+      state.medals = keptMedals;
+      state.challengesWon = keptChallengesWon;
+      state.uiTheme = keptTheme;
+      state.renderMode = keptRenderMode;
+      state.reducedMotionUser = keptReducedMotion;
+      state.showOfflineModal = keptOfflineModal;
+      state.totalElapsedSec = keptTotalElapsed;
+      state.totalClicks = keptTotalClicks;
+      state.tutorialDone = true;
+      state.tutorialStep = 4;
+      state.worldSeed = 1337 + nextUniv * 104729;
+      state.space.universesLit = nextUniv;
+      state.space.photonicMult = nextPhotonic;
+      state.space.universeMatterRemainingKg = UNIVERSE_TOTAL_MATTER_KG;
+      state.space.universeMatterConvertedKg = 0;
+      state.space.universeWon = false;
+      state.space.universeVictoryShown = false;
+
+      inspectedColonyIdx = -1;
+      crankTokens = 3.0;
+      resetLiveTelemetry();
+      ensureSpaceState();
+      recomputeDerived();
+      sampleTelemetryPoint(true);
+      checkMedals();
+      if (typeof resetSkylineCacheFn === 'function') resetSkylineCacheFn();
+      saveGame(false);
+      logDispatch(`Big Bang Rebirth #${nextUniv}: New universe seeded with ×${nextPhotonic} Photonic Constant!`);
+      showToast(`🌌 Big Bang Rebirth! Universe #${nextUniv + 1} · ×${nextPhotonic} Photonic Constant!`);
+      announceAlert(`Big Bang Rebirth complete. Universe ${nextUniv + 1} initialized with ${nextPhotonic}x Photonic Constant.`);
+      return true;
     }
 
     const SAVE_CLOCK_KEY = 'gridlight_clock_v2';
@@ -7811,6 +8265,7 @@
       if (obj.autoUpgradeEnabled !== undefined) base.autoUpgradeEnabled = Boolean(obj.autoUpgradeEnabled);
       if (obj.autoRodsEnabled !== undefined) base.autoRodsEnabled = Boolean(obj.autoRodsEnabled);
       if (obj.reducedMotionUser !== undefined) base.reducedMotionUser = Boolean(obj.reducedMotionUser);
+      if (obj.showOfflineModal !== undefined) base.showOfflineModal = Boolean(obj.showOfflineModal);
 
       base.voltageMode = ['eco', 'nom', 'over'].includes(obj.voltageMode) ? obj.voltageMode : 'nom';
       base.batteryMode = ['backup', 'prep', 'arb'].includes(obj.batteryMode) ? obj.batteryMode : 'backup';
@@ -7882,13 +8337,16 @@
         }
       }
 
+      const rawUnivLit = (obj.space && typeof obj.space === 'object' && !Array.isArray(obj.space))
+        ? Math.floor(clampNum(obj.space.universesLit, 0, 30, 0))
+        : 0;
       base.medals = {};
       if (obj.medals && typeof obj.medals === 'object' && !Array.isArray(obj.medals)) {
         for (let i = 0; i < MEDALS.length; i++) {
           const mid = MEDALS[i].id;
           if (!Object.prototype.hasOwnProperty.call(obj.medals, mid) || obj.medals[mid] !== true) continue;
-          if ((mid === 'm_seed1' || mid === 'm_biomes') && base.worldsSeeded < 1) continue;
-          if (mid === 'm_allbiomes' && base.worldsSeeded < 3) continue;
+          if ((mid === 'm_seed1' || mid === 'm_biomes') && base.worldsSeeded < 1 && rawUnivLit < 1) continue;
+          if (mid === 'm_allbiomes' && base.worldsSeeded < 3 && rawUnivLit < 1) continue;
           base.medals[mid] = true;
         }
       }
@@ -8046,10 +8504,26 @@
         }
       }
 
+      if (obj.space && typeof obj.space === 'object' && !Array.isArray(obj.space)) {
+        base.space.universesLit = rawUnivLit;
+        base.space.photonicMult = Math.pow(2, rawUnivLit);
+      }
+
       if (base.worldsSeeded >= 1 && obj.space && typeof obj.space === 'object' && !Array.isArray(obj.space)) {
         const rawSp = obj.space;
         const sp = base.space;
-        sp.viewMode = rawSp.viewMode === 'space' ? 'space' : 'planet';
+        sp.lastSpaceScale = SPACE_COSMIC_SCALES.includes(rawSp.lastSpaceScale) ? rawSp.lastSpaceScale : 'system';
+        if (SPACE_COSMIC_SCALES.includes(rawSp.cosmicScale) && rawSp.viewMode !== 'planet') {
+          sp.viewMode = 'space';
+          sp.cosmicScale = rawSp.cosmicScale;
+          sp.lastSpaceScale = rawSp.cosmicScale;
+        } else if (rawSp.viewMode === 'space') {
+          sp.viewMode = 'space';
+          sp.cosmicScale = sp.lastSpaceScale;
+        } else {
+          sp.viewMode = 'planet';
+          sp.cosmicScale = 'planet';
+        }
         sp.selectedNode = typeof rawSp.selectedNode === 'string' ? rawSp.selectedNode.slice(0, 24) : 'frontier';
         sp.relaySwarmPct = [20, 60, 90].includes(Number(rawSp.relaySwarmPct)) ? Number(rawSp.relaySwarmPct) : 60;
         sp.doctrine = SPACE_DOCTRINES[rawSp.doctrine] ? rawSp.doctrine : 'doc_balanced';
@@ -8085,6 +8559,29 @@
         }
         sp.ascended = Boolean(sp.wonders.kw_matrioshka);
         sp.ascensionShown = Boolean(sp.ascended && rawSp.ascensionShown);
+        if (!sp.ascended) {
+          sp.lastSpaceScale = 'system';
+          sp.cosmicScale = sp.viewMode === 'space' ? 'system' : 'planet';
+          sp.universeMatterRemainingKg = UNIVERSE_TOTAL_MATTER_KG;
+          sp.universeMatterConvertedKg = 0;
+          sp.universeWon = false;
+          sp.universeVictoryShown = false;
+        } else {
+          if (rawSp.universeMatterConvertedKg !== undefined || rawSp.universeMatterRemainingKg !== undefined) {
+            const convKg = clampNum(rawSp.universeMatterConvertedKg, 0, UNIVERSE_TOTAL_MATTER_KG, 0);
+            const remKg = rawSp.universeMatterRemainingKg !== undefined
+              ? clampNum(rawSp.universeMatterRemainingKg, 0, UNIVERSE_TOTAL_MATTER_KG, Math.max(0, UNIVERSE_TOTAL_MATTER_KG - convKg))
+              : Math.max(0, UNIVERSE_TOTAL_MATTER_KG - convKg);
+            sp.universeMatterRemainingKg = remKg;
+            sp.universeMatterConvertedKg = Math.max(convKg, UNIVERSE_TOTAL_MATTER_KG - remKg);
+          } else {
+            sp.universeMatterRemainingKg = UNIVERSE_TOTAL_MATTER_KG;
+            sp.universeMatterConvertedKg = 0;
+          }
+          sp.universeWon = Boolean(rawSp.universeWon && sp.universeMatterRemainingKg <= 0);
+          if (sp.universeMatterRemainingKg <= 0) sp.universeWon = true;
+          sp.universeVictoryShown = Boolean(sp.universeWon && rawSp.universeVictoryShown);
+        }
         sp.treatyActive = Boolean(rawSp.treatyActive);
         sp.treatyCd = clampNum(rawSp.treatyCd, 0, 15.0, 0);
         sp.sabotageStacks = Math.floor(clampNum(rawSp.sabotageStacks, 0, 2, 0));
@@ -8235,6 +8732,8 @@
           const highPop0 = state.highestPopWorld;
           const highSz0 = state.highestSize;
           const sizeReached0 = Array.isArray(state.sizeReachedAt) ? state.sizeReachedAt.slice() : null;
+          const bat0 = isSpaceUnlocked() ? (state.space.orbitalBatTWh || 0) : 0;
+          const drones0 = isSpaceUnlocked() ? (state.space.drones || 0) : 0;
 
           const crRem = (state.crisis && (state.crisis.pending || state.crisis.active))
             ? ((state.crisis.waitSec || 0) + (state.crisis.secLeft || 0) + (state.crisis.pending ? 30.05 : 0.05))
@@ -8274,7 +8773,7 @@
               state.totalMoneyEarned = Math.min(MAX_ECON_VAL, totM0 + dtm);
               state.highestMoney = Math.max(highM0, state.money);
               state.stockDividendsEarned = Math.min(MAX_ECON_VAL, div0 + ddiv);
-              state.totalEnergyKWh = en0 + den;
+              state.totalEnergyKWh = Math.min(MAX_ECON_VAL, en0 + den);
               state.labValue = Math.min(MAX_ECON_VAL, lab0 + dlab);
             }
           }
@@ -8324,6 +8823,11 @@
                   }
                 }
               }
+              const preDemKW = state.population * derived.powerPerPersonKW * loadMesa + derived.fixedLoadKW;
+              const preOffBrown = derived.avgSupplyKW + 1e-6 < preDemKW;
+              relaxSteadyApproval(remSec, preOffBrown);
+              recomputeDerived();
+
               const loadCeil = state.batteryMode === 'prep' ? 0.90 : 0.97;
               const civicSupplyKW = Math.max(0, derived.avgSupplyKW - derived.fixedLoadKW);
               const rawTargetPop = Math.max(START_POP, (civicSupplyKW * loadCeil * getDemandPullFactor()) / derived.powerPerPersonKW);
@@ -8337,14 +8841,21 @@
 
               const offDemKW = state.population * derived.powerPerPersonKW * loadMesa + derived.fixedLoadKW;
               const offBrown = derived.avgSupplyKW + 1e-6 < offDemKW;
-              relaxSteadyApproval(remSec, offBrown);
-              recomputeDerived();
+              if (offBrown !== preOffBrown) {
+                relaxSteadyApproval(remSec, offBrown);
+                recomputeDerived();
+              }
               const netPerSec = calcSteadyNetRevenuePerSec();
               live.avgIncomePerSec = netPerSec;
               const prevRoll = Number.isFinite(state.rollingIncomePerSec) ? Math.max(0, state.rollingIncomePerSec) : 1.5;
               state.rollingIncomePerSec = prevRoll + (netPerSec - prevRoll) * (1 - Math.exp(-remSec / 20.0));
               updateMarket(remSec, netPerSec, true, offBrown);
 
+              const offExportKW = Math.max(0, derived.avgSupplyKW - offDemKW);
+              const labFracOff = Math.max(0, Math.min(1, (Number(state.labSplit) || 0) / 100));
+              const remLabEarned = offExportKW > 0 && labFracOff > 0
+                ? offExportKW * labFracOff * derived.priceBase * getLabRateMult() * remSec * offRate
+                : 0;
               const offDivEarned = calcStockDividendPerSec(netPerSec, offBrown) * remSec * offRate;
               const remEnergyKWh = derived.avgSupplyKW * remSec * offRate;
               const remMoneyEarned = netPerSec * remSec * offRate + offDivEarned;
@@ -8352,7 +8863,10 @@
               state.money = Math.min(MAX_ECON_VAL, state.money + remMoneyEarned);
               state.totalMoneyEarned = Math.min(MAX_ECON_VAL, state.totalMoneyEarned + remMoneyEarned);
               state.stockDividendsEarned = Math.min(MAX_ECON_VAL, (state.stockDividendsEarned || 0) + offDivEarned);
-              state.totalEnergyKWh += remEnergyKWh;
+              state.totalEnergyKWh = Math.min(MAX_ECON_VAL, state.totalEnergyKWh + remEnergyKWh);
+              if (remLabEarned > 0) {
+                state.labValue = Math.min(MAX_ECON_VAL, (state.labValue || 0) + remLabEarned);
+              }
               if (state.money > state.highestMoney) state.highestMoney = state.money;
 
               state.worldElapsedSec += remSec;
@@ -8366,12 +8880,25 @@
 
           const totalOffEnergy = Math.max(0, state.totalEnergyKWh - en0);
           const totalOffMoney = Math.max(0, state.money - m0);
+          const totalOffLab = Math.max(0, (state.labValue || 0) - lab0);
+          const popDelta = Math.max(0, state.population - pop0);
+          const batDeltaTWh = isSpaceUnlocked() ? Math.max(0, (state.space.orbitalBatTWh || 0) - bat0) : 0;
+          const dronesDelta = isSpaceUnlocked() ? Math.max(0, (state.space.drones || 0) - drones0) : 0;
           checkSizeUnlocks();
           if (state.activeChallenge) checkChallengeCompletion();
           checkMedals();
           saveGame(false);
-          if (totalOffEnergy > 0 || totalOffMoney > 0 || derived.avgSupplyKW > 0) {
-            openOfflineModal(awaySec, offRate, totalOffEnergy, totalOffMoney);
+          if (state.showOfflineModal !== false && (totalOffEnergy > 0 || totalOffMoney > 0 || totalOffLab > 0 || derived.avgSupplyKW > 0)) {
+            openOfflineModal({
+              awaySec,
+              rate: offRate,
+              energyKWh: totalOffEnergy,
+              moneyEarned: totalOffMoney,
+              labEarned: totalOffLab,
+              popDelta,
+              batDeltaTWh,
+              dronesDelta
+            }, false);
           }
         } else {
           writeMonotonicClock(nowMs);
@@ -8421,13 +8948,92 @@
       return ok;
     }
 
-    function openOfflineModal(awaySec, rate, energyKWh, moneyEarned) {
-      document.getElementById('offline-time-text').textContent =
-        `Your grid ran while you were away for ${fmtDuration(awaySec)} (capped at 7 days).`;
-      document.getElementById('offline-rate-val').textContent = Math.round(rate * 100) + '%';
-      document.getElementById('offline-energy-val').textContent = fmtEnergy(energyKWh, true);
-      document.getElementById('offline-money-val').textContent = '+' + fmtMoney(moneyEarned);
-      document.getElementById('offline-modal').classList.add('open');
+    function formatOfflineGridCondition() {
+      if (state.upgrades['auto_drones'] || isWonderBuilt('kw_matrioshka')) {
+        return 'Auto-Drones 100%';
+      }
+      let totalUnits = 0;
+      let weightedCond = 0;
+      let minCond = 1.0;
+      for (let i = 0; i < PLANTS.length; i++) {
+        const cnt = state.plants[i] || 0;
+        if (cnt > 0) {
+          const c = typeof state.plantCond[i] === 'number' ? state.plantCond[i] : 1.0;
+          totalUnits += cnt;
+          weightedCond += cnt * c;
+          if (c < minCond) minCond = c;
+        }
+      }
+      if (totalUnits <= 0) return '100% Ready';
+      const avgPct = Math.round((weightedCond / totalUnits) * 100);
+      const minPct = Math.round(minCond * 100);
+      return minPct === avgPct ? `${avgPct}% Avg` : `${minPct}% Min · ${avgPct}% Avg`;
+    }
+
+    function openOfflineModal(reportOrSec, forceOrRate = false, legacyEnergyKWh = 0, legacyMoney = 0) {
+      const rep = (reportOrSec && typeof reportOrSec === 'object')
+        ? reportOrSec
+        : {
+            awaySec: Number(reportOrSec) || 0,
+            rate: Number(forceOrRate) || 0.25,
+            energyKWh: Number(legacyEnergyKWh) || 0,
+            moneyEarned: Number(legacyMoney) || 0,
+            labEarned: 0,
+            popDelta: 0,
+            batDeltaTWh: 0,
+            dronesDelta: 0
+          };
+      const forceOpen = (reportOrSec && typeof reportOrSec === 'object') ? Boolean(forceOrRate) : true;
+      if (!forceOpen && state.showOfflineModal === false) return;
+
+      const awaySec = Math.max(0, Number(rep.awaySec) || 0);
+      const rate = Math.max(0, Number(rep.rate) || 0.25);
+      const energyKWh = Math.max(0, Number(rep.energyKWh) || 0);
+      const moneyEarned = Math.max(0, Number(rep.moneyEarned) || 0);
+      const labEarned = Math.max(0, Number(rep.labEarned) || 0);
+      const popDelta = Math.max(0, Number(rep.popDelta) || 0);
+      const tierName = CITY_SIZES[getCurrentSizeIndex(state.population)].name;
+
+      const timeEl = document.getElementById('offline-time-text');
+      const rateEl = document.getElementById('offline-rate-val');
+      const moneyEl = document.getElementById('offline-money-val');
+      const labEl = document.getElementById('offline-lab-val');
+      const popEl = document.getElementById('offline-pop-val');
+      const condEl = document.getElementById('offline-cond-val');
+      const extraLblEl = document.getElementById('offline-extra-lbl');
+      const energyEl = document.getElementById('offline-energy-val');
+      const spaceBoxEl = document.getElementById('offline-space-box');
+
+      if (timeEl) {
+        timeEl.textContent = `Your utility ran autonomously for ${fmtDuration(awaySec)} (${fmtEnergy(energyKWh, true)} delivered · capped at 7d).`;
+      }
+      if (rateEl) rateEl.textContent = `${fmtDuration(awaySec)} · ${Math.round(rate * 100)}%`;
+      if (moneyEl) moneyEl.textContent = `+${fmtMoney(moneyEarned)}`;
+      if (labEl) labEl.textContent = `+${fmtMoney(labEarned)} Lab`;
+      if (popEl) popEl.textContent = `+${fmtPop(Math.floor(popDelta))} · ${tierName}`;
+      if (condEl) condEl.textContent = formatOfflineGridCondition();
+
+      if (isSpaceUnlocked()) {
+        const sp = ensureSpaceState();
+        const batGain = Math.max(0, Number(rep.batDeltaTWh) || 0);
+        const drGain = Math.max(0, Math.floor(Number(rep.dronesDelta) || 0));
+        const treatyTag = sp.treatyActive ? 'Treaty On' : (sp.battle && sp.battle.active ? 'Swarm Active' : 'Treaty Off');
+        if (extraLblEl) extraLblEl.textContent = 'Orbital & Space Shift';
+        if (energyEl) energyEl.textContent = `+${fmtSpaceEnergy(batGain)} · +${fmtPop(drGain)} Dr · ${treatyTag}`;
+      } else {
+        if (extraLblEl) extraLblEl.textContent = 'Energy Delivered';
+        if (energyEl) energyEl.textContent = fmtEnergy(energyKWh, true);
+      }
+      if (spaceBoxEl) spaceBoxEl.style.display = 'none';
+      if (typeof stopAllCrankHoldsFn === 'function') stopAllCrankHoldsFn();
+      const modalEl = document.getElementById('offline-modal');
+      if (modalEl) modalEl.classList.add('open');
+      const closeBtn = document.getElementById('offline-close-btn');
+      if (closeBtn) {
+        setTimeout(() => {
+          if (modalEl && modalEl.classList.contains('open')) closeBtn.focus();
+        }, 0);
+      }
     }
 
     let toastTimeout = null;
@@ -8505,7 +9111,7 @@
           state.earnedSeeds = Math.max(state.worldsSeeded, Math.min(state.worldsSeeded * 3, state.earnedSeeds || state.worldsSeeded));
         }
         const sp = ensureSpaceState();
-        if (openMap) sp.viewMode = 'space';
+        if (openMap) setSpaceViewMode('space');
         return sp;
       }
 
@@ -8522,6 +9128,7 @@
         );
         live.avgIncomePerSec = honestNow;
         live.incomePerSec = honestNow;
+        live.labPerSec = calcSteadyLabPerSec();
         if (isSpaceUnlocked()) {
           const sp = ensureSpaceState();
           const tel = calcSpaceTelemetry();
@@ -8530,6 +9137,7 @@
         }
         checkSizeUnlocks();
         checkMedals();
+        sampleAnalyticsPoint(false);
         if (typeof resetSkylineCacheFn === 'function') resetSkylineCacheFn();
         if (msg) {
           logDispatch(`[Playtest] ${msg}`);
@@ -8548,7 +9156,7 @@
           state.plants[2] = Math.max(state.plants[2], 4);
           grantCheatCash(Math.max(state.money, 15000), true);
           state.labValue = Math.min(MAX_ECON_VAL, Math.max(state.labValue || 0, 2000));
-          if (isSpaceUnlocked()) ensureSpaceState().viewMode = 'planet';
+          if (isSpaceUnlocked()) setSpaceViewMode('planet');
           return finalizeCheat('Jumped to Village ($15K, Government & Market unlocked).');
         }
         case 'preset_megacity': {
@@ -8559,7 +9167,7 @@
           state.plants[7] = Math.max(state.plants[7], 75);
           grantCheatCash(Math.max(state.money, 2e9), true);
           state.labValue = Math.min(MAX_ECON_VAL, Math.max(state.labValue || 0, 250e6));
-          if (isSpaceUnlocked()) ensureSpaceState().viewMode = 'planet';
+          if (isSpaceUnlocked()) setSpaceViewMode('planet');
           return finalizeCheat('Jumped to Megacity ($2B, Nuclear baseload online).');
         }
         case 'preset_ecumeno': {
@@ -8569,7 +9177,7 @@
           state.plants[10] = Math.max(state.plants[10], 7000);
           grantCheatCash(Math.max(state.money, 50e12), true);
           state.labValue = Math.min(MAX_ECON_VAL, Math.max(state.labValue || 0, 5e12));
-          if (isSpaceUnlocked()) ensureSpaceState().viewMode = 'planet';
+          if (isSpaceUnlocked()) setSpaceViewMode('planet');
           return finalizeCheat('Jumped to Ecumenopolis (540B pop · Colony Ark ready).');
         }
         case 'preset_space': {
@@ -8624,6 +9232,35 @@
           simulateStep(900);
           return finalizeCheat('Fast-forwarded simulation +15m.');
         }
+        case 'sim_offline_1h': {
+          if (totalPlants(state) === 0) ensureTierPowered(1, 90);
+          const offRate = state.upgrades['auto_offline'] ? 1.0 : 0.25;
+          const simSec = 3600;
+          const m0 = state.money;
+          const en0 = state.totalEnergyKWh;
+          const lab0 = state.labValue || 0;
+          const pop0 = state.population;
+          const bat0 = isSpaceUnlocked() ? (state.space.orbitalBatTWh || 0) : 0;
+          const dr0 = isSpaceUnlocked() ? (state.space.drones || 0) : 0;
+          settleLargeGap(simSec * offRate);
+          const dMoney = Math.max(0, state.money - m0);
+          const dEnergy = Math.max(0, state.totalEnergyKWh - en0);
+          const dLab = Math.max(0, (state.labValue || 0) - lab0);
+          const dPop = Math.max(0, state.population - pop0);
+          const dBat = isSpaceUnlocked() ? Math.max(0, (state.space.orbitalBatTWh || 0) - bat0) : 0;
+          const dDr = isSpaceUnlocked() ? Math.max(0, (state.space.drones || 0) - dr0) : 0;
+          openOfflineModal({
+            awaySec: simSec,
+            rate: offRate,
+            energyKWh: dEnergy,
+            moneyEarned: dMoney,
+            labEarned: dLab,
+            popDelta: dPop,
+            batDeltaTWh: dBat,
+            dronesDelta: dDr
+          }, true);
+          return finalizeCheat(`Simulated 1h Offline Shift (${Math.round(offRate * 100)}% rate).`);
+        }
         case 'toggle_day': {
           const isDay = state.dayTime >= 0.25 && state.dayTime < 0.76;
           state.dayTime = isDay ? 0.86 : 0.50;
@@ -8658,6 +9295,7 @@
             accruedCash: 0,
             accruedLab: 0
           };
+          announceAlert(`Valley Incident: ${pick.name}. ${pick.desc}`);
           return finalizeCheat(`Triggered Grid Incident: ${pick.name}.`);
         }
         case 'mkt_bull':
@@ -8722,7 +9360,7 @@
             state.worldBiome = 'archipelago';
           }
           const sp = ensureSpaceState();
-          sp.viewMode = 'space';
+          setSpaceViewMode('space');
           return finalizeCheat(`Commissioned Sister World #${sp.colonies.length} on Laser Relay network.`);
         }
         case 'space_drones': {
@@ -8735,7 +9373,7 @@
           const tel = calcSpaceTelemetry();
           sp.orbitalBatTWh = tel.maxBatTWh;
           sp.overchargeCd = 0;
-          return finalizeCheat(`Orbital Battery Bastion charged to ${tel.maxBatTWh.toFixed(0)} TWh.`);
+          return finalizeCheat(`Orbital Battery Bastion charged to ${fmtSpaceEnergy(tel.maxBatTWh)}.`);
         }
         case 'space_stations': {
           const sp = ensureSpaceForCheat(false);
@@ -8760,6 +9398,7 @@
             accruedCash: 0,
             accruedLab: 0
           };
+          announceAlert(`Deep-Space Event: ${pick.name}. ${pick.desc}`);
           return finalizeCheat(`Deep-Space Event triggered: ${pick.name}.`);
         }
         case 'space_win': {
@@ -8811,6 +9450,23 @@
           if (targetId === 'chal_eclipse' && state.uiTheme === 'classic') state.uiTheme = 'obsidian';
           return finalizeCheat(`Completed Challenge: ${ch.name} (${getChallengesWonCount()}/${CHALLENGE_MODES.length} won)!`);
         }
+        case 'test_universe_win': {
+          ensureTierPowered(Math.max(10, state.highestSize), Math.max(state.population, 540e9));
+          const sp = ensureSpaceForCheat(true);
+          sp.sectorsWon = Math.max(4, sp.sectorsWon || 0);
+          sp.sectorTier = Math.max(sp.sectorsWon + 1, sp.sectorTier || 5);
+          sp.wonders = { kw_starlifter: true, kw_wormhole: true, kw_penrose: true, kw_matrioshka: true };
+          sp.ascended = true;
+          sp.ascensionShown = true;
+          sp.cosmicScale = 'universe';
+          sp.lastSpaceScale = 'universe';
+          sp.universeMatterConvertedKg = UNIVERSE_TOTAL_MATTER_KG;
+          sp.universeMatterRemainingKg = 0;
+          sp.universeWon = true;
+          sp.universeVictoryShown = false;
+          announceAlert('Universal Gridlight achieved! All observable baryonic matter transmuted into pure photonic radiance.');
+          return finalizeCheat('Universal Gridlight Finale triggered (1.50e+53 kg converted to light)!');
+        }
         default:
           return false;
       }
@@ -8825,9 +9481,12 @@
       STOCK_FEE, STOCK_HOLD_CD, STOCK_HIST_LEN, STOCK_ASSETS, STOCK_MAP,
       SPACE_STATIONS, SPACE_STATION_MAP, SPACE_DOCTRINES, SPACE_EVENTS, SPACE_EVENT_MAP, RIVAL_SECTOR_NAMES,
       RD_BRANCHES, RD_TECH_NODES, RD_TECH_MAP, KARDASHEV_WONDERS, WONDER_MAP, CHALLENGE_MODES, CHALLENGE_MAP,
+      COSMIC_SCALES, SPACE_COSMIC_SCALES, SOLAR_LUMINOSITY_W, EARTH_MASS_KG, SOLAR_MASS_KG, SPEED_OF_LIGHT_SQ,
+      UNIVERSE_TOTAL_MATTER_KG, ANALYTICS_HIST_LEN,
       getState: () => state,
       derived, live, visualEffects,
-      calcSunlight, fmtMoney, fmtPower, fmtEnergy, fmtPop, fmtDuration, fmtShares,
+      calcSunlight, fmtMoney, fmtPower, fmtEnergy, fmtSpacePower, fmtSpaceEnergy, fmtMassKg, fmtPop, fmtDuration, fmtShares,
+      calcKardashevIndex, calcCivilizationWatts, calcSteadyLabPerSec,
       recomputeDerived, getUnitRatedKW, getUnitInstantKW, getUnitAvgKW, getPlantMaintMult, getPlantServiceCost,
       getCrankYieldKWh, getEffectivePrice, getPlantCost, getMaxAffordable, getCurrentSizeIndex,
       hasPerk, getTotalSeeds, getAvailableSeeds, getWorldBiome,
@@ -8835,7 +9494,7 @@
       isWonderBuilt, getWonderCount, canUnlockWonder, buyKardashevWonder,
       togglePowerTreaty, runRivalSabotage, getEnvoyCost, sendSectorEnvoy, calcTreatyRevenuePerSec,
       hasChallengeWon, getChallengesWonCount, startOrAbortChallenge, setUiTheme, setRenderMode,
-      getEffectiveStockFee, sampleTelemetryPoint,
+      getEffectiveStockFee, sampleTelemetryPoint, sampleAnalyticsPoint,
       isMegaBuilt, isMegaActive, getMegaCost,
       isIntertieBuilt, isIntertieActive, getActiveIntertieCount, getIntertieMinSupplyKW, canEnergizeIntertie,
       hasMedal, getMedalCount,
@@ -8844,7 +9503,7 @@
       isSpaceUnlocked, ensureSpaceState, getInspectedColonyIndex, setInspectedColonyIndex,
       getSisterColonyEqFloor, getSisterLocalLabBonusFrac, getFrontierDownlinkMult, getStationLevel, getStationCost, buySpaceStation,
       getDroneWingInfo, buyDroneWing, getRivalSectorInfo, calcSpaceTelemetry,
-      setSpaceViewMode, setRelaySwarmPct, setSpaceDoctrine, setColonyTrim, setColonyRelayPct, tuneColonyPlanet, tuneAllColonyPlanets,
+      setSpaceViewMode, setCosmicScale, setRelaySwarmPct, setSpaceDoctrine, setColonyTrim, setColonyRelayPct, tuneColonyPlanet, tuneAllColonyPlanets,
       engageOrRetreatSwarm, triggerBastionOvercharge, chooseSpaceEventOption,
       getPeakMult, getMaxLabDiscountFrac, getLabRateMult,
       isGovChartered, getMaxPolicySlots, getActivePolicyCount, isPolicyActive, getGovRegime,
@@ -8856,8 +9515,9 @@
       logDispatch, adjustTariff, setVoltageMode, getTariffFactor, getDemandPullFactor,
       getUpgradeDiscount, getUpgradeEffectiveCost, getExportRate, cycleWeather, resetLiveTelemetry,
       simulateStep, doCrank, buyPlant, servicePlant, serviceAllPlants, buyUpgrade, getAvailableUpgrades,
-      spawnBallLightning, collectBallLightning, seedNewWorld, runCheat,
-      saveGame, wipeSave, loadGame, exportSaveCode, importSaveCode, createFreshState, applyLoadedObject, showToast
+      spawnBallLightning, collectBallLightning, seedNewWorld, triggerBigBangRebirth, runCheat,
+      saveGame, wipeSave, loadGame, exportSaveCode, importSaveCode, createFreshState, applyLoadedObject,
+      openOfflineModal, announceAlert, showToast
     };
 
     function isReducedMotion() {
@@ -10994,12 +11654,12 @@
         const cn = colNodes[i];
         const sel = sp.selectedNode === `col_${cn.idx}`;
         const tuned = (cn.col.tuneSec || 0) > 0;
-        const beamedTxt = cn.out.beamedTW.toFixed(1);
+        const beamedTxt = GL.fmtSpacePower(cn.out.beamedTW);
         drawPlanetOrb(cn.x, cn.y, cn.r, cn.col.biome, 0.92, sel, tuned, cn.idx + 1);
         drawNodeLabel(
           cn.x, cn.y + cn.r + 5,
           `World #${cn.col.worldNum}`,
-          sel ? (compact ? `${beamedTxt}TW · Zoom` : `${beamedTxt} TW · Click to Zoom`) : `${beamedTxt} TW`,
+          sel ? (compact ? `${beamedTxt} · Zoom` : `${beamedTxt} · Click to Zoom`) : beamedTxt,
           sel || tuned
         );
         spaceHitNodes.push({ x: cn.x, y: cn.y, r: cn.r + 14, kind: 'colony', idx: cn.idx });
@@ -11059,7 +11719,7 @@
         drawNodeLabel(
           pos.x, pos.y + hexR + 4,
           compact ? pos.short : pos.label,
-          sid === 'st_relay' ? `${tel.totalRelayTW.toFixed(1)} TW` : (lv > 0 ? `Lv ${lv}` : 'Build'),
+          sid === 'st_relay' ? GL.fmtSpacePower(tel.totalRelayTW) : (lv > 0 ? `Lv ${lv}` : 'Build'),
           sid === 'st_relay'
         );
         spaceHitNodes.push({ x: pos.x, y: pos.y, r: hexR + 14, kind: 'station', id: sid });
@@ -11137,11 +11797,11 @@
         ctx.textAlign = 'left';
         ctx.font = '700 10px "Inter", system-ui, sans-serif';
         ctx.fillStyle = sp.battle.active ? '#ffd980' : '#f2ead9';
-        ctx.fillText(`Sector ${tel.sector.tier} · ${sp.battle.active ? 'CLASHING' : 'FRONTIER'}`, px + 8, py + 13);
+        ctx.fillText(`Sector ${tel.sector.tier} · ${sp.battle.active ? 'CLASHING' : 'FRONTIER'}`, px + 8, py + 13, plaqueW - 14);
 
         ctx.font = '600 9.5px "JetBrains Mono", monospace';
         ctx.fillStyle = tel.playerCombatTW >= tel.sector.rivalTW ? '#a8e4a0' : '#f4b87a';
-        ctx.fillText(`${tel.playerCombatTW.toFixed(1)} vs ${tel.sector.rivalTW.toFixed(1)} TW`, px + 8, py + 26);
+        ctx.fillText(`${GL.fmtSpacePower(tel.playerCombatTW)} vs ${GL.fmtSpacePower(tel.sector.rivalTW)}`, px + 8, py + 26, plaqueW - 14);
 
         const barX = px + 8, barY = py + 33, barW = plaqueW - 16, barH = 6;
         ctx.fillStyle = 'rgba(235, 92, 68, 0.38)';
@@ -13059,11 +13719,11 @@ void main() {
           const p2 = projectTo2D(w.camera, cp.wx, cp.wy, cp.wz);
           if (!p2) continue;
           const lx = compact ? Math.max(36, Math.min(cw - 36, p2.x)) : p2.x;
-          const beamedTxt = cp.out.beamedTW.toFixed(1);
+          const beamedTxt = GL.fmtSpacePower(cp.out.beamedTW);
           drawNodeLabel(
             lx, p2.y + 18,
             `World #${cp.col.worldNum}`,
-            cp.sel ? (compact ? `${beamedTxt}TW · Zoom` : `${beamedTxt} TW · Click to Zoom`) : `${beamedTxt} TW`,
+            cp.sel ? (compact ? `${beamedTxt} · Zoom` : `${beamedTxt} · Click to Zoom`) : beamedTxt,
             cp.sel || cp.tuned
           );
           spaceHitNodes.push({ x: p2.x, y: p2.y, r: 30, kind: 'colony', idx: cp.cIdx });
@@ -13093,7 +13753,7 @@ void main() {
           drawNodeLabel(
             p2.x, p2.y + 17,
             compact ? meta.short : meta.label,
-            sid === 'st_relay' ? `${tel.totalRelayTW.toFixed(1)} TW` : (lv > 0 ? `Lv ${lv}` : 'Build'),
+            sid === 'st_relay' ? GL.fmtSpacePower(tel.totalRelayTW) : (lv > 0 ? `Lv ${lv}` : 'Build'),
             sid === 'st_relay'
           );
           spaceHitNodes.push({ x: p2.x, y: p2.y, r: 28, kind: 'station', id: sid });
@@ -13131,10 +13791,10 @@ void main() {
             ctx.textAlign = 'left';
             ctx.font = '700 10px "Inter", system-ui, sans-serif';
             ctx.fillStyle = sp.battle.active ? '#ffd980' : '#f2ead9';
-            ctx.fillText(`Sector ${tel.sector.tier} · ${sp.battle.active ? 'CLASHING' : 'FRONTIER'}`, px + 8, py + 13);
+            ctx.fillText(`Sector ${tel.sector.tier} · ${sp.battle.active ? 'CLASHING' : 'FRONTIER'}`, px + 8, py + 13, plaqueW - 14);
             ctx.font = '600 9.5px "JetBrains Mono", monospace';
             ctx.fillStyle = tel.playerCombatTW >= tel.sector.rivalTW ? '#a8e4a0' : '#f4b87a';
-            ctx.fillText(`${tel.playerCombatTW.toFixed(1)} vs ${tel.sector.rivalTW.toFixed(1)} TW`, px + 8, py + 26);
+            ctx.fillText(`${GL.fmtSpacePower(tel.playerCombatTW)} vs ${GL.fmtSpacePower(tel.sector.rivalTW)}`, px + 8, py + 26, plaqueW - 14);
             const barX = px + 8, barY = py + 33, barW = plaqueW - 16;
             ctx.fillStyle = 'rgba(235, 92, 68, 0.38)';
             ctx.fillRect(barX, barY, barW, 6);
@@ -14220,6 +14880,7 @@ void main() {
       statsGrid: document.getElementById('stats-grid'),
       optWatch: document.getElementById('opt-watch-toggle'),
       optReduced: document.getElementById('opt-reduced-motion'),
+      optOfflineModal: document.getElementById('opt-offline-modal'),
       saveCodeBox: document.getElementById('save-code-box'),
       btnSaveNow: document.getElementById('btn-save-now'),
       btnExport: document.getElementById('btn-export-save'),
@@ -14306,6 +14967,21 @@ void main() {
       rdNodesCount: document.getElementById('rd-nodes-count'),
       rdBranchesGrid: document.getElementById('rd-branches-grid'),
 
+      btnToggleAnalytics: document.getElementById('btn-toggle-analytics'),
+      analyticsChevron: document.getElementById('analytics-chevron'),
+      gridAnalyticsBody: document.getElementById('grid-analytics-body'),
+      sparkCanvasPower: document.getElementById('spark-canvas-power'),
+      sparkCanvasQuality: document.getElementById('spark-canvas-quality'),
+      sparkCanvasEcon: document.getElementById('spark-canvas-econ'),
+      sparkLblPower: document.getElementById('spark-lbl-power'),
+      sparkLblQuality: document.getElementById('spark-lbl-quality'),
+      sparkLblEcon: document.getElementById('spark-lbl-econ'),
+      btnToggleSpaceAnalytics: document.getElementById('btn-toggle-space-analytics'),
+      spaceAnalyticsChevron: document.getElementById('space-analytics-chevron'),
+      spaceAnalyticsBody: document.getElementById('space-analytics-body'),
+      sparkCanvasSpace: document.getElementById('spark-canvas-space'),
+      sparkLblSpace: document.getElementById('spark-lbl-space'),
+
       marketFeeNote: document.getElementById('market-fee-note'),
       spaceWondersSub: document.getElementById('space-wonders-sub'),
       spaceWondersList: document.getElementById('space-wonders-list'),
@@ -14335,11 +15011,16 @@ void main() {
       challengesList: document.getElementById('challenges-list'),
 
       victoryModal: document.getElementById('victory-modal'),
+      vicMatterVal: document.getElementById('vic-matter-val'),
       vicWorldsVal: document.getElementById('vic-worlds-val'),
       vicSectorsVal: document.getElementById('vic-sectors-val'),
       vicBadgesVal: document.getElementById('vic-badges-val'),
       vicTimeVal: document.getElementById('vic-time-val'),
+      vicBlessingVal: document.getElementById('vic-blessing-val'),
       victoryClose: document.getElementById('victory-close-btn'),
+      victoryBigBang: document.getElementById('victory-bigbang-btn'),
+      btnReopenVictory: document.getElementById('btn-reopen-victory'),
+      btnSpaceReopenVictory: document.getElementById('btn-space-reopen-victory'),
 
       btnViewFrontier: document.getElementById('btn-view-frontier'),
       btnHeaderSystem: document.getElementById('btn-header-system'),
@@ -14901,15 +15582,16 @@ void main() {
     }
 
     const STAT_DEFS = [
-      { key: 'pop',     label: 'Population (Current / Peak)' },
-      { key: 'eff',     label: 'Demand per Person' },
-      { key: 'avgSup',  label: 'Reliable Avg Supply' },
-      { key: 'totEn',   label: 'Total Energy Delivered' },
-      { key: 'totMon',  label: 'Lifetime Revenue' },
-      { key: 'market',  label: 'Exchange P&L / Dividends' },
-      { key: 'clicks',  label: 'Dynamo Cranks (World / All)' },
-      { key: 'plants',  label: 'Plants & Upgrades Owned' },
-      { key: 'time',    label: 'World Time / Total Time' }
+      { key: 'pop',       label: 'Population (Current / Peak)' },
+      { key: 'eff',       label: 'Demand per Person' },
+      { key: 'avgSup',    label: 'Reliable Avg Supply' },
+      { key: 'kardashev', label: 'Kardashev Scale & Cosmic Tier' },
+      { key: 'totEn',     label: 'Total Energy Delivered' },
+      { key: 'totMon',    label: 'Lifetime Revenue' },
+      { key: 'market',    label: 'Exchange P&L / Dividends' },
+      { key: 'clicks',    label: 'Dynamo Cranks (World / All)' },
+      { key: 'plants',    label: 'Plants & Upgrades Owned' },
+      { key: 'time',      label: 'World Time / Total Time' }
     ];
     const statValEls = {};
     STAT_DEFS.forEach((d) => {
@@ -15190,12 +15872,255 @@ void main() {
       });
     }
 
+    function syncTablistAria(focusActive = false) {
+      const btns = document.querySelectorAll('.console-tabs .tab-btn');
+      for (let i = 0; i < btns.length; i++) {
+        const b = btns[i];
+        const isAct = b.dataset.tab === activeTab;
+        b.classList.toggle('active', isAct);
+        b.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        b.setAttribute('tabindex', isAct ? '0' : '-1');
+        if (focusActive && isAct) b.focus();
+      }
+    }
+
+    const consoleTablistEl = document.querySelector('.console-tabs');
+    if (consoleTablistEl) {
+      consoleTablistEl.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+        const visBtns = Array.from(consoleTablistEl.querySelectorAll('.tab-btn')).filter((b) => getComputedStyle(b).display !== 'none');
+        if (visBtns.length === 0) return;
+        e.preventDefault();
+        const curIdx = Math.max(0, visBtns.findIndex((b) => b.dataset.tab === activeTab));
+        let nextIdx = curIdx;
+        if (e.key === 'ArrowRight') nextIdx = (curIdx + 1) % visBtns.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (curIdx - 1 + visBtns.length) % visBtns.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = visBtns.length - 1;
+        const target = visBtns[nextIdx];
+        if (target && target.dataset.tab) {
+          switchConsoleTab(target.dataset.tab);
+          target.focus();
+        }
+      });
+    }
+
+    let gridAnalyticsOpen = true;
+    let spaceAnalyticsOpen = true;
+    if (els.btnToggleAnalytics) {
+      els.btnToggleAnalytics.addEventListener('click', () => {
+        gridAnalyticsOpen = !gridAnalyticsOpen;
+        els.btnToggleAnalytics.setAttribute('aria-expanded', gridAnalyticsOpen ? 'true' : 'false');
+        if (els.analyticsChevron) els.analyticsChevron.textContent = gridAnalyticsOpen ? '▾' : '▸';
+        if (els.gridAnalyticsBody) els.gridAnalyticsBody.classList.toggle('collapsed', !gridAnalyticsOpen);
+        if (gridAnalyticsOpen) updateGridAnalyticsUI();
+      });
+    }
+    if (els.btnToggleSpaceAnalytics) {
+      els.btnToggleSpaceAnalytics.addEventListener('click', () => {
+        spaceAnalyticsOpen = !spaceAnalyticsOpen;
+        els.btnToggleSpaceAnalytics.setAttribute('aria-expanded', spaceAnalyticsOpen ? 'true' : 'false');
+        if (els.spaceAnalyticsChevron) els.spaceAnalyticsChevron.textContent = spaceAnalyticsOpen ? '▾' : '▸';
+        if (els.spaceAnalyticsBody) els.spaceAnalyticsBody.classList.toggle('collapsed', !spaceAnalyticsOpen);
+        if (spaceAnalyticsOpen) updateSpaceAnalyticsUI();
+      });
+    }
+
+    function drawDualSparklineCanvas(canvasEl, pts, getA, getB, colorA, colorB, fixedMinA, fixedMaxA, fixedMinB, fixedMaxB) {
+      if (!canvasEl || !Array.isArray(pts) || pts.length === 0) return;
+      const cssW = Math.round(canvasEl.clientWidth || 0);
+      const cssH = 46;
+      if (cssW <= 8) return;
+      const ratio = Math.min(2, window.devicePixelRatio || 1);
+      const targetW = Math.round(cssW * ratio);
+      const targetH = Math.round(cssH * ratio);
+      if (canvasEl.width !== targetW || canvasEl.height !== targetH) {
+        canvasEl.width = targetW;
+        canvasEl.height = targetH;
+      }
+      const sctx = canvasEl.getContext('2d');
+      if (!sctx) return;
+      sctx.save();
+      sctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      sctx.clearRect(0, 0, cssW, cssH);
+
+      sctx.strokeStyle = 'rgba(255, 245, 220, 0.08)';
+      sctx.lineWidth = 1;
+      sctx.setLineDash([3, 3]);
+      for (let g = 1; g <= 3; g++) {
+        const gy = Math.round((cssH * g) / 4) + 0.5;
+        sctx.beginPath();
+        sctx.moveTo(0, gy);
+        sctx.lineTo(cssW, gy);
+        sctx.stroke();
+      }
+      sctx.setLineDash([]);
+
+      const n = pts.length;
+      let minA = fixedMinA;
+      let maxA = fixedMaxA;
+      let minB = fixedMinB;
+      let maxB = fixedMaxB;
+      if (minA === null || maxA === null) {
+        let peak = 1e-6;
+        for (let i = 0; i < n; i++) {
+          const va = Math.max(0, Number(getA(pts[i])) || 0);
+          const vb = Math.max(0, Number(getB(pts[i])) || 0);
+          if (va > peak) peak = va;
+          if (vb > peak) peak = vb;
+        }
+        minA = 0;
+        maxA = peak * 1.1;
+        minB = 0;
+        maxB = maxA;
+      }
+
+      const padX = 4;
+      const padTop = 5;
+      const padBot = 5;
+      const spanW = Math.max(1, cssW - padX * 2);
+      const spanH = Math.max(1, cssH - padTop - padBot);
+      const mapY = (val, lo, hi) => {
+        const t = Math.max(0, Math.min(1, (val - lo) / Math.max(1e-9, hi - lo)));
+        return padTop + (1 - t) * spanH;
+      };
+
+      sctx.beginPath();
+      let lastAX = padX;
+      let lastAY = cssH - padBot;
+      for (let i = 0; i < n; i++) {
+        const x = n <= 1 ? cssW - padX : padX + (i / (n - 1)) * spanW;
+        const y = mapY(Number(getA(pts[i])) || 0, minA, maxA);
+        if (i === 0) sctx.moveTo(x, y);
+        else sctx.lineTo(x, y);
+        lastAX = x;
+        lastAY = y;
+      }
+      sctx.strokeStyle = colorA;
+      sctx.lineWidth = 1.75;
+      sctx.lineJoin = 'round';
+      sctx.lineCap = 'round';
+      sctx.stroke();
+
+      sctx.lineTo(lastAX, cssH - 1);
+      sctx.lineTo(padX, cssH - 1);
+      sctx.closePath();
+      sctx.globalAlpha = 0.12;
+      sctx.fillStyle = colorA;
+      sctx.fill();
+      sctx.globalAlpha = 1.0;
+
+      sctx.beginPath();
+      let lastBX = padX;
+      let lastBY = cssH - padBot;
+      for (let i = 0; i < n; i++) {
+        const x = n <= 1 ? cssW - padX : padX + (i / (n - 1)) * spanW;
+        const y = mapY(Number(getB(pts[i])) || 0, minB, maxB);
+        if (i === 0) sctx.moveTo(x, y);
+        else sctx.lineTo(x, y);
+        lastBX = x;
+        lastBY = y;
+      }
+      sctx.setLineDash([4, 3]);
+      sctx.strokeStyle = colorB;
+      sctx.lineWidth = 1.6;
+      sctx.stroke();
+      sctx.setLineDash([]);
+
+      sctx.fillStyle = colorA;
+      sctx.beginPath();
+      sctx.arc(lastAX, lastAY, 2.1, 0, Math.PI * 2);
+      sctx.fill();
+
+      sctx.fillStyle = colorB;
+      sctx.beginPath();
+      sctx.arc(lastBX, lastBY, 2.0, 0, Math.PI * 2);
+      sctx.fill();
+
+      sctx.restore();
+    }
+
+    function getAnalyticsSeriesWithNow() {
+      const live = GL.live;
+      const derived = GL.derived;
+      const baseHist = Array.isArray(live.analyticsHist) ? live.analyticsHist : [];
+      const curSup = Math.max(0, live.sampled ? live.supplyKW : derived.avgSupplyKW);
+      const curDem = Math.max(0, live.sampled ? live.demandKW : (GL.getState().population * derived.powerPerPersonKW + derived.fixedLoadKW));
+      const curHz = live.sampled && live.freqHz > 1 ? live.freqHz : (curSup > 1e-5 ? 60.0 : 0);
+      const curPf = derived.powerFactor;
+      const curInc = Math.max(0, live.incomePerSec || 0);
+      const curLab = Math.max(0, live.labPerSec || 0);
+      let curRelay = 0;
+      let curCombat = 0;
+      if (GL.isSpaceUnlocked()) {
+        const tel = GL.calcSpaceTelemetry();
+        curRelay = Math.max(0, tel.totalRelayTW);
+        curCombat = Math.max(0, tel.playerCombatTW);
+      }
+      const nowPt = {
+        supplyKW: curSup,
+        demandKW: curDem,
+        freqHz: curHz,
+        pf: curPf,
+        incomePerSec: curInc,
+        labPerSec: curLab,
+        totalRelayTW: curRelay,
+        playerCombatTW: curCombat
+      };
+      const pts = baseHist.length > 0 ? baseHist.slice(-(GL.ANALYTICS_HIST_LEN - 1)).concat([nowPt]) : [nowPt, nowPt];
+      return { pts, nowPt };
+    }
+
+    function updateGridAnalyticsUI() {
+      const { pts, nowPt } = getAnalyticsSeriesWithNow();
+      if (els.sparkLblPower) {
+        els.sparkLblPower.textContent = `${GL.fmtPower(nowPt.supplyKW)} / ${GL.fmtPower(nowPt.demandKW)}`;
+      }
+      if (els.sparkLblQuality) {
+        els.sparkLblQuality.textContent = `${nowPt.freqHz.toFixed(2)} Hz · ${nowPt.pf.toFixed(2)} PF`;
+      }
+      if (els.sparkLblEcon) {
+        els.sparkLblEcon.textContent = `+${GL.fmtMoney(nowPt.incomePerSec)}/s · +${GL.fmtMoney(nowPt.labPerSec)}/s`;
+      }
+      if (!gridAnalyticsOpen || activeTab !== 'grid') return;
+      drawDualSparklineCanvas(
+        els.sparkCanvasPower, pts,
+        (d) => d.supplyKW, (d) => d.demandKW,
+        '#f2b249', '#ff9c7a', null, null, null, null
+      );
+      drawDualSparklineCanvas(
+        els.sparkCanvasQuality, pts,
+        (d) => (d.freqHz > 1 ? d.freqHz : 58.0), (d) => d.pf,
+        '#6ec6e6', '#9fd483', 58.0, 60.4, 0.70, 1.02
+      );
+      drawDualSparklineCanvas(
+        els.sparkCanvasEcon, pts,
+        (d) => d.incomePerSec, (d) => d.labPerSec,
+        '#ffd166', '#c9a6ff', null, null, null, null
+      );
+    }
+
+    function updateSpaceAnalyticsUI() {
+      if (!GL.isSpaceUnlocked()) return;
+      const { pts, nowPt } = getAnalyticsSeriesWithNow();
+      if (els.sparkLblSpace) {
+        els.sparkLblSpace.textContent = `${GL.fmtSpacePower(nowPt.totalRelayTW)} / ${GL.fmtSpacePower(nowPt.playerCombatTW)}`;
+      }
+      if (!spaceAnalyticsOpen || activeTab !== 'space-sector') return;
+      drawDualSparklineCanvas(
+        els.sparkCanvasSpace, pts,
+        (d) => d.totalRelayTW, (d) => d.playerCombatTW,
+        '#f2b249', '#6ec6e6', null, null, null, null
+      );
+    }
+
     function switchConsoleTab(nextTab) {
+      if (typeof nextTab === 'string' && nextTab.startsWith('space-') && !GL.isSpaceUnlocked()) return;
       const validTabs = ['grid', 'policy', 'market', 'ladder', 'system', 'space-sector', 'space-swarm', 'space-planets'];
       if (!validTabs.includes(nextTab)) return;
       activeTab = nextTab;
       document.body.dataset.activeTab = activeTab;
-      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.toggle('active', b.dataset.tab === activeTab));
+      syncTablistAria(false);
       document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('active', p.id === `tab-${activeTab}`));
       if (els.btnHeaderSystem) els.btnHeaderSystem.classList.toggle('active', activeTab === 'system');
       applyAutoMobGauges();
@@ -15216,6 +16141,7 @@ void main() {
     let crankBtnSkipKeyClickUntil = 0;
 
     function isCrankAllowedNow() {
+      if ((els.offlineModal && els.offlineModal.classList.contains('open')) || (els.victoryModal && els.victoryModal.classList.contains('open'))) return false;
       const st = GL.getState();
       if (GL.isSpaceUnlocked() && st.space && st.space.viewMode === 'space') return false;
       if (GL.getInspectedColonyIndex() >= 0) return false;
@@ -15258,6 +16184,7 @@ void main() {
       stopCrankBtnHold('');
       if (typeof cancelSceneHoldFn === 'function') cancelSceneHoldFn();
     }
+    stopAllCrankHoldsFn = stopAllCrankHolds;
 
     function zoomToSisterWorldUI(colIdx) {
       if (!GL.isSpaceUnlocked()) return false;
@@ -15340,6 +16267,7 @@ void main() {
           switchConsoleTab('grid');
         }
       }
+      syncTablistAria(false);
     }
 
     function setViewModeUI(mode) {
@@ -15828,27 +16756,120 @@ void main() {
       };
     });
 
-    function checkVictoryModalUI() {
-      if (!els.victoryModal || !GL.isSpaceUnlocked()) return;
+    let bigBangArmed = false;
+    let bigBangArmTimer = null;
+
+    function syncBigBangButtonText() {
+      if (!els.victoryBigBang) return;
+      const sp = GL.ensureSpaceState();
+      const curUniv = Math.max(0, Math.floor(Number(sp.universesLit) || 0));
+      const nextMult = Math.pow(2, Math.min(30, curUniv + 1));
+      els.victoryBigBang.textContent = bigBangArmed
+        ? `Confirm Big Bang: Reset Universe for ×${nextMult} Photonic Constant?`
+        : `Big Bang: Seed New Universe (×${nextMult} Photonic Constant)`;
+      els.victoryBigBang.classList.toggle('danger', bigBangArmed);
+    }
+
+    function disarmBigBangButton() {
+      bigBangArmed = false;
+      clearTimeout(bigBangArmTimer);
+      bigBangArmTimer = null;
+      syncBigBangButtonText();
+    }
+
+    function syncReopenVictoryButtons() {
+      const sp = GL.ensureSpaceState();
+      const show = Boolean(GL.isSpaceUnlocked() && sp.universeWon);
+      if (els.btnReopenVictory) els.btnReopenVictory.style.display = show ? '' : 'none';
+      if (els.btnSpaceReopenVictory) els.btnSpaceReopenVictory.style.display = show ? '' : 'none';
+    }
+
+    function openVictoryModalUI() {
+      if (!els.victoryModal) return false;
       const st = GL.getState();
       const sp = GL.ensureSpaceState();
-      if (sp.ascended && !sp.ascensionShown) {
-        if (!els.victoryModal.classList.contains('open')) {
-          if (els.vicWorldsVal) els.vicWorldsVal.textContent = `${st.worldsSeeded + 1} Worlds`;
-          if (els.vicSectorsVal) els.vicSectorsVal.textContent = `${sp.sectorsWon} Sectors`;
-          if (els.vicBadgesVal) els.vicBadgesVal.textContent = `${GL.getChallengesWonCount()} / ${GL.CHALLENGE_MODES.length} · ${GL.getMedalCount()} / ${GL.MEDALS.length}`;
-          if (els.vicTimeVal) els.vicTimeVal.textContent = GL.fmtDuration(st.totalElapsedSec || 0);
-          els.victoryModal.classList.add('open');
-        }
+      if (!sp.universeWon) return false;
+      stopAllCrankHolds();
+      disarmBigBangButton();
+      const curUniv = Math.max(0, Math.floor(Number(sp.universesLit) || 0));
+      const curPhotonic = Math.pow(2, curUniv);
+      const nextMult = Math.pow(2, Math.min(30, curUniv + 1));
+      const convKg = Math.max(GL.UNIVERSE_TOTAL_MATTER_KG, Number(sp.universeMatterConvertedKg) || GL.UNIVERSE_TOTAL_MATTER_KG);
+      const energyJoulesStr = (convKg * GL.SPEED_OF_LIGHT_SQ).toExponential(2) + ' J';
+      if (els.vicMatterVal) els.vicMatterVal.textContent = `${GL.fmtMassKg(convKg)} · ${energyJoulesStr}`;
+      if (els.vicWorldsVal) els.vicWorldsVal.textContent = `${st.worldsSeeded + 1} Worlds · ${sp.sectorsWon} Sectors`;
+      if (els.vicSectorsVal) els.vicSectorsVal.textContent = `${sp.sectorsWon} Sectors`;
+      if (els.vicBadgesVal) els.vicBadgesVal.textContent = `${GL.getChallengesWonCount()} / ${GL.CHALLENGE_MODES.length} · ${GL.getMedalCount()} / ${GL.MEDALS.length}`;
+      if (els.vicTimeVal) els.vicTimeVal.textContent = `${GL.fmtDuration(st.totalElapsedSec || 0)} · Univ #${curUniv + 1}`;
+      if (els.vicBlessingVal) {
+        els.vicBlessingVal.textContent = `Current Photonic Constant ×${curPhotonic} · Next Big Bang ×${nextMult}`;
       }
+      syncBigBangButtonText();
+      syncReopenVictoryButtons();
+      els.victoryModal.classList.add('open');
+      if (els.victoryClose) {
+        setTimeout(() => {
+          if (els.victoryModal && els.victoryModal.classList.contains('open')) els.victoryClose.focus();
+        }, 0);
+      }
+      return true;
+    }
+
+    function checkVictoryModalUI() {
+      syncReopenVictoryButtons();
+      if (!els.victoryModal) return;
+      const sp = GL.ensureSpaceState();
+      if (sp.universeWon && !sp.universeVictoryShown && !els.victoryModal.classList.contains('open')) {
+        openVictoryModalUI();
+      }
+    }
+    if (els.btnReopenVictory) {
+      els.btnReopenVictory.addEventListener('click', () => {
+        openVictoryModalUI();
+      });
+    }
+    if (els.btnSpaceReopenVictory) {
+      els.btnSpaceReopenVictory.addEventListener('click', () => {
+        openVictoryModalUI();
+      });
     }
     if (els.victoryClose && els.victoryModal) {
       els.victoryClose.addEventListener('click', () => {
-        if (GL.isSpaceUnlocked()) {
-          GL.ensureSpaceState().ascensionShown = true;
-          GL.saveGame(false);
-        }
+        disarmBigBangButton();
+        const sp = GL.ensureSpaceState();
+        sp.universeVictoryShown = true;
+        GL.saveGame(false);
         els.victoryModal.classList.remove('open');
+        syncReopenVictoryButtons();
+      });
+    }
+    if (els.victoryBigBang && els.victoryModal) {
+      els.victoryBigBang.addEventListener('click', () => {
+        if (!els.victoryModal || !els.victoryModal.classList.contains('open')) return;
+        stopAllCrankHolds();
+        if (!bigBangArmed) {
+          bigBangArmed = true;
+          syncBigBangButtonText();
+          clearTimeout(bigBangArmTimer);
+          bigBangArmTimer = setTimeout(() => {
+            disarmBigBangButton();
+          }, 5000);
+          return;
+        }
+        disarmBigBangButton();
+        if (GL.triggerBigBangRebirth()) {
+          if (watchMode) setWatchMode(false);
+          els.victoryModal.classList.remove('open');
+          syncReopenVictoryButtons();
+          lastColonyBuildCount = -1;
+          lastUpgradesKey = '';
+          lastAutoKey = '';
+          syncBuyModeButtons();
+          syncSpaceModeUI();
+          switchConsoleTab('grid');
+          updateHUD();
+          updateConsoleDOM(true);
+        }
       });
     }
 
@@ -15945,15 +16966,15 @@ void main() {
       if (isSpace) {
         const tel = GL.calcSpaceTelemetry();
         const sp = GL.ensureSpaceState();
-        els.hudPower.textContent = `${tel.totalRelayTW.toFixed(1)} TW Relay · ${tel.playerCombatTW.toFixed(1)} TW Swarm`;
-        els.hudNextLabel.textContent = `Sector ${tel.sector.tier}: ${tel.sector.name} (${tel.sector.rivalTW.toFixed(1)} TW)`;
+        els.hudPower.textContent = `${GL.fmtSpacePower(tel.totalRelayTW)} Relay · ${GL.fmtSpacePower(tel.playerCombatTW)} Swarm`;
+        els.hudNextLabel.textContent = `Sector ${tel.sector.tier}: ${tel.sector.name} (${GL.fmtSpacePower(tel.sector.rivalTW)})`;
         const sPct = Math.round(sp.battle.active ? sp.battle.progress : Math.min(100, (tel.playerCombatTW / Math.max(1, tel.sector.rivalTW)) * 100));
         els.hudNextPct.textContent = `${sPct}%`;
         els.hudNextFill.style.width = `${Math.max(0, Math.min(100, sPct)).toFixed(1)}%`;
       } else if (inspCol) {
         const tel = GL.calcSpaceTelemetry();
         const out = tel.colonyOutputs[inspIdx] || { totTW: inspCol.baseTW, beamedTW: inspCol.baseTW * 0.6, condPct: 100, labBonusPct: 8 };
-        els.hudPower.textContent = `${out.beamedTW.toFixed(1)} TW beamed / ${out.totTW.toFixed(1)} TW total`;
+        els.hudPower.textContent = `${GL.fmtSpacePower(out.beamedTW)} beamed / ${GL.fmtSpacePower(out.totTW)} total`;
         els.hudNextLabel.textContent = `Sister Fine-Tune · Cond ${out.condPct}% · +${out.labBonusPct}% Lab`;
         els.hudNextPct.textContent = `${out.condPct}%`;
         els.hudNextFill.style.width = `${Math.max(8, Math.min(100, out.condPct))}%`;
@@ -16786,6 +17807,7 @@ void main() {
         } else {
           els.plantsHorizonNote.style.display = 'none';
         }
+        updateGridAnalyticsUI();
       }
 
       if (activeTab === 'policy' || force) {
@@ -17293,7 +18315,7 @@ void main() {
           if (els.telLegApproval) els.telLegApproval.textContent = `Civic: ${Math.round(curApp)}%`;
           if (els.telLegMarket) {
             els.telLegMarket.textContent = spNow
-              ? `Swarm: ${curMkt.toFixed(1)} TW`
+              ? `Swarm: ${GL.fmtSpacePower(curMkt)}`
               : `Exch Idx: $${curMkt.toFixed(1)}`;
           }
         }
@@ -17324,9 +18346,15 @@ void main() {
 
         const ownedPlantsCount = st.plants.reduce((a, b) => a + b, 0);
         const ownedUpgCount = Object.keys(st.upgrades).length;
+        const kVal = GL.calcKardashevIndex(GL.calcCivilizationWatts());
+        const spForK = GL.ensureSpaceState();
+        const scaleNames = { planet: 'Planet', system: 'Star System', cluster: 'Cluster', galaxy: 'Galaxy', universe: 'Universe' };
+        const scaleLbl = scaleNames[spForK.cosmicScale] || 'Planet';
+        const photTag = (spForK.photonicMult || 1) > 1 ? ` · ×${spForK.photonicMult} Photonic` : '';
         statValEls.pop.textContent = `${GL.fmtPop(st.population)} / ${GL.fmtPop(st.highestPopWorld)}`;
         statValEls.eff.textContent = `${GL.fmtPower(derived.powerPerPersonKW)} / person`;
         statValEls.avgSup.textContent = GL.fmtPower(derived.avgSupplyKW);
+        statValEls.kardashev.textContent = `Type K = ${kVal.toFixed(2)} · ${scaleLbl}${photTag}`;
         statValEls.totEn.textContent = GL.fmtEnergy(st.totalEnergyKWh, true);
         statValEls.totMon.textContent = GL.fmtMoney(st.totalMoneyEarned);
         const realPnl = st.stockRealizedPnL || 0;
@@ -17337,7 +18365,10 @@ void main() {
         statValEls.time.textContent = `${GL.fmtDuration(st.worldElapsedSec)} / ${GL.fmtDuration(st.totalElapsedSec)}`;
 
         els.optReduced.checked = !!st.reducedMotionUser;
+        if (els.optOfflineModal) els.optOfflineModal.checked = st.showOfflineModal !== false;
       }
+
+      checkVictoryModalUI();
 
       if (GL.isSpaceUnlocked()) {
         const sp = GL.ensureSpaceState();
@@ -17348,7 +18379,6 @@ void main() {
         const inspCol = (inspIdx >= 0 && Array.isArray(sp.colonies)) ? sp.colonies[inspIdx] : null;
 
         syncPlanetSwitchersUI(sp, st, isSpaceView, inspIdx);
-        checkVictoryModalUI();
 
         if (!isSpaceView && inspCol) {
           const iOut = tel.colonyOutputs[inspIdx] || {
@@ -17366,7 +18396,7 @@ void main() {
             els.sisterInspTitle.textContent = `World #${inspCol.worldNum} · ${bInfo.name}`;
           }
           if (els.sisterInspBeamPill) {
-            els.sisterInspBeamPill.textContent = `${iOut.beamedTW.toFixed(1)} / ${iOut.totTW.toFixed(1)} TW`;
+            els.sisterInspBeamPill.textContent = `${GL.fmtSpacePower(iOut.beamedTW)} / ${GL.fmtSpacePower(iOut.totTW)}`;
           }
           if (els.sisterInspCondLbl) {
             els.sisterInspCondLbl.textContent = `Grid Condition · Floor ${iOut.eqFloorPct}%${tSec > 0 ? ` · +15% (${tSec}s)` : ''}`;
@@ -17388,7 +18418,7 @@ void main() {
                 : `100% Nominal · ${iOut.eqFloorPct}% floor`;
           }
           if (els.sisterInspRelSub) {
-            els.sisterInspRelSub.textContent = `${inspCol.relayPct}% Beam (${iOut.beamedTW.toFixed(1)} TW) · +${iOut.labBonusPct}% Lab`;
+            els.sisterInspRelSub.textContent = `${inspCol.relayPct}% Beam (${GL.fmtSpacePower(iOut.beamedTW)}) · +${iOut.labBonusPct}% Lab`;
           }
           document.querySelectorAll('[data-sis-trim]').forEach((b) => {
             const act = b.dataset.sisTrim === inspCol.trim;
@@ -17411,13 +18441,13 @@ void main() {
         }
 
         if (els.spaceBusText) {
-          els.spaceBusText.textContent = `${tel.totalRelayTW.toFixed(1)} TW · +${dlPct}% downlink`;
+          els.spaceBusText.textContent = `${GL.fmtSpacePower(tel.totalRelayTW)} · +${dlPct}% downlink`;
         }
         if (els.spaceBusFill) {
           els.spaceBusFill.style.width = `${sp.relaySwarmPct}%`;
         }
         if (els.spaceBatText) {
-          els.spaceBatText.textContent = `${(sp.orbitalBatTWh || 0).toFixed(1)} / ${tel.maxBatTWh.toFixed(0)} TWh`;
+          els.spaceBatText.textContent = `${GL.fmtSpaceEnergy(sp.orbitalBatTWh || 0)} / ${GL.fmtSpaceEnergy(tel.maxBatTWh, true)}`;
         }
         if (els.spaceBatFill) {
           const bPct = Math.max(0, Math.min(100, ((sp.orbitalBatTWh || 0) / Math.max(1, tel.maxBatTWh)) * 100));
@@ -17427,7 +18457,7 @@ void main() {
           els.spaceTelDrones.textContent = `${GL.fmtPop(sp.drones)} drones`;
         }
         if (els.spaceTelCombat) {
-          els.spaceTelCombat.textContent = `${tel.playerCombatTW.toFixed(1)} TW`;
+          els.spaceTelCombat.textContent = GL.fmtSpacePower(tel.playerCombatTW);
           els.spaceTelCombat.style.color = tel.playerCombatTW >= tel.sector.rivalTW ? 'var(--sage-bright)' : 'var(--amber)';
         }
         if (els.spaceTelSectors) {
@@ -17465,6 +18495,7 @@ void main() {
         }
 
         if (activeTab === 'space-sector' || force) {
+          updateSpaceAnalyticsUI();
           if (els.btnSectorDoctrineJump) {
             const docDef = GL.SPACE_DOCTRINES[sp.doctrine] || GL.SPACE_DOCTRINES.doc_balanced;
             els.btnSectorDoctrineJump.textContent = `Doctrine: ${docDef.name} ↗`;
@@ -17472,7 +18503,7 @@ void main() {
           if (els.sectorFlowSummary) {
             const trNote = sp.treatyActive && !sp.battle.active ? ' (-15% Treaty)' : '';
             els.sectorFlowSummary.textContent =
-              `Uplink: Sister ${tel.sisterBeamedTW.toFixed(1)} + Frontier ${tel.frontierUpTW.toFixed(1)} TW × ${Math.round(tel.relayEff * 100)}% Eff${trNote} = ${tel.totalRelayTW.toFixed(1)} TW → ${tel.swarmBusTW.toFixed(1)} TW Fleet & +${dlPct}% Planet`;
+              `Uplink: Sister ${GL.fmtSpacePower(tel.sisterBeamedTW)} + Frontier ${GL.fmtSpacePower(tel.frontierUpTW)} × ${Math.round(tel.relayEff * 100)}% Eff${trNote} = ${GL.fmtSpacePower(tel.totalRelayTW)} → ${GL.fmtSpacePower(tel.swarmBusTW)} Fleet & +${dlPct}% Planet`;
           }
           if (els.sectorInspTitle && els.sectorNodeDetail) {
             const selNode = typeof sp.selectedNode === 'string' ? sp.selectedNode : 'frontier';
@@ -17483,15 +18514,15 @@ void main() {
               const bName = (GL.BIOME_MAP[sc.biome] || GL.PLANET_BIOMES[0]).name;
               els.sectorInspTitle.textContent = `Selected: Sister World #${sc.worldNum} · ${bName} (500B Ecumenopolis)`;
               els.sectorNodeDetail.textContent =
-                `Beaming ${cOut.beamedTW.toFixed(1)} TW (${sc.relayPct}% uplink of ${cOut.totTW.toFixed(1)} TW) · Cond ${cOut.condPct}% (Floor ${cOut.eqFloorPct}%) · Local +${cOut.labBonusPct}% Lab. Click again on Starmap to zoom into its valley.`;
+                `Beaming ${GL.fmtSpacePower(cOut.beamedTW)} (${sc.relayPct}% uplink of ${GL.fmtSpacePower(cOut.totTW)}) · Cond ${cOut.condPct}% (Floor ${cOut.eqFloorPct}%) · Local +${cOut.labBonusPct}% Lab. Click again on Starmap to zoom into its valley.`;
             } else if (selNode === 'st_relay') {
               els.sectorInspTitle.textContent = `Selected: Laser Relay Array · Lv ${sp.stations.st_relay || 0}`;
               els.sectorNodeDetail.textContent =
-                `Central optical hub routing ${tel.totalRelayTW.toFixed(1)} TW net bus at ${Math.round(tel.relayEff * 100)}% efficiency (${sp.relaySwarmPct}% Fleet / ${100 - sp.relaySwarmPct}% Frontier Planet).`;
+                `Central optical hub routing ${GL.fmtSpacePower(tel.totalRelayTW)} net bus at ${Math.round(tel.relayEff * 100)}% efficiency (${sp.relaySwarmPct}% Fleet / ${100 - sp.relaySwarmPct}% Frontier Planet).`;
             } else if (selNode === 'st_battery') {
               els.sectorInspTitle.textContent = `Selected: Orbital Battery Bastion · Lv ${sp.stations.st_battery || 0}`;
               els.sectorNodeDetail.textContent =
-                `Holding ${(sp.orbitalBatTWh || 0).toFixed(1)} / ${tel.maxBatTWh.toFixed(0)} TWh capacitor reserve. Powers 10s Bastion Surges, Jam Relays sabotage (18 TWh), and Space Events.`;
+                `Holding ${GL.fmtSpaceEnergy(sp.orbitalBatTWh || 0)} / ${GL.fmtSpaceEnergy(tel.maxBatTWh, true)} capacitor reserve. Powers 10s Bastion Surges, Jam Relays sabotage (18 TWh), and Space Events.`;
             } else if (selNode === 'st_defense') {
               els.sectorInspTitle.textContent = `Selected: Orbital Defense Station · Lv ${sp.stations.st_defense || 0}`;
               els.sectorNodeDetail.textContent =
@@ -17503,7 +18534,7 @@ void main() {
             } else if (selNode === 'swarm') {
               els.sectorInspTitle.textContent = `Selected: Sector ${tel.sector.tier} Frontline · ${tel.sector.name}`;
               els.sectorNodeDetail.textContent =
-                `Your Swarm ${tel.playerCombatTW.toFixed(1)} TW vs Rival ${tel.sector.rivalTW.toFixed(1)} TW (${sp.battle.active ? `Battle ${Math.round(sp.battle.progress)}%` : 'Standby'}). Liberated Sectors: ${sp.sectorsWon} (+${sp.sectorsWon * 15}% global output).`;
+                `Your Swarm ${GL.fmtSpacePower(tel.playerCombatTW)} vs Rival ${GL.fmtSpacePower(tel.sector.rivalTW)} (${sp.battle.active ? `Battle ${Math.round(sp.battle.progress)}%` : 'Standby'}). Liberated Sectors: ${sp.sectorsWon} (+${sp.sectorsWon * 15}% global output).`;
             } else if (selNode === 'event') {
               const evDefNow = sp.event && GL.SPACE_EVENT_MAP[sp.event.id];
               els.sectorInspTitle.textContent = `Selected: Deep-Space Anomaly · ${evDefNow ? evDefNow.name : 'Orbital Corridor'}`;
@@ -17512,7 +18543,7 @@ void main() {
             } else {
               els.sectorInspTitle.textContent = `Selected: World #${st.worldsSeeded + 1} · ${GL.getWorldBiome().name} (Active Frontier)`;
               els.sectorNodeDetail.textContent =
-                `Beaming ${tel.frontierUpTW.toFixed(1)} TW (35% raw supply) up to Relay Array · Receiving +${dlPct}% Planet Downlink multiplier. Click planet on Starmap to zoom in.`;
+                `Beaming ${GL.fmtSpacePower(tel.frontierUpTW)} (35% raw supply) up to Relay Array · Receiving +${dlPct}% Planet Downlink multiplier. Click planet on Starmap to zoom in.`;
             }
           }
 
@@ -17541,8 +18572,8 @@ void main() {
               const hasDrones = !needDrones || (sp.drones || 0) >= 10;
               els.spaceEvBtnA.disabled = !hasBat || !hasDrones;
               if (needBat) {
-                const actualDrain = Math.round(Math.max(reqTWh, (sp.orbitalBatTWh || 0) * drainFrac));
-                els.spaceEvARew.textContent = hasBat ? `-${actualDrain}TWh` : `Need ${reqTWh}TWh`;
+                const actualDrain = Math.max(reqTWh, (sp.orbitalBatTWh || 0) * drainFrac);
+                els.spaceEvARew.textContent = hasBat ? `-${GL.fmtSpaceEnergy(actualDrain, true)}` : `Need ${GL.fmtSpaceEnergy(reqTWh, true)}`;
               } else if (needDrones) {
                 els.spaceEvARew.textContent = hasDrones ? 'Engage' : '10+ Drones';
               } else {
@@ -17567,7 +18598,7 @@ void main() {
             els.spaceRelayEffTag.textContent = `Eff: ${Math.round(tel.relayEff * 100)}%`;
           }
           if (els.spaceRelaySplitSub) {
-            els.spaceRelaySplitSub.textContent = `${tel.swarmBusTW.toFixed(1)} TW fleet · +${dlPct}% planet${sp.treatyActive ? ' · -15% Treaty' : ''}`;
+            els.spaceRelaySplitSub.textContent = `${GL.fmtSpacePower(tel.swarmBusTW)} fleet · +${dlPct}% planet${sp.treatyActive ? ' · -15% Treaty' : ''}`;
           }
           document.querySelectorAll('[data-relay-pct]').forEach((b) => {
             b.classList.toggle('active', Number(b.dataset.relayPct) === sp.relaySwarmPct);
@@ -17590,8 +18621,8 @@ void main() {
               const curSurge = Math.round(55 * (1 + lv * 0.18));
               const nextSurge = Math.round(55 * (1 + (lv + 1) * 0.18));
               sr.descEl.textContent = maxed
-                ? `Cur: ${tel.maxBatTWh.toFixed(0)} TWh cap & +${curSurge}% Surge TW (Maxed)`
-                : `Cur: ${tel.maxBatTWh.toFixed(0)} TWh cap & +${curSurge}% Surge → Next: +150 TWh & +${nextSurge}% Surge`;
+                ? `Cur: ${GL.fmtSpaceEnergy(tel.maxBatTWh, true)} cap & +${curSurge}% Surge TW (Maxed)`
+                : `Cur: ${GL.fmtSpaceEnergy(tel.maxBatTWh, true)} cap & +${curSurge}% Surge → Next: +150 TWh & +${nextSurge}% Surge`;
             } else if (sid === 'st_defense') {
               const lossRed = Math.round((1 - Math.pow(0.82, lv)) * 100);
               const nextLossRed = Math.round((1 - Math.pow(0.82, lv + 1)) * 100);
@@ -17609,7 +18640,7 @@ void main() {
 
           const wCount = GL.getWonderCount();
           if (els.spaceWondersSub) {
-            els.spaceWondersSub.textContent = sp.ascended ? 'Type-III Ascended ✦' : `${wCount} / ${GL.KARDASHEV_WONDERS.length} Tier-III`;
+            els.spaceWondersSub.textContent = sp.ascended ? 'Home-Star Type-II Complete ✦' : `${wCount} / ${GL.KARDASHEV_WONDERS.length} Wonders`;
           }
           for (let i = 0; i < wonderRefs.length; i++) {
             const wr = wonderRefs[i];
@@ -17621,7 +18652,7 @@ void main() {
             const canAfford = unlocked && hasCash && hasLab;
             wr.card.classList.toggle('built', built);
             if (built) {
-              wr.tagEl.textContent = w.ascension ? 'Ascended ✦' : 'Online ✓';
+              wr.tagEl.textContent = w.ascension ? 'Type-II Complete ✦' : 'Online ✓';
               wr.descEl.textContent = `${w.desc} · Active across empire ✓`;
               wr.btn.disabled = true;
               wr.btn.textContent = 'Built ✓';
@@ -17663,8 +18694,8 @@ void main() {
           els.swarmEnemyName.textContent = tel.sector.name;
           const estCash = Math.max(2500, (GL.live.avgIncomePerSec || 1.5) * 165 * (1 + (sp.sectorsWon + 1) * 0.20));
           els.swarmRewardTag.textContent = `+15% Output & +${GL.fmtMoney(estCash)}`;
-          els.swarmPlayerTw.textContent = `${tel.playerCombatTW.toFixed(1)} TW`;
-          els.swarmRivalTw.textContent = `${tel.sector.rivalTW.toFixed(1)} TW`;
+          els.swarmPlayerTw.textContent = GL.fmtSpacePower(tel.playerCombatTW);
+          els.swarmRivalTw.textContent = GL.fmtSpacePower(tel.sector.rivalTW);
           const prog = sp.battle.active ? sp.battle.progress : 50;
           els.swarmProgPct.textContent = `${Math.round(prog)}%`;
           els.swarmTugFill.style.width = `${prog.toFixed(1)}%`;
@@ -17673,7 +18704,7 @@ void main() {
             : (tel.playerCombatTW >= tel.sector.rivalTW * 1.02 ? 'Power Advantage Ready' : 'Build More TW / Drones');
 
           els.swarmFormulaSub.textContent =
-            `Sustained Relay ${tel.sustainedTW.toFixed(1)} TW × Fleet ×${tel.droneMult.toFixed(2)} × Shields ×${tel.shieldMult.toFixed(2)}${(sp.overchargeSec || 0) > 0 ? ` + Surge (${Math.ceil(sp.overchargeSec)}s)` : ''}`;
+            `Sustained Relay ${GL.fmtSpacePower(tel.sustainedTW)} × Fleet ×${tel.droneMult.toFixed(2)} × Shields ×${tel.shieldMult.toFixed(2)}${(sp.overchargeSec || 0) > 0 ? ` + Surge (${Math.ceil(sp.overchargeSec)}s)` : ''}`;
 
           const bCd = Math.ceil(sp.battle.cooldownSec || 0);
           if (sp.battle.active) {
@@ -17798,12 +18829,12 @@ void main() {
             const viewingThis = !isSpaceView && inspIdx === i;
             cr.card.classList.toggle('selected', viewingThis || (isSpaceView && sp.selectedNode === `col_${i}`));
             cr.titleEl.textContent = `World #${c.worldNum} · ${bInfo.name}`;
-            cr.beamEl.textContent = `${out.beamedTW.toFixed(1)} TW beamed`;
+            cr.beamEl.textContent = `${GL.fmtSpacePower(out.beamedTW)} beamed`;
             const tSec = Math.ceil(c.tuneSec || 0);
             const tCd = Math.ceil(c.tuneCd || 0);
             if (tSec <= 0) anyColUntuned = true;
             if (tCd <= 0) readyColTunes++;
-            cr.statsEl.textContent = `500B Ecumenopolis · Total ${out.totTW.toFixed(1)} TW · Cond ${out.condPct}%${tSec > 0 ? ` · Tuned +15% (${tSec}s)` : ''}`;
+            cr.statsEl.textContent = `500B Ecumenopolis · Total ${GL.fmtSpacePower(out.totTW)} · Cond ${out.condPct}%${tSec > 0 ? ` · Tuned +15% (${tSec}s)` : ''}`;
             if (cr.trimSubEl) {
               cr.trimSubEl.textContent = c.trim === 'eco'
                 ? `85% Eco · ${out.eqFloorPct}% floor`
@@ -18042,6 +19073,12 @@ void main() {
       GL.getState().reducedMotionUser = e.target.checked;
       GL.saveGame();
     });
+    if (els.optOfflineModal) {
+      els.optOfflineModal.addEventListener('change', (e) => {
+        GL.getState().showOfflineModal = e.target.checked;
+        GL.saveGame(false);
+      });
+    }
 
     els.btnSaveNow.addEventListener('click', () => {
       GL.saveGame(true);
@@ -18104,6 +19141,20 @@ void main() {
     els.offlineClose.addEventListener('click', () => {
       els.offlineModal.classList.remove('open');
     });
+    if (els.offlineModal) {
+      els.offlineModal.addEventListener('click', (e) => {
+        if (e.target === els.offlineModal) {
+          els.offlineModal.classList.remove('open');
+        }
+      });
+    }
+    if (els.victoryModal && els.victoryClose) {
+      els.victoryModal.addEventListener('click', (e) => {
+        if (e.target === els.victoryModal) {
+          els.victoryClose.click();
+        }
+      });
+    }
 
     const cheatPanelEl = document.getElementById('cheat-panel');
     const btnCheatToggle = document.getElementById('btn-cheat-toggle');
@@ -18156,6 +19207,23 @@ void main() {
       }
     }
     window.addEventListener('hashchange', checkCheatUrlHash);
+
+    window.addEventListener('keydown', (e) => {
+      if (els.offlineModal && els.offlineModal.classList.contains('open') && (e.key === 'Escape' || e.key === 'Enter')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        stopAllCrankHolds();
+        els.offlineModal.classList.remove('open');
+        return;
+      }
+      if (els.victoryModal && els.victoryModal.classList.contains('open') && e.key === 'Escape') {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        stopAllCrankHolds();
+        if (els.victoryClose) els.victoryClose.click();
+        return;
+      }
+    }, { capture: true });
 
     window.addEventListener('keydown', (e) => {
       const tag = e.target && e.target.tagName;

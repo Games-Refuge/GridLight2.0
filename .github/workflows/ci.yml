@@ -1,0 +1,33 @@
+name: Gridlight 2.0 PR & Regression Gate
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  verify:
+    name: Zero-Comment, VM Syntax & Multi-Viewport WebGL2 Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright Chromium in /tmp/ci-pw
+        run: |
+          mkdir -p /tmp/ci-pw
+          npm --prefix /tmp/ci-pw install --no-save --no-audit --no-fund playwright
+          npx --prefix /tmp/ci-pw playwright install --with-deps chromium
+
+      - name: Run Gridlight 2.0 Automated Verification Gate
+        env:
+          PW_MODULE_PATH: /tmp/ci-pw/node_modules/playwright/index.mjs
+        run: node .github/scripts/ci-verify.mjs
