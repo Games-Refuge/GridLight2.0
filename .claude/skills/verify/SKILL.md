@@ -27,7 +27,7 @@ node gl.mjs run recipes/win-playthrough.mjs --fast-clock   # whole game, fresh s
 node gl.mjs run my-steps.mjs --out /path/to/dir    # your own steps, chosen evidence dir
 ```
 
-Flags for `smoke` and `run`: `--out DIR` (evidence dir), `--headed` (visible window), `--mobile` (iPhone 13 emulation, for the mobile layout), `--cdn-three` (load real Three.js r170 from the CDN; see Gotchas), `--fast-clock` (Playwright fake clock; game time moves only when the steps call `advance(sec)`).
+Flags for `smoke` and `run`: `--out DIR` (evidence dir), `--headed` (visible window), `--mobile` (iPhone 13 emulation, for the mobile layout), `--cdn-three` (load real Three.js r170 from the CDN; see Gotchas), `--fast-clock` (Playwright fake clock; game time moves only when the steps call `advance(sec)`), `--fail-on-errors` (exit 1 when `errors.json` is non-empty).
 
 If Chromium fails to launch because the cache is gone, run `npx playwright install chromium` inside `scripts/`.
 
@@ -54,6 +54,7 @@ A steps file is an ES module whose default export receives one object:
 | `save(name, data)` | Write a JSON or text file into the evidence dir |
 | `log(...)` | Print and append to `log.txt` |
 | `advance(sec)` | With `--fast-clock` only: run `sec` of game time as frames of at most 4 s (`page.clock.fastForward`). The fake clock is otherwise paused, so game time moves only here, never with wall time. The game simulates any frame gap of 5 s or less directly, so this is real play, roughly 300–1,400x faster. Autosave, cooldowns, and day/night all follow it. |
+| `flags` | Parsed CLI booleans: `{ fastClock, mobile, cdnThree, failOnErrors }` |
 
 A thrown error marks the run FAIL, takes a `failure` screenshot, and exits 1. Write assertions as throws.
 
@@ -92,6 +93,7 @@ Each run has its own browser context, so there is no save state to reset. Cleanu
 ## Helpers
 
 - `scripts/gl.mjs`: the harness (`doctor`, `smoke`, `run <steps.mjs>`). Run with no arguments to print usage.
+- `scripts/ci-suite.mjs`: declarative suite runner for CI and local verification (`--suite feature-map|e2e-fast|e2e-standard|cdn-three|pr|nightly|all`, `--only id1,id2`, `--out DIR`, `--summary FILE`, `--list`). Always passes `--fail-on-errors`, isolates evidence per check, and writes `report.json` + `summary.md`.
 - `scripts/check-map.sh`: lints `features/` (contract H2s, observed/from-code markers, README links). Run it after any map edit; it exits 1 on a violation.
 - `scripts/recipes/win-playthrough.mjs`: plays a fresh save to the Kardashev Ascension modal with no cheats, times 19 phase splits in game time, then checks the dismissal persists across a reload. Needs `--fast-clock`. Profiles `standard` (default) and `fast`; `WIN_RECORD=1` appends the run to `speedrun/runs.jsonl`. Use it as the regression check for any balance or progression change. See `features/win-playthrough.md`.
 - `scripts/speedrun-report.mjs`: summarizes `speedrun/runs.jsonl` per revision and profile (median, min, and max per split). `--write` refreshes the tables in `speedrun/README.md`.

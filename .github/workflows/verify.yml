@@ -1,0 +1,187 @@
+name: Verify Gameplay & Feature Map
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Verification suite to run
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - feature-map
+          - e2e-fast
+          - e2e-standard
+          - cdn-three
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  feature-map:
+    name: Feature Map Verification
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.event_name == 'push' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'feature-map'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: .claude/skills/verify/scripts/package-lock.json
+
+      - name: Install verify dependencies
+        working-directory: .claude/skills/verify/scripts
+        run: npm ci
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('.claude/skills/verify/scripts/package-lock.json') }}
+
+      - name: Install Chromium (cache miss)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        working-directory: .claude/skills/verify/scripts
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Chromium OS deps (cache hit)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        working-directory: .claude/skills/verify/scripts
+        run: npx playwright install-deps chromium
+
+      - name: Run feature-map suite
+        run: node .claude/skills/verify/scripts/ci-suite.mjs --suite feature-map --out .verify-artifacts/feature-map
+
+      - name: Upload feature-map artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-feature-map
+          path: .verify-artifacts/feature-map
+          retention-days: 7
+
+  e2e-gameplay:
+    name: End-to-End Playthrough
+    if: >-
+      github.event_name == 'pull_request' ||
+      github.event_name == 'push' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'e2e-fast' || inputs.suite == 'e2e-standard'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: .claude/skills/verify/scripts/package-lock.json
+
+      - name: Install verify dependencies
+        working-directory: .claude/skills/verify/scripts
+        run: npm ci
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('.claude/skills/verify/scripts/package-lock.json') }}
+
+      - name: Install Chromium (cache miss)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        working-directory: .claude/skills/verify/scripts
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Chromium OS deps (cache hit)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        working-directory: .claude/skills/verify/scripts
+        run: npx playwright install-deps chromium
+
+      - name: Run e2e playthrough suite
+        env:
+          E2E_SUITE: ${{ (github.event_name == 'pull_request' || inputs.suite == 'e2e-fast') && 'e2e-fast' || 'e2e-standard' }}
+        run: node .claude/skills/verify/scripts/ci-suite.mjs --suite "$E2E_SUITE" --out .verify-artifacts/e2e-gameplay
+
+      - name: Upload e2e gameplay artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-e2e-gameplay
+          path: .verify-artifacts/e2e-gameplay
+          retention-days: 7
+
+  cdn-three:
+    name: Real CDN Three.js Verification
+    if: >-
+      github.event_name == 'push' ||
+      github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && (inputs.suite == 'all' || inputs.suite == 'cdn-three'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: .claude/skills/verify/scripts/package-lock.json
+
+      - name: Install verify dependencies
+        working-directory: .claude/skills/verify/scripts
+        run: npm ci
+
+      - name: Cache Playwright Chromium
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('.claude/skills/verify/scripts/package-lock.json') }}
+
+      - name: Install Chromium (cache miss)
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        working-directory: .claude/skills/verify/scripts
+        run: npx playwright install --with-deps chromium
+
+      - name: Install Chromium OS deps (cache hit)
+        if: steps.pw-cache.outputs.cache-hit == 'true'
+        working-directory: .claude/skills/verify/scripts
+        run: npx playwright install-deps chromium
+
+      - name: Run CDN Three.js suite
+        run: node .claude/skills/verify/scripts/ci-suite.mjs --suite cdn-three --out .verify-artifacts/cdn-three
+
+      - name: Upload CDN Three.js artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-cdn-three
+          path: .verify-artifacts/cdn-three
+          retention-days: 7
