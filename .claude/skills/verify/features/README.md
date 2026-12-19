@@ -19,14 +19,14 @@ Run times per phase are tracked in [`../speedrun/README.md`](../speedrun/README.
 | Feature | File | Recipe |
 | --- | --- | --- |
 | Crank, earn, buy generation | [crank-and-buy.md](crank-and-buy.md) | `crank-and-buy.mjs` |
-| Onboarding tutorial | [tutorial.md](tutorial.md) | |
-| Gauges, tariff, telemetry | [econ-tariff-telemetry.md](econ-tariff-telemetry.md) | |
+| Onboarding tutorial | [tutorial.md](tutorial.md) | `planet-economy.mjs --fast-clock` |
+| Gauges, tariff, telemetry | [econ-tariff-telemetry.md](econ-tariff-telemetry.md) | `planet-economy.mjs --fast-clock` |
 | Available upgrades | [econ-upgrades.md](econ-upgrades.md) | |
-| Grid tuning panel | [econ-grid-tuning.md](econ-grid-tuning.md) | |
+| Grid tuning panel | [econ-grid-tuning.md](econ-grid-tuning.md) | `planet-economy.mjs --fast-clock` |
 | Plant maintenance and overhaul | [econ-maintenance.md](econ-maintenance.md) | |
-| Industrial contracts | [econ-contracts.md](econ-contracts.md) | |
-| Valley incidents (crises) | [econ-crises.md](econ-crises.md) | |
-| R&D lab tech tree | [econ-rd-tree.md](econ-rd-tree.md) | |
+| Industrial contracts | [econ-contracts.md](econ-contracts.md) | `planet-economy.mjs --fast-clock` |
+| Valley incidents (crises) | [econ-crises.md](econ-crises.md) | `planet-economy.mjs --fast-clock` |
+| R&D lab tech tree | [econ-rd-tree.md](econ-rd-tree.md) | `planet-economy.mjs --fast-clock` |
 | Skyline megaprojects | [econ-megaprojects.md](econ-megaprojects.md) | |
 | Regional interties | [econ-interties.md](econ-interties.md) | |
 | Weather and day/night | [econ-weather-daynight.md](econ-weather-daynight.md) | |
@@ -36,24 +36,24 @@ Run times per phase are tracked in [`../speedrun/README.md`](../speedrun/README.
 
 | Feature | File | Recipe |
 | --- | --- | --- |
-| Charter, approval, regime | [policy-governance.md](policy-governance.md) | |
-| Executive decrees | [policy-decrees.md](policy-decrees.md) | |
-| Policy acts | [policy-acts.md](policy-acts.md) | |
-| Imperial space doctrine | [policy-space-doctrine.md](policy-space-doctrine.md) | |
-| Energy exchange (stocks) | [market-exchange.md](market-exchange.md) | |
+| Charter, approval, regime | [policy-governance.md](policy-governance.md) | `policy-market-ladder.mjs --fast-clock` |
+| Executive decrees | [policy-decrees.md](policy-decrees.md) | `policy-market-ladder.mjs --fast-clock` |
+| Policy acts | [policy-acts.md](policy-acts.md) | `policy-market-ladder.mjs --fast-clock` |
+| Imperial space doctrine | [policy-space-doctrine.md](policy-space-doctrine.md) | `space-empire.mjs --fast-clock` |
+| Energy exchange (stocks) | [market-exchange.md](market-exchange.md) | `policy-market-ladder.mjs --fast-clock` |
 | Settlement growth ladder | [ladder-city-sizes.md](ladder-city-sizes.md) | |
-| Colony Ark / prestige | [ladder-prestige.md](ladder-prestige.md) | |
-| Colony perks | [ladder-colony-perks.md](ladder-colony-perks.md) | |
+| Colony Ark / prestige | [ladder-prestige.md](ladder-prestige.md) | `policy-market-ladder.mjs --fast-clock` |
+| Colony perks | [ladder-colony-perks.md](ladder-colony-perks.md) | `policy-market-ladder.mjs --fast-clock` |
 | Utility medals | [ladder-medals.md](ladder-medals.md) | |
 
 ### Space empire (after the first Ark)
 
 | Feature | File | Recipe |
 | --- | --- | --- |
-| Sector tab: relay bus, stations | [space-sector.md](space-sector.md) | |
-| Swarm combat and sectors | [space-swarm-combat.md](space-swarm-combat.md) | |
+| Sector tab: relay bus, stations | [space-sector.md](space-sector.md) | `space-empire.mjs --fast-clock` |
+| Swarm combat and sectors | [space-swarm-combat.md](space-swarm-combat.md) | `space-empire.mjs --fast-clock` |
 | Deep-space events | [space-events.md](space-events.md) | |
-| Sister worlds and colonies | [space-colonies.md](space-colonies.md) | |
+| Sister worlds and colonies | [space-colonies.md](space-colonies.md) | `space-empire.mjs --fast-clock` |
 | Kardashev wonders | [space-wonders.md](space-wonders.md) | |
 | Victory modal | [space-victory.md](space-victory.md) | |
 
@@ -61,16 +61,16 @@ Run times per phase are tracked in [`../speedrun/README.md`](../speedrun/README.
 
 | Feature | File | Recipe |
 | --- | --- | --- |
-| Console tabs | [console-tabs.md](console-tabs.md) | |
-| Views and renderers (Sector Map, 2D/3D) | [views-and-renderers.md](views-and-renderers.md) | |
+| Console tabs | [console-tabs.md](console-tabs.md) | `views-and-shell.mjs` |
+| Views and renderers (Sector Map, 2D/3D) | [views-and-renderers.md](views-and-renderers.md) | `views-and-shell.mjs` |
 | Save, export, import, wipe | [save-and-transfer.md](save-and-transfer.md) | `save-and-transfer.mjs` |
-| Offline earnings | [system-offline-earnings.md](system-offline-earnings.md) | |
-| Settings | [system-settings.md](system-settings.md) | |
-| Challenge runs | [system-challenges.md](system-challenges.md) | |
+| Offline earnings | [system-offline-earnings.md](system-offline-earnings.md) | `views-and-shell.mjs` |
+| Settings | [system-settings.md](system-settings.md) | `views-and-shell.mjs` |
+| Challenge runs | [system-challenges.md](system-challenges.md) | `views-and-shell.mjs` |
 | Test panel (cheats) | [system-test-panel.md](system-test-panel.md) | |
 | Header, dispatch log, toasts | [system-header-log-toasts.md](system-header-log-toasts.md) | |
-| Keyboard shortcuts and Watch Mode | [system-shortcuts-watch-mode.md](system-shortcuts-watch-mode.md) | |
-| Mobile layout | [system-mobile-layout.md](system-mobile-layout.md) | |
+| Keyboard shortcuts and Watch Mode | [system-shortcuts-watch-mode.md](system-shortcuts-watch-mode.md) | `views-and-shell.mjs` |
+| Mobile layout | [system-mobile-layout.md](system-mobile-layout.md) | `mobile-layout.mjs --mobile` |
 
 ## Baseline preconditions
 
