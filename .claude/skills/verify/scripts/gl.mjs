@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // Gridlight verification harness. Usage is documented in ../SKILL.md.
 //   node gl.mjs doctor
-//   node gl.mjs smoke            [--out DIR] [--headed]
-//   node gl.mjs run <steps.mjs>  [--out DIR] [--headed] [--mobile] [--cdn-three] [--fast-clock]
+//   node gl.mjs smoke            [--out DIR] [--headed] [--fail-on-errors]
+//   node gl.mjs run <steps.mjs>  [--out DIR] [--headed] [--mobile] [--cdn-three] [--fast-clock] [--fail-on-errors]
 // Every run opens a fresh, isolated browser context on file://<repo>/index.html,
 // so it never touches a real player's save. Evidence lands in --out
 // (default <repo>/.verify-artifacts/<UTC timestamp>) and is never deleted by this script.
@@ -77,16 +77,20 @@ async function withPage(fn) {
   // advances when a step calls advance(sec). The game simulates each frame's Date.now() delta directly when
   // it is <= 5 s, so advance() jumps 4 s per frame: real per-frame simulation, about 4 s of game time per render.
   const fastClock = flag('--fast-clock');
+  const mobile = flag('--mobile');
+  const cdnThree = flag('--cdn-three');
+  const failOnErrors = flag('--fail-on-errors');
+  const flags = { fastClock, mobile, cdnThree, failOnErrors };
   const advance = async (sec, stepSec = 4) => {
     if (!fastClock) throw new Error('advance() needs --fast-clock');
     for (let left = sec; left > 1e-9; left -= stepSec) await page.clock.fastForward(Math.round(Math.min(stepSec, left) * 1000));
   };
   let failed = false;
   try {
-    const context = await browser.newContext(flag('--mobile') ? { ...devices['iPhone 13'] } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
+    const context = await browser.newContext(mobile ? { ...devices['iPhone 13'] } : { viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1 });
     // The game only fetches Three.js r170 from the CDN when navigator.webdriver is false;
     // otherwise it renders with its built-in offline shim. --cdn-three makes the run look like a real browser.
-    if (flag('--cdn-three')) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
+    if (cdnThree) await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
     page = await context.newPage();
     page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`console.error: ${m.text()}`); });
@@ -95,14 +99,20 @@ async function withPage(fn) {
     await page.goto(pathToFileURL(INDEX).href);
     await page.locator('#hud-money').waitFor({ state: 'visible', timeout: 15000 });
     if (fastClock) await advance(0.1);
-    await fn({ page, context, shot, save, log, hud: () => hud(page), readSave: () => readSave(page), advance, out, errors });
+    await fn({ page, context, shot, save, log, hud: () => hud(page), readSave: () => readSave(page), advance, out, errors, flags });
   } catch (e) {
     failed = true;
     log(`STEP FAILED: ${e.stack || e}`);
     if (page) try { await shot('failure'); } catch {}
   } finally {
     save('errors.json', errors);
-    if (errors.length) log(`${errors.length} page error(s) captured, see errors.json`);
+    if (errors.length) {
+      log(`${errors.length} page error(s) captured, see errors.json`);
+      if (failOnErrors) {
+        failed = true;
+        log(`FAILING RUN: --fail-on-errors set and ${errors.length} page/console error(s) captured`);
+      }
+    }
     await browser.close();
     log(failed ? 'RESULT: FAIL' : 'RESULT: PASS (steps ran; read the evidence before claiming the feature works)');
   }
