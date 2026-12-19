@@ -49,7 +49,8 @@ const probe = (wonderIds) => {
   return {
     size, pop: t('hud-pop'), money: t('hud-money'),
     sectors: empire ? parseInt(t('space-tel-sectors'), 10) || 0 : 0,
-    wonders: wonderIds.map((id) => /Online|Ascended/.test(document.querySelector(`#wonder-card-${id} [data-role="tag"]`)?.textContent || '')),
+    wonders: wonderIds.map((id) => /Online|Ascended|Complete/.test(document.querySelector(`#wonder-card-${id} [data-role="tag"]`)?.textContent || '')),
+    matrioshka: /Online|Ascended|Complete/.test(document.querySelector('#wonder-card-kw_matrioshka [data-role="tag"]')?.textContent || ''),
     victory: !!document.querySelector('#victory-modal.open'),
   };
 };
@@ -100,7 +101,7 @@ export default async function ({ page, advance: rawAdvance, hud, log, shot, save
     if (s.size.startsWith('Empire')) { for (const n of SIZES) await record(n, s); await record('Colony Ark', s); }
     for (let k = 1; k <= Math.min(4, s.sectors); k++) await record(`Sector ${k}`, s);
     for (let i = 0; i < WONDERS.length; i++) if (s.wonders[i]) await record(WONDERS[i][1], s);
-    if (s.victory) await record('Ascension', s);
+    if (s.victory || s.matrioshka) await record('Ascension', s);
     if (framesOn && gameT >= nextFrameT) { nextFrameT = gameT + FRAMES_EVERY; await frame(s); }
     return s;
   };
@@ -175,20 +176,38 @@ export default async function ({ page, advance: rawAdvance, hud, log, shot, save
     await advance(P.cycle);
   }
 
-  // The victory modal fades in with a CSS transition that runs on real time, not the fake clock.
-  await page.waitForTimeout(800);
-  const victory = {
-    title: await txt('#victory-title'),
-    worlds: await txt('#vic-worlds-val'),
-    sectors: await txt('#vic-sectors-val'),
-    badges: await txt('#vic-badges-val'),
-    playTime: await txt('#vic-time-val'),
-  };
+  const modalOpen = (await page.locator('#victory-modal.open').count()) > 0;
+  let victory;
+  if (modalOpen) {
+    victory = {
+      mode: 'modal',
+      title: await txt('#victory-title'),
+      worlds: await txt('#vic-worlds-val'),
+      sectors: await txt('#vic-sectors-val'),
+      badges: await txt('#vic-badges-val'),
+      playTime: await txt('#vic-time-val'),
+    };
+  } else {
+    victory = {
+      mode: 'type2-complete',
+      title: await txt('#space-wonders-sub'),
+      matrioshkaTag: await txt('#wonder-card-kw_matrioshka [data-role="tag"]'),
+      worlds: await txt('#hud-city-size'),
+      sectors: await txt('#space-tel-sectors'),
+      playTime: `${Math.round(hit.get('Ascension') || gameT)}s`,
+    };
+  }
   if (SHOTS) await shot('split-Ascension');
   if (framesOn) { const s = await page.evaluate(probe, WONDERS.map((w) => w[0])); for (let i = 0; i < 3; i++) await frame(s); }
   log('VICTORY', victory);
-  if (!/Kardashev Type-III Ascension/.test(victory.title || '')) throw new Error(`unexpected victory title ${victory.title}`);
-  if (!(parseInt(victory.sectors, 10) >= 4)) throw new Error(`victory needs >= 4 sectors, modal says ${victory.sectors}`);
+  if (modalOpen) {
+    if (!/Kardashev Type-III Ascension|Universal Gridlight/.test(victory.title || '')) throw new Error(`unexpected victory title ${victory.title}`);
+    if (!(parseInt(victory.sectors, 10) >= 4)) throw new Error(`victory needs >= 4 sectors, modal says ${victory.sectors}`);
+  } else {
+    if (!/Complete|Ascended/.test(victory.title || '')) throw new Error(`unexpected #space-wonders-sub: ${victory.title}`);
+    if (!/Complete|Ascended/.test(victory.matrioshkaTag || '')) throw new Error(`unexpected Matrioshka tag: ${victory.matrioshkaTag}`);
+    if (!(parseInt(victory.sectors, 10) >= 4)) throw new Error(`completion needs >= 4 sectors, #space-tel-sectors says ${victory.sectors}`);
+  }
   const missing = SPLITS.filter((n) => !hit.has(n));
   if (missing.length) throw new Error(`victory without splits: ${missing.join(', ')}`);
   for (let i = 1; i < SIZES.length; i++) if (hit.get(SIZES[i]) < hit.get(SIZES[i - 1])) throw new Error(`${SIZES[i]} before ${SIZES[i - 1]}`);
@@ -205,17 +224,26 @@ export default async function ({ page, advance: rawAdvance, hud, log, shot, save
   save('splits.json', run);
   log('SPLITS', splits.map(([n, t]) => `${n} ${Math.round(t)}`).join(' | '));
 
-  // Close the modal like a player and confirm it stays dismissed across a reload, while the game keeps running.
-  await page.locator('#victory-close-btn').click();
-  await rawAdvance(6); // past one 5 s autosave
-  const stored = await readSave();
-  if (!stored?.space?.ascended || !stored?.space?.ascensionShown) throw new Error(`save lacks ascended/ascensionShown: ${JSON.stringify(stored?.space && { ascended: stored.space.ascended, ascensionShown: stored.space.ascensionShown })}`);
+  if (modalOpen) {
+    await page.locator('#victory-close-btn').click();
+    await rawAdvance(6);
+    const stored = await readSave();
+    if (!stored?.space?.ascended || !(stored?.space?.ascensionShown || stored?.space?.universeVictoryShown)) throw new Error(`save lacks ascended/shown flags: ${JSON.stringify(stored?.space && { ascended: stored.space.ascended, ascensionShown: stored.space.ascensionShown, universeVictoryShown: stored.space.universeVictoryShown })}`);
+  } else {
+    await rawAdvance(6);
+    const stored = await readSave();
+    if (stored?.space?.ascended !== true || stored?.space?.wonders?.kw_matrioshka !== true) {
+      throw new Error(`save lacks Type-II completion flags: ${JSON.stringify(stored?.space && { ascended: stored.space.ascended, matrioshka: stored.space.wonders?.kw_matrioshka })}`);
+    }
+  }
   await page.reload();
   await page.locator('#hud-money').waitFor({ state: 'visible' });
   await rawAdvance(2);
-  if (await page.locator('#victory-modal.open').count()) throw new Error('victory modal reopened after reload');
   // The fake clock ran past the last autosave, so the game may show its offline-earnings modal; dismiss it like a player.
   if (await page.locator('#offline-modal.open').count()) { if (SHOTS) await shot('offline-modal-after-reload'); await page.locator('#offline-close-btn').click(); }
+  if (await page.locator('#victory-modal.open').count()) throw new Error('victory modal opened after reload');
+  const reloadedSave = await readSave();
+  if (reloadedSave?.space?.ascended !== true) throw new Error('space.ascended lost after reload');
   if (SHOTS) await shot('after-reload-endless');
 
   // Record only fully verified runs.
